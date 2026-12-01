@@ -87,6 +87,10 @@ def main():
   assert row['unified_key']==next(r['unified_key'] for r in data if r['No.']==no)
  assert all(r['判定']!='不採用' for r in decisions.values())
  assert next(r for r in data if r['No.']==215)['店名']=='阪急ベーカリー あまがさき阪神店'
+ cached=openpyxl.load_workbook(book,data_only=True)
+ assert [cached['概要'][f'{col}10'].value for col in 'BCDEF']==[250,15,265,1,266]
+ assert {s['No.'] for s in data if s['No.']>263}=={264,265,266}
+ assert {s['No.']:s['status'] for s in data if s['No.'] in [243,252]}=={243:'通常掲載',252:'通常掲載'}
  report.update(records=266,public=265,listing_counts=dict(collections.Counter(s['status'] for s in data)),official_links=185,coordinate_points=255,shared_groups=8,shared_records=18,preserved_original_cells=preserved,worksheet_count=11,change_fields=37,changed_stores=20,new_public_ids=[264,265,266],total_candidate_history=14,pending_candidates=11,production_unchanged=True,application_js_unchanged_except_smile_address=True,browser_validation='not_completed',iphone_safari='not_tested')
  (OUT/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
