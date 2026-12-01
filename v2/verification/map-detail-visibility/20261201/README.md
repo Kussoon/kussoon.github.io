@@ -1,11 +1,11 @@
 # 地図の吹き出し「詳細」表示位置の修正・検証版
 
-正式版を差し替えず、お菓子Version 1.0.12候補と、同じ問題を持つパン屋マップの比較用候補を配信します。店舗データ・掲載判定・座標・CSSは変更しません。
+当初V2で検証し、2026年12月1日にユーザーが両マップの正式反映を承認。お菓子Version 1.0.12、パン屋Version 1.3.15へ反映します。店舗データ・掲載判定・座標・CSSは変更しません。
 
 - [お菓子 v1.0.12検証版](https://kussoon.com/v2/verification/map-detail-visibility/20261201/sweets.html)
 - [パン屋 比較用検証版](https://kussoon.com/v2/verification/map-detail-visibility/20261201/bread.html)
 
-両HTMLにnoindex,nofollow。正式導線・サイトマップへ追加せず、正式版のHTMLは変更しません。
+両HTMLにnoindex,nofollow。正式導線・サイトマップへ追加せず、店舗データを変えず正式版へ同じ修正を反映します。
 
 ## 原因と変更
 
@@ -21,10 +21,12 @@
 
 テストは既存の`v2/tests/browser`のPlaywrightを利用。`KUSSOON_SWEETS_FIXTURES`に既存CIと同じLeaflet/MarkerClusterの5ファイルを置いたディレクトリ、`KUSSOON_BROWSER_ARTIFACTS`に出力先を指定して実行します。任意で`KUSSOON_MAP_DETAIL_BASELINE_DIR`に修正前HTML2枚を渡すと、旧PCの画面外表示と旧スマホの画面内表示も再現します。指定しなければ検証版の回帰検証のみを実行します。
 
-正式版への反映・マージは、ユーザーの実機確認後です。
+会社PCではV2を確認できないため、ユーザーが追加実機確認を省略して両正式版への反映を明示的に承認しました。
 
 ## 確認結果
 
 ChromiumとWebKitで合計40画面条件（修正版32、旧版再現8）を実行し全通過。各条件で単独・複数店舗の詳細と復帰を確認し、詳細ボタン計80ケースを検証。旧PCでは詳細上端が約1700～2300px下に残ることを再現し、候補では約90～175pxの画面内へ移動。旧スマホの動作を維持。
 
-前回のテストは詳細欄がDOM上で開くことだけを確認しており、PCで画面内に入ったことの確認が不足していました。今回の回帰テストでは表示領域内の座標を必須検査にしています。結果の全条件はverification.jsonを参照。正式版・店舗データ・掲載判定は未変更です。
+前回のテストは詳細欄がDOM上で開くことだけを確認しており、PCで画面内に入ったことの確認が不足していました。今回の回帰テストでは表示領域内の座標を必須検査にしています。結果の全条件はverification.jsonを参照。正式公開でも店舗データ・掲載判定は変更しません。
+
+正式URL：https://kussoon.com/maps/unified-sweets-map.html ／ https://kussoon.com/maps/unified-bread-map.html 。Excel正本の変更はありません。

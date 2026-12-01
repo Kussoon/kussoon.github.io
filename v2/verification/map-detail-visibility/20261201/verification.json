@@ -1923,5 +1923,33 @@
       ],
       "page_errors": []
     }
-  ]
+  ],
+  "publication": {
+    "authorized": "2026-12-01 user approved both formal maps without further device check",
+    "sweets_version": "1.0.12",
+    "bread_version": "1.3.15",
+    "release_validation": {
+      "sweets": {
+        "old_version": "Ver. 1.0.11",
+        "new_version": "Ver. 1.0.12",
+        "records": 435,
+        "storedata_bytes_identical": true,
+        "css_unchanged": true,
+        "javascript_identical_to_tested_candidate": true,
+        "before_sha256": "c0ed543fea8342953c3c11b9c6a4d48982ff7e73917a475194334c61dde2ae56",
+        "after_sha256": "0bf2e3de78ba6c77fb10a12cbc2acdd7faaa46cdcc1589158b4f49ef2ae8132e"
+      },
+      "bread": {
+        "old_version": "Version 1.3.14",
+        "new_version": "Version 1.3.15",
+        "records": 266,
+        "storedata_bytes_identical": true,
+        "css_unchanged": true,
+        "javascript_identical_to_tested_candidate": true,
+        "before_sha256": "9fe7f72bd78829c4b99331c937df6b608e4a27f675c04c954d59f061e2bffc40",
+        "after_sha256": "6cca6836dac86ce5362ccf6b5a4b8adf61fbc4147c4f67deaa70894daf63b4a1"
+      }
+    },
+    "masters_unchanged": true
+  }
 }

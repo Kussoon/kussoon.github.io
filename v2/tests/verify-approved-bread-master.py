@@ -17,7 +17,8 @@ def sheet(z,i):
 def check(data=None):
  m=json.loads((D/'manifest.json').read_text());a=m['approved_master'];book=D/a['path'];view=D/m['review_csv']['path'];html=(R/m['html_release']['path']).read_text()
  for p,h in [(book,a['sha256']),(view,m['review_csv']['sha256'])]:assert hashlib.sha256(p.read_bytes()).hexdigest()==h
- assert 'Version 1.3.14' in html and 'noindex' not in html and '検証版' not in html
+ assert ('Version '+m['html_release']['version']) in html and 'noindex' not in html and '検証版' not in html
+ assert hashlib.sha256(html.encode()).hexdigest()==m['html_release']['sha256']
  assert 'disableClusteringAtZoom:14' in html
  local=json.loads(re.search(r'<script id="bread-data" type="application/json">([\s\S]*?)</script>',html)[1]);data=local if data is None else data
  assert data==local
@@ -46,6 +47,6 @@ def check(data=None):
  rows=list(csv.DictReader(view.open(encoding='utf-8-sig')));assert len(rows)==len(data)
  for s,r in zip(data,rows):
   for k,v in s.items():assert r[k]==(json.dumps(v,ensure_ascii=False,separators=(',',':')) if isinstance(v,(list,dict)) else str(v)),(s['No.'],k)
- result=dict(version='1.3.14',master='1.4.6',managed=266,public=265,normal=250,reference=15,closed=1,shared_items=7182,public_text_items=1064,worksheets=11,ids_preserved=True,duplicates=0,missing_public_coordinates=0,full_csv_match=True,iphone_safari='passed_user_confirmed_2026-12-01')
+ result=dict(version=m['html_release']['version'],master=a['version'],managed=266,public=265,normal=250,reference=15,closed=1,shared_items=7182,public_text_items=1064,worksheets=11,ids_preserved=True,duplicates=0,missing_public_coordinates=0,full_csv_match=True,iphone_safari=m['html_release']['iphone_safari']['status'])
  print(json.dumps(result,ensure_ascii=False));return result
 if __name__=='__main__':check()

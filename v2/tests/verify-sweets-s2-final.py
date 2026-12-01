@@ -68,7 +68,7 @@ assert manifest['version']=='0.4.4' and manifest['adoption_status']=='approved'
 assert manifest['record_count']==518 and manifest['sheets']==10
 assert manifest['record_count']==manifest['normal_records']+manifest['reference_records']+manifest['hidden_records']
 assert manifest['storage']=='chatgpt_library_private' and manifest['sha256'] and manifest['library_file_id']
-assert 'Ver. 1.0.11' in current_html and '1.0.11候補' not in current_html and 'noindex' not in current_html
+assert ('Ver. '+manifest['html_version']) in current_html and '検証版' not in current_html and 'noindex' not in current_html
 assert 'disableClusteringAtZoom:14' in current_html
 for x in json.loads((folder/'browser-adopted-24.json').read_text()):
  assert [current_by_id[x['store_id']]['latitude'],current_by_id[x['store_id']]['longitude']]==x['new_coordinates']
