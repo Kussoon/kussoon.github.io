@@ -1,0 +1,170 @@
+[
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 1366,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "native wheel zooms in/out over map; wheel outside map scrolls page without zoom",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 1366,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "native wheel zooms in/out over map; wheel outside map scrolls page without zoom",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 414,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 414,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 375,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "chromium",
+    "kind": "bread",
+    "width": 375,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 1366,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "native wheel zooms in/out over map; wheel outside map scrolls page without zoom",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 1366,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "native wheel zooms in/out over map; wheel outside map scrolls page without zoom",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 414,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 414,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 375,
+    "scheme": "light",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  },
+  {
+    "engine": "webkit",
+    "kind": "bread",
+    "width": 375,
+    "scheme": "dark",
+    "status": "passed",
+    "checks": [
+      "public256, nine exclusions absent from search/list, Aeon remains reference, reference detail position field removed",
+      "cluster release remains zoom14",
+      "mobile touch zoom handler and tap zoom button retained",
+      "popup details remain in viewport and map return still works"
+    ],
+    "page_errors": []
+  }
+]

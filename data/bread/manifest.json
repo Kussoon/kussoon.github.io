@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "approved_master": {
-    "version": "1.4.6",
-    "path": "masters/five-city-master-v1.4.6-20261201.xlsx",
-    "sha256": "88a1b08606e4833a1480a29b31bd29363d28832b0d45f13fe9938ea8a6865abf",
+    "version": "1.4.7",
+    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
+    "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
-    "public_count": 265,
+    "public_count": 256,
     "listing_counts": {
       "通常掲載": 250,
-      "参考候補": 15,
-      "閉店履歴": 1
+      "参考候補": 6,
+      "閉店履歴": 1,
+      "掲載除外": 9
     },
     "worksheets": [
       "概要",
@@ -24,23 +25,23 @@
       "備考原文・公開文校閲履歴",
       "公開表示文・校閲履歴"
     ],
-    "adoption_status": "approved_on_release_merge",
+    "adoption_status": "approved_for_release",
     "approved_date": "2026-12-01",
     "data_date": "2026-12-01",
-    "previous_master": "masters/five-city-master-v1.4.5-20261121.xlsx",
-    "release_pr": 827,
-    "byte_identical_to_reviewed_candidate": true
+    "previous_master": "masters/five-city-master-v1.4.6-20261201.xlsx",
+    "release_pr": null
   },
   "current_working_master": {
-    "version": "1.4.6",
-    "path": "masters/five-city-master-v1.4.6-20261201.xlsx",
-    "sha256": "88a1b08606e4833a1480a29b31bd29363d28832b0d45f13fe9938ea8a6865abf",
+    "version": "1.4.7",
+    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
+    "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
-    "public_count": 265,
+    "public_count": 256,
     "listing_counts": {
       "通常掲載": 250,
-      "参考候補": 15,
-      "閉店履歴": 1
+      "参考候補": 6,
+      "閉店履歴": 1,
+      "掲載除外": 9
     },
     "worksheets": [
       "概要",
@@ -55,37 +56,35 @@
       "備考原文・公開文校閲履歴",
       "公開表示文・校閲履歴"
     ],
-    "adoption_status": "approved_on_release_merge",
+    "adoption_status": "approved_for_release",
     "approved_date": "2026-12-01",
     "data_date": "2026-12-01",
-    "previous_master": "masters/five-city-master-v1.4.5-20261121.xlsx",
-    "release_pr": 827,
-    "byte_identical_to_reviewed_candidate": true
+    "previous_master": "masters/five-city-master-v1.4.6-20261201.xlsx",
+    "release_pr": null
   },
   "review_csv": {
-    "path": "views/five-city-master-v1.4.6-20261201.csv",
-    "sha256": "4c0ee3770f07dd911e19937ccb36931f3ff163184166e58dde463cedf918c529",
+    "path": "views/five-city-master-v1.4.7-20261201.csv",
+    "sha256": "ae67f6ef110ab5bd604964287760e8734642e5d6a8b473fe6b9503fc58dde1b6",
     "purpose": "read-only synchronized view; not an Excel master replacement"
   },
   "html_release": {
-    "version": "1.3.16",
+    "version": "1.3.17",
     "path": "maps/unified-bread-map.html",
     "data_date": "2026-12-01",
-    "sha256": "699094ef5193e2ca6f247e0cc15d9b0f579fc4205b02e64a016269d74f62039d",
+    "sha256": "821e3bb04ec7c92dd1badb3c62d7a98a588dcdc5f8107d860bc113ce928590ff",
     "release_pr": null,
-    "release_atomically_with_master": false,
+    "release_atomically_with_master": true,
     "iphone_safari": {
-      "status": "prior_version_confirmed_ui_patch_authorized",
-      "previous_version": "1.3.14",
+      "status": "prior_version_confirmed_current_release_authorized",
       "date": "2026-12-01",
-      "note": "追加V2実機確認は省略し、ユーザーが両マップの正式反映を承認。Chromium/WebKit回帰検証済み。"
+      "note": "今回の1.3.17についてユーザーから検証後の正式公開指示を受領。今回改訂の実機確認済みとは扱わない。"
     },
     "preview_pr": 828,
-    "previous_version": "1.3.15",
-    "previous_release_pr": 830,
-    "release_type": "ui_only",
-    "master_unchanged": true,
-    "ui_note": "更新日注記削除・マウスホイールズーム。店舗データとExcel正本は変更なし。",
+    "previous_version": "1.3.16",
+    "previous_release_pr": null,
+    "release_type": "listing_exclusions_and_detail_display",
+    "master_unchanged": false,
+    "ui_note": "全店舗の詳細欄から「ピンの位置」を削除。既存の座標・ズーム・詳細への移動・地図に戻る操作を維持。",
     "release_method": "approved_direct_commit"
   },
   "evidence_prs": {
@@ -98,5 +97,11 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "2026-12-01ユーザー正式公開承認。次回監査正本v1.4.6。Excel内の候補表記は検収時の履歴であり正式採用状態は本manifestに記録。"
+  "note": "2026-12-01ユーザー指示による1.3.17正式公開。次回監査正本v1.4.7。管理266・公開256・通常250・参考6・閉店履歴1・掲載除外9。",
+  "listing_exclusions": {
+    "path": "reviews/20261201-v1317/listing-exclusions.json",
+    "count": 9,
+    "reason": "ユーザー判断による掲載除外。閉店認定ではない。",
+    "relisting_policy": "最新情報の確認とユーザー判断を経るまで再掲載しない。古い資料のみを根拠に復帰させない。"
+  }
 }
