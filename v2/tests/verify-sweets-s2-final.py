@@ -22,7 +22,8 @@ patch=set(json.loads((folder/'package-patch-paths.json').read_text()));assert ol
 for name in old.namelist():
  if name not in patch:assert old.read(name)==new.read(name),name
 m=b['xl/worksheets/sheet1.xml'];headers={re.sub(r'\d','',c):v[0]for c,v in m.items()if re.sub(r'\D','',c)=='4'};stores={m['A'+str(r)][0]:{name:m.get(col+str(r),('',None,None))[0]for col,name in headers.items()}for r in range(5,515)};assert len(stores)==510
-h=(root/'maps/unified-sweets-map.html').read_text();assert h==(folder/'unified-sweets-map-s2-verification-20261112.html').read_text();data=json.loads(re.search(r'<script id="storedata" type="application/json">(.*?)</script>',h,re.S)[1]);base=json.loads((folder/'baseline-main-storedata.json').read_text());assert len(data)==len(base)==429;assert len({x['store_id']for x in data})==429
+# The November snapshot remains immutable; later releases have their own approved data.
+h=(folder/'unified-sweets-map-s2-verification-20261112.html').read_text();data=json.loads(re.search(r'<script id="storedata" type="application/json">(.*?)</script>',h,re.S)[1]);base=json.loads((folder/'baseline-main-storedata.json').read_text());assert len(data)==len(base)==429;assert len({x['store_id']for x in data})==429
 with(folder/'s2-applied-24-diff.csv').open(encoding='utf-8-sig')as f:diff=list(csv.DictReader(f))
 ids={x['店舗ID']for x in diff};assert len(ids)==24;assert collections.Counter(x['市']for x in diff)=={'尼崎市':1,'宝塚市':14,'伊丹市':9}
 changed=set()
@@ -48,3 +49,40 @@ for x in audit:
 validation=json.loads((folder/'validation.json').read_text())
 for name,sha in validation['sha256'].items():p=masters/name if name.endswith('.xlsx')else folder/name;assert hashlib.sha256(p.read_bytes()).hexdigest()==sha,name
 print('PASS: original 10 sheets, 510 stores, 429 shared HTML attributes, 106=24+1+81, 24 unique coordinate changes, unchanged non-adopted 82, old values/formulas/styles/archive metadata retained')
+
+# Current production release contract, separate from the retained November workbook audit.
+current_html=(root/'maps/unified-sweets-map.html').read_text()
+current=json.loads(re.search(r'<script id="storedata" type="application/json">(.*?)</script>',current_html,re.S)[1])
+manifest=json.loads((root/'data/sweets/manifest.json').read_text())['current_working_master']
+current_by_id={s['store_id']:s for s in current}
+added={
+ 'KSS-28202-N20261201-001','KSS-28202-N20261201-002',
+ 'KSS-28202-N20261201-003','KSS-28202-N20261201-004',
+ 'KSS-28214-N20261201-001','KSS-28214-N20261201-002',
+ 'KSS-28204-N20261201-001','KSS-28207-N20261201-001',
+}
+ended={'KSS-28204-14','KSS-28207-ITM-079'}
+assert set(current_by_id)==({s['store_id']for s in base}-ended)|added
+assert len(current)==len(current_by_id)==435==manifest['public_html_records']
+assert manifest['version']=='0.4.4' and manifest['adoption_status']=='approved'
+assert manifest['record_count']==518 and manifest['sheets']==10
+assert manifest['record_count']==manifest['normal_records']+manifest['reference_records']+manifest['hidden_records']
+assert manifest['storage']=='chatgpt_library_private' and manifest['sha256'] and manifest['library_file_id']
+assert 'Ver. 1.0.11' in current_html and '1.0.11候補' not in current_html and 'noindex' not in current_html
+assert 'disableClusteringAtZoom:14' in current_html
+for x in json.loads((folder/'browser-adopted-24.json').read_text()):
+ assert [current_by_id[x['store_id']]['latitude'],current_by_id[x['store_id']]['longitude']]==x['new_coordinates']
+with(root/'data/sweets/views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv').open(encoding='utf-8-sig')as f:
+ previous=list(csv.DictReader(f))
+for name in ['菓子屋mitsuki','ちひろ菓子店 宝塚','パティスリー ラクロワ']:
+ row=next(s for s in previous if name in s['store_name'])
+ assert current_by_id[row['store_id']]['address']==row['address']
+assert collections.Counter(s['map_display']for s in current)=={'normal':364,'reference':71}
+pattern='営業継続を資料確認|営業案内確認|営業情報あり（業態境界の参考候補）|営業中（掲載業態要確認）|市公式に営業商品案内あり|営業情報を施設公式で確認|公式2026年10月営業カレンダー|市公式商品案内あり'
+visible=[s for s in current if s['store_id']!='KSS-28202-70'and(s['map_display']=='normal'or(s['map_display']=='reference'and s['listing_class']=='B'and re.search(pattern,s['business_status']or'')))]
+assert len(visible)==392==manifest['initial_display_records']
+assert len(current)-len(visible)==43==manifest['reference_suppressed_records']
+# Accuracy is managed in the private workbook; it is not a shared HTML field.
+assert manifest['public_coordinate_unresolved_records']==84
+assert sum(s['store_id']in added for s in visible)==8
+print('PASS: current approved release435/visible392/master518, unchanged24 coordinates and3 addresses,8 additions/2 removals,43 suppressed references,84 unresolved; private workbook verified separately before release')

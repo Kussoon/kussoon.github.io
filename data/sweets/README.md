@@ -1,18 +1,35 @@
 # 阪神間お菓子マップ 管理用正本
 
-次回の店舗調査・地図更新には [管理用Excel v0.4.3](masters/kussoon-sweets-common-master-v0.4.3-20261121.xlsx) を使用します。5市510店舗・10シートを収録しています。
+次回の店舗調査・地図更新には、2026年12月1日に承認された **管理用Excel v0.4.4** を使用します。管理518店舗・10シート、正式HTML Version 1.0.11の登録435店舗と同期しています。
 
-2026年11月21日、[PR #426](https://github.com/Kussoon/kussoon.github.io/pull/426) で公開済みの住所3件を同期し、店舗IDで公開429店舗の住所がすべて一致することを確認しました。変更前後の住所はExcelの「変更履歴」で確認できます。
+- [正式正本 v0.4.4（所有者のアクセス権が必要）](https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal)
+- ファイル名：`kussoon-sweets-common-master-v0.4.4-20261201.xlsx`
+- SHA-256：`7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d`
+- [正本の版・保存先・件数・SHA-256](manifest.json)
+- [正式マップ](../../maps/unified-sweets-map.html)
 
-- [店舗マスター比較CSV（510店舗）](views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv)
-- [正本の版・保存先・SHA-256](manifest.json)
+管理Excel本体・518店舗比較CSV・内部監査資料は公開リポジトリに追加していません。正本は上記の所有者限定の取得先を使用し、取得後にSHA-256を照合してください。既存リポジトリ内のv0.4.3以前は過去版であり、次回更新の正本として使用しません。
+
+## 今回の整合確認
+
+管理518＝通常364＋参考71＋非掲載83。HTML登録435＝通常364＋参考71。画面の初期表示392＝通常364＋参考28で、従来条件により参考管理43件は検索・地図・一覧の対象外です。この表示条件とクラスタ解除ズーム14は維持しています。
+
+店舗ID重複0、既存ID消失0、Excel・HTMLの公開集合および共通属性差分0。採用済み座標24件と同期住所3件を保全。位置精度未解決は公開84件です。掲載区分と位置精度は独立して判定します。
+
+## 2027年1月の月次監査
+
+基準日：2027年1月1日。開始時にこのREADME・manifest・公開HTMLの最新版を取得し、正本v0.4.4とSHA-256を確認してください。個別の採否、根拠、現地確認、期日再確認、全518店舗の比較CSVは所有者限定の監査パッケージに収録しています。
+
+BAKEY’S Parlorの12月10日以降の再確認案件が未完了なら、実開店・売場・旧crème de crêpe IDとの関係を引き継ぎます。将来の予定を営業開始済み・閉店済みとして扱いません。未確認のみを理由に閉店とせず、既存IDと履歴を保持します。
 
 ## 更新方法
 
-住所や座標を変更するときは、この正本から次版を作り、店舗IDで公開HTMLの該当項目と照合します。更新したExcel、変更履歴、比較用CSV、正本へのリンクを同じPRで管理します。
+この正本をバックアップして次版を作成し、店舗ID単位でHTMLと全共通項目を照合します。承認後に所有者限定の正本・監査パッケージを更新し、公開READMEとmanifestには版・取得先・ハッシュ・件数を同期します。Excelや内部監査資料を公開ブランチへ自動コピーしないでください。
 
 ## 過去の版と監査記録
 
+- [旧正本 v0.4.3](masters/kussoon-sweets-common-master-v0.4.3-20261121.xlsx)（510件・過去版）
+- [旧比較CSV v0.4.3](views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv)（510件・過去版）
 - [v0.4.2 S2検証候補](masters/kussoon-sweets-common-master-v0.4.2-s2-candidate-20261112.xlsx)
 - [v0.4.1検証候補](masters/kussoon-sweets-common-master-v0.4.1-candidate-20261102.xlsx)
-- [S2座標監査の採否と検証結果](../../v2/verification/sweets-s2-coordinate-audit/20261112-final/)（採用24店舗、保留82店舗）
+- [S2座標監査の採否と検証結果](../../v2/verification/sweets-s2-coordinate-audit/20261112-final/)（過去の106件の採否履歴）
