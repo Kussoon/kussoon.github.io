@@ -1,7 +1,10 @@
 # Owner-only bread management files: keep in private storage.
-/data/bread/masters/
+/data/bread/masters/*
 /data/bread/views/
 /data/bread/reviews/
 /data/bread/**/*.xlsx
 /data/bread/**/*.csv
 /data/bread/**/*.zip
+
+# User-authorized public approved workbook (2026-12-01).
+!/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx

@@ -16,8 +16,8 @@ def sheet(z,i):
  return rows
 def check(data=None):
  m=json.loads((D/'manifest.json').read_text());a=m['approved_master'];html=(R/m['html_release']['path']).read_text()
- assert a['storage']=='chatgpt_library_private' and a['version']=='1.4.7'
- assert a['path'].startswith('https://chatgpt.com/library?file_id=') and a['library_file_id']
+ assert a['storage']=='github_public' and a['version']=='1.4.7'
+ assert a['path']=='masters/five-city-master-v1.4.7-20261201.xlsx'
  assert m['current_working_master']==a
  assert hashlib.sha256(html.encode()).hexdigest()==m['html_release']['sha256']
  assert ('Version '+m['html_release']['version']) in html and 'noindex' not in html
@@ -30,8 +30,8 @@ def check(data=None):
  assert next(s for s in data if s['No.']==120)['status']=='参考候補'
  assert "['ピンの位置'," not in html
  assert all(isinstance(s['緯度'],(int,float))and isinstance(s['経度'],(int,float))and -90<=s['緯度']<=90 and -180<=s['経度']<=180 for s in public)
- assert not [p for p in D.rglob('*')if p.is_file()and p.name not in ['README.md','manifest.json']], 'Management files in public bread directory'
- private_checked=False;book=os.environ.get('KUSSOON_BREAD_PRIVATE_MASTER');view=os.environ.get('KUSSOON_BREAD_PRIVATE_CSV')
+ allowed={D/'README.md',D/'manifest.json',D/a['path']};assert not [p for p in D.rglob('*')if p.is_file()and p not in allowed], 'Unapproved management files in public bread directory'
+ private_checked=False;book=os.environ.get('KUSSOON_BREAD_PRIVATE_MASTER')or str(D/a['path']);view=os.environ.get('KUSSOON_BREAD_PRIVATE_CSV')
  if book:
   book=pathlib.Path(book);assert hashlib.sha256(book.read_bytes()).hexdigest()==a['sha256']
   with zipfile.ZipFile(book)as z:
@@ -52,6 +52,6 @@ def check(data=None):
   rows=list(csv.DictReader(view.open(encoding='utf-8-sig')));assert len(rows)==len(data)
   for s,r in zip(data,rows):
    for k,v in s.items():assert r[k]==(json.dumps(v,ensure_ascii=False,separators=(',',':'))if isinstance(v,(list,dict))else str(v)),(s['No.'],k)
- result=dict(version=m['html_release']['version'],master=a['version'],managed=266,public=256,normal=250,reference=6,excluded=9,closed=1,private_master_checked=private_checked,private_csv_checked=bool(view),public_management_files=0)
+ result=dict(version=m['html_release']['version'],master=a['version'],managed=266,public=256,normal=250,reference=6,excluded=9,closed=1,approved_master_checked=private_checked,private_csv_checked=bool(view),public_management_files=1)
  print(json.dumps(result,ensure_ascii=False));return result
 if __name__=='__main__':check()
