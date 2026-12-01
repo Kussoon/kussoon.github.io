@@ -12,7 +12,7 @@ vm.createContext(ctx);
 vm.runInContext("const $=()=>({value:term});const categoryValue=()=>kind;"+html.match(/function publicEligible\(s\)\{[^\n]+/)[0]+html.match(/function norm\(s\)\{[^\n]+/)[0]+html.match(/function categoryOf\(s\)\{[^\n]+/)[0]+html.match(/function matches\(s\)\{[^\n]+/)[0],ctx);
 const rows=raw.map(s=>({...s,store_name:s['店名'],brand_name:s['屋号'],store_kana:s['読み'],address:s['住所'],facility_name:s['施設']}));
 const filter=()=>rows.filter(s=>{ctx.s=s;return vm.runInContext('matches(s)',ctx)});
-assert.equal(filter().length,262);assert(!filter().some(s=>s['No.']===135));
+assert.equal(filter().length,265);assert(!filter().some(s=>s['No.']===135));
 for(const city of ['西宮市','芦屋市','尼崎市','宝塚市','伊丹市']){ctx.selectedCities=new Set([city]);assert.equal(filter().length,rows.filter(s=>s.city===city&&s.status!=='閉店履歴').length);}
 ctx.selectedCities=new Set(['西宮市','芦屋市','尼崎市','宝塚市','伊丹市']);
 ctx.term='杭瀬本町1-1-1';assert(filter().some(s=>s['No.']===196));

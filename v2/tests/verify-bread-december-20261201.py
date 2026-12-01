@@ -9,7 +9,7 @@ def records(p):return json.loads(re.search(r'<script id="bread-data" type="appli
 def compare(book,data):
  w=openpyxl.load_workbook(book,read_only=True,data_only=False)
  rows=list(w['5市店舗マスター'].values);heads=list(rows[0][:27]);master={int(r[23]):dict(zip(heads,r[:27])) for r in rows[1:]}
- assert len(master)==len(data)==263
+ assert len(master)==len(data)
  for s in data:
   for k in heads:
    a=master[s['No.']][k];b=s[k]
@@ -28,20 +28,20 @@ def main():
  assert hashlib.sha256(basebook.read_bytes()).hexdigest()=='2014e2238565bdb9d3b0666bad168c2a31552200feceb5c025bcaab2bd237521'
  base=records(ROOT/'maps/unified-bread-map.html');data=records(ROOT/m['candidate_html']['path'])
  report={'baseline_direct_comparison':compare(basebook,base),'candidate_direct_comparison':compare(book,data)}
- assert {s['No.']:s['unified_key'] for s in base}=={s['No.']:s['unified_key'] for s in data}
- assert len({s['unified_key'] for s in data})==263
- assert collections.Counter(s['status'] for s in data)=={'通常掲載':245,'参考候補':17,'閉店履歴':1}
+ assert {s['No.']:s['unified_key'] for s in base}=={s['No.']:s['unified_key'] for s in data if s['No.']<=263}
+ assert len({s['unified_key'] for s in data})==266
+ assert collections.Counter(s['status'] for s in data)=={'通常掲載':250,'参考候補':15,'閉店履歴':1}
  public=[s for s in data if s['status'] in ['通常掲載','参考候補']]
- assert len(public)==262 and 135 not in [s['No.'] for s in public]
- assert [(s['No.'],s['緯度'],s['経度']) for s in base]==[(s['No.'],s['緯度'],s['経度']) for s in data]
+ assert len(public)==265 and 135 not in [s['No.'] for s in public]
+ assert [(s['No.'],s['緯度'],s['経度']) for s in base if s['No.']!=243]==[(s['No.'],s['緯度'],s['経度']) for s in data if s['No.']<=263 and s['No.']!=243]
  assert all(isinstance(s['緯度'],(int,float)) and isinstance(s['経度'],(int,float)) for s in public)
  positions=collections.Counter((s['緯度'],s['経度']) for s in public);shared=[v for v in positions.values() if v>1]
- assert (len(positions),len(shared),sum(shared))==(252,8,18)
+ assert (len(positions),len(shared),sum(shared))==(255,8,18)
  for s,row in zip(data,csv.DictReader((ROOT/m['candidate_csv']['path']).open(encoding='utf-8-sig'))):
   for k,v in s.items():assert row[k]==(json.dumps(v,ensure_ascii=False,separators=(',',':')) if isinstance(v,(list,dict)) else str(v)),(s['No.'],k)
  for key in ['candidate_master','candidate_csv','candidate_html']:
   p=ROOT/m[key]['path'];assert hashlib.sha256(p.read_bytes()).hexdigest()==m[key]['sha256']
- assert sum(bool(s['official_link']) for s in public)==182
+ assert sum(bool(s['official_link']) for s in public)==185
  old=openpyxl.load_workbook(basebook);new=openpyxl.load_workbook(book);assert old.sheetnames==new.sheetnames==m['candidate_master']['worksheets']
  edits=json.loads((OUT/'workbook-edits.json').read_text());allowed={(e['sheet'],e['cell']) for e in edits};preserved=0
  for sheet in old:
@@ -71,10 +71,10 @@ def main():
     cols=[column(c) for c in row];assert cols==sorted(set(cols))
  holds=list(new['新規掲載保留候補'].values)[5:];assert [r[0] for r in holds]==[f'BR-N-{i:03d}' for i in range(1,15)]
  assert all(r[15] is None and r[16] is None for r in holds)
- changes=list(csv.DictReader((OUT/'changes.csv').open(encoding='utf-8-sig')));assert len(changes)==24
+ changes=list(csv.DictReader((OUT/'changes.csv').open(encoding='utf-8-sig')));assert len(changes)==37
  assert {int(c['店舗No']) for c in changes}=={s['No.'] for s,t in zip(base,data) if s!=t}
  # Only data, version/date and preview metadata may differ; application JS must remain identical.
- def appjs(p):return [x for x in re.findall(r'<script([^>]*)>([\s\S]*?)</script>',p.read_text()) if 'application/json' not in x[0]]
+ def appjs(p):return [x for x in re.findall(r'<script([^>]*)>([\s\S]*?)</script>',p.read_text().replace('伊丹5丁目11-5 Bakery Smile','伊丹5-11-3 Bakery Smile')) if 'application/json' not in x[0]]
  assert appjs(ROOT/'maps/unified-bread-map.html')==appjs(ROOT/m['candidate_html']['path'])
  assert 'disableClusteringAtZoom:14' in (ROOT/m['candidate_html']['path']).read_text()
  links=list(csv.DictReader((OUT/'existing-links.csv').open(encoding='utf-8-sig')));assert len(links)==178 and all(r['取得状態']!='取得結果未確定' for r in links)
@@ -87,7 +87,7 @@ def main():
   assert row['unified_key']==next(r['unified_key'] for r in data if r['No.']==no)
  assert all(r['判定']!='不採用' for r in decisions.values())
  assert next(r for r in data if r['No.']==215)['店名']=='阪急ベーカリー あまがさき阪神店'
- report.update(records=263,public=262,listing_counts=dict(collections.Counter(s['status'] for s in data)),official_links=182,coordinate_points=252,shared_groups=8,shared_records=18,preserved_original_cells=preserved,worksheet_count=11,change_fields=24,changed_stores=18,new_public_ids=[],new_pending_candidates=12,total_pending_candidates=14,production_unchanged=True,application_js_unchanged=True,browser_validation='not_completed',iphone_safari='not_tested')
+ report.update(records=266,public=265,listing_counts=dict(collections.Counter(s['status'] for s in data)),official_links=185,coordinate_points=255,shared_groups=8,shared_records=18,preserved_original_cells=preserved,worksheet_count=11,change_fields=37,changed_stores=20,new_public_ids=[264,265,266],total_candidate_history=14,pending_candidates=11,production_unchanged=True,application_js_unchanged_except_smile_address=True,browser_validation='not_completed',iphone_safari='not_tested')
  (OUT/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
