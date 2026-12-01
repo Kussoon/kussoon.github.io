@@ -1,6 +1,6 @@
 # 阪神間お菓子マップ 管理用正本
 
-次回の店舗調査・地図更新には、2026年12月1日に承認された **管理用Excel v0.4.4** を使用します。管理518店舗・10シート、正式HTML Version 1.0.11の登録435店舗と同期しています。
+次回の店舗調査・地図更新には、2026年12月1日に承認された **管理用Excel v0.4.4** を使用します。管理518店舗・10シート、正式HTML Version 1.0.12の登録435店舗と同期しています。
 
 - [正式正本 v0.4.4（所有者のアクセス権が必要）](https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal)
 - ファイル名：`kussoon-sweets-common-master-v0.4.4-20261201.xlsx`
@@ -33,3 +33,5 @@ BAKEY’S Parlorの12月10日以降の再確認案件が未完了なら、実開
 - [v0.4.2 S2検証候補](masters/kussoon-sweets-common-master-v0.4.2-s2-candidate-20261112.xlsx)
 - [v0.4.1検証候補](masters/kussoon-sweets-common-master-v0.4.1-candidate-20261102.xlsx)
 - [S2座標監査の採否と検証結果](../../v2/verification/sweets-s2-coordinate-audit/20261112-final/)（過去の106件の採否履歴）
+
+2026年12月1日のUI修正（PR #830）：PCでも吹き出しの「詳細」から詳細欄へ移動するよう改善。店舗データ・掲載判定・座標・正本Excel v0.4.4の内容とハッシュは変更していません。
