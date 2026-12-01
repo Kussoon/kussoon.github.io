@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "adoption_status": "candidate_unapproved",
+  "audit_date": "2026-12-01",
+  "baseline_commit": "c862e3dde9b5df5553d4bf016d96d9d1975257f3",
+  "approved_baseline": {
+    "version": "1.4.5",
+    "adoption_status": "approved_on_release_merge",
+    "approved_date": "2026-11-21",
+    "data_date": "2026-11-11",
+    "path": "masters/five-city-master-v1.4.5-20261121.xlsx",
+    "sha256": "2014e2238565bdb9d3b0666bad168c2a31552200feceb5c025bcaab2bd237521",
+    "git_blob_sha": "39b9dfc93fce697ea3f052925c2891daaf7925aa",
+    "record_count": 263,
+    "public_count": 262,
+    "listing_counts": {
+      "通常掲載": 245,
+      "参考候補": 17,
+      "閉店履歴": 1
+    },
+    "worksheets": [
+      "概要",
+      "5市店舗マスター",
+      "伊丹33件監査",
+      "除外5件",
+      "更新・検収",
+      "変更履歴",
+      "閉店履歴",
+      "新規掲載保留候補",
+      "未解決事項",
+      "備考原文・公開文校閲履歴",
+      "公開表示文・校閲履歴"
+    ],
+    "adopted_coordinate_changes": [
+      17,
+      97,
+      107,
+      111,
+      112,
+      113,
+      114,
+      207,
+      209
+    ],
+    "coordinate_precision_note": "施設代表点・概略位置を含み、店舗入口を実測した座標ではありません",
+    "previous_master": "masters/five-city-master-v1.4.4-20261111.xlsx"
+  },
+  "candidate_master": {
+    "version": "1.4.6-candidate",
+    "path": "data/bread/reviews/20261201/five-city-master-v1.4.6-candidate-20261201.xlsx",
+    "sha256": "88a1b08606e4833a1480a29b31bd29363d28832b0d45f13fe9938ea8a6865abf",
+    "record_count": 266,
+    "public_count": 265,
+    "listing_counts": {
+      "通常掲載": 250,
+      "参考候補": 15,
+      "閉店履歴": 1
+    },
+    "worksheets": [
+      "概要",
+      "5市店舗マスター",
+      "伊丹33件監査",
+      "除外5件",
+      "更新・検収",
+      "変更履歴",
+      "閉店履歴",
+      "新規掲載保留候補",
+      "未解決事項",
+      "備考原文・公開文校閲履歴",
+      "公開表示文・校閲履歴"
+    ]
+  },
+  "candidate_csv": {
+    "path": "data/bread/reviews/20261201/five-city-master-v1.4.6-candidate-20261201.csv",
+    "sha256": "4c0ee3770f07dd911e19937ccb36931f3ff163184166e58dde463cedf918c529"
+  },
+  "candidate_html": {
+    "version": "1.3.14-preview",
+    "path": "v2/verification/bread-integration/20261201/index.html",
+    "sha256": "c5cdfb04fa2f32bb61146a1c527ad668b97d1a7705afd93cf2cb2020a8f2f1e8"
+  },
+  "official_links": {
+    "before": 178,
+    "after": 185
+  },
+  "new_public_ids": [
+    264,
+    265,
+    266
+  ],
+  "production_manifest_changed": false,
+  "production_html_changed": false,
+  "formal_master_changed": false
+}
