@@ -1,0 +1,1927 @@
+{
+  "summary": {
+    "total_viewport_conditions": 40,
+    "candidate_conditions": 32,
+    "baseline_conditions": 8,
+    "detail_button_cases": 80,
+    "all_passed": true,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "widths": [
+      1366,
+      1000,
+      999,
+      428,
+      375
+    ],
+    "desktop_original_reproduction": "Both maps open details off-screen at1366px; phone375px scrolls into view.",
+    "tile_note": "Background tiles aborted; actual pinned Leaflet/MarkerCluster and CSS used.",
+    "return_tolerance": "Map center within one rendered pixel, zoom exact, preview scrollTop within1px; map visible after return."
+  },
+  "source_comparison": {
+    "sweets": {
+      "source_commit": "1992b742a5a920bb925dd48d06d59d5118035540",
+      "records": 435,
+      "storedata_sha256": "64481b11c825ccb2bb0992744c399dce7bc67e8d609346eef5e71791e8c4a98e",
+      "storedata_bytes_identical": true,
+      "css_unchanged": true,
+      "only_behavior_change": "if(window.innerWidth<1000) -> if(fromSweetPreview||window.innerWidth<1000)",
+      "formal_source_sha256": "c0ed543fea8342953c3c11b9c6a4d48982ff7e73917a475194334c61dde2ae56",
+      "candidate_sha256": "3682e125d2834c4e6bed56ab3c3a14ab2c43121c79b911e53578a620e762c5e7"
+    },
+    "bread": {
+      "source_commit": "1992b742a5a920bb925dd48d06d59d5118035540",
+      "records": 266,
+      "storedata_sha256": "8764b5b2e79a145b5e3d0b8acb30590e3670f03e3527e3ef967227d3b90ee088",
+      "storedata_bytes_identical": true,
+      "css_unchanged": true,
+      "only_behavior_change": "if(window.innerWidth<1000) -> if(fromBreadPreview||window.innerWidth<1000)",
+      "formal_source_sha256": "9fe7f72bd78829c4b99331c937df6b608e4a27f675c04c954d59f061e2bffc40",
+      "candidate_sha256": "661fdb769f8723ee1a7e13f15a66f14744289dfa91ba76671ea8a3c14793cf18"
+    }
+  },
+  "conditions": [
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "formal",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 2248.578125,
+            "bottom": 2583.921875,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 15
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 1716.578125,
+            "bottom": 2079.421875,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 547
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "formal",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 65.1875,
+            "bottom": 446.921875,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3834
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 35.1875,
+            "bottom": 425.34375,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3864
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.578125,
+            "bottom": 509.921875,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2089
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.578125,
+            "bottom": 510.421875,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2116
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.578125,
+            "bottom": 509.921875,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2089
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.578125,
+            "bottom": 510.421875,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2116
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1000,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 175.078125,
+            "bottom": 510.421875,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2506
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.078125,
+            "bottom": 509.921875,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2534
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 999,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.6875,
+            "bottom": 510.03125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2239
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.6875,
+            "bottom": 510.53125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2266
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 154.90625,
+            "bottom": 490.25,
+            "viewport": 926,
+            "title": "BUNDY BAKE",
+            "scrollY": 3620
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 106.90625,
+            "bottom": 469.75,
+            "viewport": 926,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3668
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 154.90625,
+            "bottom": 490.25,
+            "viewport": 926,
+            "title": "BUNDY BAKE",
+            "scrollY": 3620
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 106.90625,
+            "bottom": 469.75,
+            "viewport": 926,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3668
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 57.1875,
+            "bottom": 438.921875,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3842
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 35.1875,
+            "bottom": 425.34375,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3864
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 50.1875,
+            "bottom": 431.921875,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3849
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 40.1875,
+            "bottom": 430.34375,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3859
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "formal",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 2300.953125,
+            "bottom": 2663.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 17
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 1756.953125,
+            "bottom": 2169.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 561
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "formal",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 62.390625,
+            "bottom": 543.9375,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4016
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 44.390625,
+            "bottom": 571.125,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4034
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 139.953125,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2178
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 89.953125,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2228
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 139.953125,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2178
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 89.953125,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2228
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1000,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 90.671875,
+            "bottom": 503.328125,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2556
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 23.671875,
+            "bottom": 505.40625,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2623
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 999,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 140.0625,
+            "bottom": 502.90625,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2315
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 113.0625,
+            "bottom": 503.40625,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2342
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 87.265625,
+            "bottom": 499.921875,
+            "viewport": 926,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4026
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 49.265625,
+            "bottom": 553.5,
+            "viewport": 926,
+            "title": "Plus markets",
+            "scrollY": 4064
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 87.265625,
+            "bottom": 499.921875,
+            "viewport": 926,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4026
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 43.265625,
+            "bottom": 547.5,
+            "viewport": 926,
+            "title": "Plus markets",
+            "scrollY": 4070
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 62.390625,
+            "bottom": 543.9375,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4016
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 44.390625,
+            "bottom": 571.125,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4034
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "chromium",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 62.390625,
+            "bottom": 543.9375,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4016
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 44.390625,
+            "bottom": 571.125,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4034
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "formal",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 2246.75,
+            "bottom": 2582.078125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 16
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 1715.75,
+            "bottom": 2078.578125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 547
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "formal",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 405.75,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 414.171875,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.75,
+            "bottom": 510.078125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2088
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.75,
+            "bottom": 510.578125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2115
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.75,
+            "bottom": 510.078125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2088
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.75,
+            "bottom": 510.578125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2115
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 1000,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 174.875,
+            "bottom": 510.203125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2505
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.875,
+            "bottom": 510.703125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2532
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 999,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 175.125,
+            "bottom": 510.453125,
+            "viewport": 900,
+            "title": "BUNDY BAKE",
+            "scrollY": 2261
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 147.125,
+            "bottom": 509.953125,
+            "viewport": 900,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 2289
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 90.875,
+            "bottom": 426.203125,
+            "viewport": 926,
+            "title": "BUNDY BAKE",
+            "scrollY": 3683
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 63.875,
+            "bottom": 426.703125,
+            "viewport": 926,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3710
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 90.875,
+            "bottom": 426.203125,
+            "viewport": 926,
+            "title": "BUNDY BAKE",
+            "scrollY": 3683
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 63.875,
+            "bottom": 426.703125,
+            "viewport": 926,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3710
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 405.75,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 414.171875,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "sweets",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 405.75,
+            "viewport": 667,
+            "title": "BUNDY BAKE",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 21,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.03125,
+            "bottom": 414.171875,
+            "viewport": 667,
+            "title": "本髙砂屋 西宮阪急店",
+            "scrollY": 3874
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "formal",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 2298.96875,
+            "bottom": 2661.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 27
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": false,
+          "expected_visible": false,
+          "metrics": {
+            "top": 1755.96875,
+            "bottom": 2168.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 570
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "formal",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 505.703125,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 550.890625,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 139.96875,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2186
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 89.96875,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2236
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1366,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 139.96875,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2186
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 89.96875,
+            "bottom": 502.796875,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2236
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 1000,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 90.34375,
+            "bottom": 502.984375,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2564
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.34375,
+            "bottom": 506.0625,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2630
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 999,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 140.40625,
+            "bottom": 503.234375,
+            "viewport": 900,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 2323
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 112.40625,
+            "bottom": 502.734375,
+            "viewport": 900,
+            "title": "Plus markets",
+            "scrollY": 2351
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 38.921875,
+            "bottom": 451.5625,
+            "viewport": 926,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4082
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 23.921875,
+            "bottom": 505.640625,
+            "viewport": 926,
+            "title": "Plus markets",
+            "scrollY": 4097
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 428,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 38.921875,
+            "bottom": 451.5625,
+            "viewport": 926,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4082
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 23.921875,
+            "bottom": 505.640625,
+            "viewport": 926,
+            "title": "Plus markets",
+            "scrollY": 4097
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "light",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 505.703125,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 550.890625,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "kind": "bread",
+      "variant": "candidate",
+      "width": 375,
+      "scheme": "dark",
+      "status": "passed",
+      "checks": [
+        {
+          "mode": "single",
+          "popup_stores": 1,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 505.703125,
+            "viewport": 667,
+            "title": "CONCENT MARKET to table 宝塚店",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "single",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        },
+        {
+          "mode": "multiple",
+          "popup_stores": 3,
+          "detail_visible_in_viewport": true,
+          "expected_visible": true,
+          "metrics": {
+            "top": 24.171875,
+            "bottom": 550.890625,
+            "viewport": 667,
+            "title": "Plus markets",
+            "scrollY": 4043
+          }
+        },
+        {
+          "mode": "multiple",
+          "returned_to_same_map": true,
+          "preview_scroll_preserved": true
+        }
+      ],
+      "page_errors": []
+    }
+  ]
+}
