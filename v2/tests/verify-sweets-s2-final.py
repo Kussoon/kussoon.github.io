@@ -84,5 +84,11 @@ assert len(visible)==392==manifest['initial_display_records']
 assert len(current)-len(visible)==43==manifest['reference_suppressed_records']
 # Accuracy is managed in the private workbook; it is not a shared HTML field.
 assert manifest['public_coordinate_unresolved_records']==84
+assert manifest.get('detail_position_display') is False
+assert hashlib.sha256(current_html.encode()).hexdigest()==manifest['html_sha256']
+guidance=json.loads(re.search(r'const referenceGuidance=(\{.*?\});',current_html)[1])
+assert all('地図ピンの位置精度' not in text and '店舗入口の位置' not in text for text in guidance.values())
+detail=current_html.split('function showDetail(s,',1)[1].split('function ',1)[0]
+assert "['ピンの位置'," not in detail
 assert sum(s['store_id']in added for s in visible)==8
 print('PASS: current approved release435/visible392/master518, unchanged24 coordinates and3 addresses,8 additions/2 removals,43 suppressed references,84 unresolved; private workbook verified separately before release')
