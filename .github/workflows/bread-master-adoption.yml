@@ -16,5 +16,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Verify official workbook byte identity, all 263 Excel/HTML/CSV rows and release delta
+      - name: Verify official workbook byte identity, all formal Excel/HTML/CSV rows and release delta
         run: python3 v2/tests/verify-approved-bread-master.py

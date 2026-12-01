@@ -1,3 +1,5 @@
+> 2026-12-01 正式採用：ユーザーSafari実機確認済み。PR #827でHTML 1.3.14・正式Excel 1.4.6を同時採用。以下の候補表記は検収時の履歴です。
+
 # 阪神間パン屋マップ・12月最終改訂候補
 
 2026-12-01。従来の採用案20件・確定維持4件を保持し、ユーザー最終改訂指示を反映しました。正式公開・PR #827のマージは行いません。
@@ -33,3 +35,5 @@ No.215は公式名称確定・同名のため変更不要。No.135はユーザ�
 正式マスター・本番HTML・正式manifestは変更しません。検証ページの公開と正式採用は別です。iPhone Safari実機はユーザー確認待ちです。
 
 検証コマンド：`python v2/tests/verify-bread-december-20261201.py`、`node v2/tests/verify-bread-december-filter-20261201.mjs`。ExcelはArtifact Toolによる編集後、既存の未変更ZIP部品を保全して保存します。再生成は scripts/bread のbuild・packageスクリプトを使用。編集定義はworkbook-edits.json。現行アプリJSはNo.243の地図検索住所文字列の整合だけを除き保持、クラスタ解除zoom14も保持。
+
+正式正本は ../../masters/five-city-master-v1.4.6-20261201.xlsx 。次回は [1月引継ぎ](JANUARY-2027-HANDOFF.md) を使用してください。
