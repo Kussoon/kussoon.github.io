@@ -81,6 +81,12 @@ def main():
  # Source paths are protected against accidental edits in this branch.
  for p in ['maps/unified-bread-map.html','data/bread/manifest.json','data/bread/README.md','data/bread/masters/five-city-master-v1.4.5-20261121.xlsx','data/bread/views/five-city-master-v1.4.4-20261111.csv']:
   assert subprocess.check_output(['git','show',m['baseline_commit']+':'+p],cwd=ROOT)==(ROOT/p).read_bytes(),p
+ decisions={r['候補番号']:r for r in csv.DictReader((OUT/'decisions.csv').open(encoding='utf-8-sig'))}
+ for cid,no,label in [('BR-D12-051',215,'公式名称確定'),('BR-D12-063',135,'閉店確認済み・履歴維持'),('BR-D12-108',147,'既存掲載確認済み・変更不要'),('BR-D12-109',48,'既存掲載確認済み・変更不要')]:
+  row=decisions[cid];assert int(row['店舗No'])==no and row['判定']==label
+  assert row['unified_key']==next(r['unified_key'] for r in data if r['No.']==no)
+ assert all(r['判定']!='不採用' for r in decisions.values())
+ assert next(r for r in data if r['No.']==215)['店名']=='阪急ベーカリー あまがさき阪神店'
  report.update(records=263,public=262,listing_counts=dict(collections.Counter(s['status'] for s in data)),official_links=182,coordinate_points=252,shared_groups=8,shared_records=18,preserved_original_cells=preserved,worksheet_count=11,change_fields=24,changed_stores=18,new_public_ids=[],new_pending_candidates=12,total_pending_candidates=14,production_unchanged=True,application_js_unchanged=True,browser_validation='not_completed',iphone_safari='not_tested')
  (OUT/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
