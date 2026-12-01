@@ -1,4 +1,4 @@
-name: Bread official master and HTML release candidate
+name: Bread public HTML and private-master metadata
 on:
   pull_request:
     paths:
@@ -16,5 +16,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Verify official workbook byte identity, all formal Excel/HTML/CSV rows and release delta
+      - name: Verify public HTML, private-source metadata and no management-file exposure
         run: python3 v2/tests/verify-approved-bread-master.py

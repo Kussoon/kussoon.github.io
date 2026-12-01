@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_master": {
     "version": "1.4.7",
-    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
+    "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal",
     "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
     "public_count": 256,
@@ -25,15 +25,22 @@
       "備考原文・公開文校閲履歴",
       "公開表示文・校閲履歴"
     ],
-    "adoption_status": "approved_for_release",
+    "adoption_status": "approved",
     "approved_date": "2026-12-01",
     "data_date": "2026-12-01",
-    "previous_master": "masters/five-city-master-v1.4.6-20261201.xlsx",
-    "release_pr": null
+    "previous_master": {
+      "storage": "private_archive",
+      "version": "1.4.6",
+      "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
+    },
+    "release_pr": null,
+    "storage": "chatgpt_library_private",
+    "filename": "five-city-master-v1.4.7-20261201.xlsx",
+    "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446"
   },
   "current_working_master": {
     "version": "1.4.7",
-    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
+    "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal",
     "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
     "public_count": 256,
@@ -56,16 +63,25 @@
       "備考原文・公開文校閲履歴",
       "公開表示文・校閲履歴"
     ],
-    "adoption_status": "approved_for_release",
+    "adoption_status": "approved",
     "approved_date": "2026-12-01",
     "data_date": "2026-12-01",
-    "previous_master": "masters/five-city-master-v1.4.6-20261201.xlsx",
-    "release_pr": null
+    "previous_master": {
+      "storage": "private_archive",
+      "version": "1.4.6",
+      "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
+    },
+    "release_pr": null,
+    "storage": "chatgpt_library_private",
+    "filename": "five-city-master-v1.4.7-20261201.xlsx",
+    "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446"
   },
   "review_csv": {
-    "path": "views/five-city-master-v1.4.7-20261201.csv",
+    "path": null,
     "sha256": "ae67f6ef110ab5bd604964287760e8734642e5d6a8b473fe6b9503fc58dde1b6",
-    "purpose": "read-only synchronized view; not an Excel master replacement"
+    "purpose": "read-only synchronized view; not an Excel master replacement",
+    "storage": "private_archive",
+    "member": "data/bread/views/five-city-master-v1.4.7-20261201.csv"
   },
   "html_release": {
     "version": "1.3.17",
@@ -97,11 +113,24 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "2026-12-01ユーザー指示による1.3.17正式公開。次回監査正本v1.4.7。管理266・公開256・通常250・参考6・閉店履歴1・掲載除外9。",
+  "note": "次回監査は所有者限定の正本v1.4.7を使用。公開マップ1.3.17・公開256・管理266は不変。Excel本体と内部管理資料を公開ブランチへ追加しない。",
   "listing_exclusions": {
-    "path": "reviews/20261201-v1317/listing-exclusions.json",
+    "path": null,
     "count": 9,
     "reason": "ユーザー判断による掲載除外。閉店認定ではない。",
-    "relisting_policy": "最新情報の確認とユーザー判断を経るまで再掲載しない。古い資料のみを根拠に復帰させない。"
+    "relisting_policy": "最新情報の確認とユーザー判断を経るまで再掲載しない。古い資料のみを根拠に復帰させない。",
+    "storage": "private_archive",
+    "member": "data/bread/reviews/20261201-v1317/listing-exclusions.json"
+  },
+  "private_archive": {
+    "path": "https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal",
+    "library_file_id": "libfile_773bf1a6e1388191a951d56fcf5ca878",
+    "filename": "bread-management-private-archive-20261201.zip",
+    "includes": "旧正本・CSV・採否記録・座標監査・除外履歴・1月引き継ぎ・旧西宮Excel"
+  },
+  "privacy": {
+    "current_public_workbooks_removed": true,
+    "historical_git_objects_purged": false,
+    "note": "正本と管理資料を所有者限定保管へ移行。Git履歴・旧ブランチ・過去PRの参照削除は別途必要。過去の取得済みコピーは回収できない。"
   }
 }
