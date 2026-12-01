@@ -67,7 +67,12 @@ assert len(current)==len(current_by_id)==435==manifest['public_html_records']
 assert manifest['version']=='0.4.4' and manifest['adoption_status']=='approved'
 assert manifest['record_count']==518 and manifest['sheets']==10
 assert manifest['record_count']==manifest['normal_records']+manifest['reference_records']+manifest['hidden_records']
-assert manifest['storage']=='chatgpt_library_private' and manifest['sha256'] and manifest['library_file_id']
+assert manifest['storage']=='github_public' and manifest['sha256']
+assert manifest['path']=='masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx'
+public_master=root/'data/sweets'/manifest['path']
+assert hashlib.sha256(public_master.read_bytes()).hexdigest()==manifest['sha256']
+with zipfile.ZipFile(public_master)as public_book:
+ assert public_book.testzip()is None and len(E.fromstring(public_book.read('xl/workbook.xml')).findall('m:sheets/m:sheet',N))==10
 assert ('Ver. '+manifest['html_version']) in current_html and '検証版' not in current_html and 'noindex' not in current_html
 assert 'disableClusteringAtZoom:14' in current_html
 for x in json.loads((folder/'browser-adopted-24.json').read_text()):
@@ -91,4 +96,4 @@ assert all('地図ピンの位置精度' not in text and '店舗入口の位置'
 detail=current_html.split('function showDetail(s,',1)[1].split('function ',1)[0]
 assert "['ピンの位置'," not in detail
 assert sum(s['store_id']in added for s in visible)==8
-print('PASS: current approved release435/visible392/master518, unchanged24 coordinates and3 addresses,8 additions/2 removals,43 suppressed references,84 unresolved; private workbook verified separately before release')
+print('PASS: current approved release435/visible392/master518, unchanged24 coordinates and3 addresses,8 additions/2 removals,43 suppressed references,84 unresolved; public approved workbook hash and10 sheets verified')

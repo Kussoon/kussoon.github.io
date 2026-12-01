@@ -1,4 +1,4 @@
-name: Bread public HTML and private-master metadata
+name: Bread approved public master and HTML
 on:
   pull_request:
     paths:
@@ -16,5 +16,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Verify public HTML, private-source metadata and no management-file exposure
+      - name: Verify approved public workbook, all shared HTML values and publication scope
         run: python3 v2/tests/verify-approved-bread-master.py

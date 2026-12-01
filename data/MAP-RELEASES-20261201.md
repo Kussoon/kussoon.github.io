@@ -5,13 +5,19 @@
 | 対象 | 正式版 | 保存場所・取得先 |
 |---|---|---|
 | パン屋マップ | 1.3.17 | [公開ページ](https://kussoon.com/maps/unified-bread-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-bread-map.html) |
-| パン屋Excel | 1.4.7 | [正式正本を取得（所有者限定）](https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal) |
+| パン屋Excel | 1.4.7 | [公開正本を取得](bread/masters/five-city-master-v1.4.7-20261201.xlsx) |
 | お菓子マップ | 1.0.14 | [公開ページ](https://kussoon.com/maps/unified-sweets-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-sweets-map.html) |
-| お菓子Excel | 0.4.4 | [正式正本を取得（所有者限定）](https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal) |
+| お菓子Excel | 0.4.4 | [公開正本を取得](sweets/masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx) |
 
-パン屋Excel・旧版・CSV・内部監査資料は所有者限定保管へ移行しました。[パン屋管理資料（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal)。過去のGitコミット・旧ブランチ・PRの参照は未削除であり、完全な非公開化は別途対応が必要です。
+パン屋の管理資料は一度所有者限定へ移行しましたが、今回のユーザー指示により最新版Excel1.4.7のみ再公開します。旧版・CSV・内部監査資料は所有者限定保管を維持します。[パン屋管理資料（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal)。過去のGitコミット・旧ブランチ・PR参照は未削除です。今回公開する最新版Excel2点については、非公開化・履歴削除の対象から外します。
 
-お菓子Excelのファイル名は `kussoon-sweets-common-master-v0.4.4-20261201.xlsx`。従来の非公開保管を維持し、Excel本体・管理CSV・内部監査資料を公開GitHubへ追加しません。
+お菓子Excelのファイル名は `kussoon-sweets-common-master-v0.4.4-20261201.xlsx`。今回のユーザー指示により、この最新版Excel本体を公開GitHubへ追加します。管理CSV・内部監査資料の保管範囲は変更しません。
+
+## 最新版Excel2点の公開（今回のPR）
+
+ユーザーの明示指示により、パン屋Excel1.4.7とお菓子Excel0.4.4の本体を公開GitHubへ追加します。公開リポジトリのPRブランチにあるExcelは、マージ前でも誰でも閲覧・ダウンロードできます。公開サイトのExcel取得先はマージ後に反映されます。このPRではマージしません。
+
+パン屋マップ1.3.17とお菓子マップ1.0.14は現在も公開中で、両HTMLを変更しません。両Excelの内容・ハッシュ・全シート・店舗ID・座標・調査履歴も変更しません。今回公開する管理ファイルは上表の最新版2点のみです。
 
 ## SHA-256
 
@@ -44,7 +50,9 @@
 
 2027年1月監査の正本はパン屋v1.4.7、お菓子v0.4.4。開始時に [パン屋manifest](bread/manifest.json) と [お菓子manifest](sweets/manifest.json) の最新版を照合してください。[パン屋の1月引き継ぎ（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal) と、お菓子の所有者限定監査資料を参照します。詳細欄の位置項目を再表示しないでください。
 
-## 管理資料の公開停止とPRへの反映
+## 管理資料の公開停止とPRへの反映（過去の対応）
+
+以下はPR #831までの履歴です。最新版2点の現在の公開範囲は、上記「最新版Excel2点の公開」に従います。
 
 2026年12月1日のユーザー指示に基づき、パン屋Excelも所有者限定保管へ移行しました。正本v1.4.7の内容・ハッシュ・11シートは変更していません。旧版・CSV・採否・座標監査・掲載除外履歴・1月引き継ぎと、西宮の旧Excelを含む36ファイルを非公開アーカイブに保全しています。
 
@@ -53,4 +61,4 @@
 - README・manifest・この公開版記録・PR本文の取得先は所有者限定リンクに更新済みです。今後の公開PRにも管理ファイル本体を追加しません。
 - **過去のGit履歴・旧ブランチ・PR参照の削除は未完了です。現行URLからの撤去だけで完全な非公開化が済んだとは扱いません。過去に取得されたコピーも回収できません。**
 
-ユーザーから「ここまでのことも反映してマージ」の指示を受領し、PR #831で本記録をmainへ取り込みます。両マップの再改訂、Excelの再公開、過去履歴の書き換えを伴うものではありません。
+ユーザーから「ここまでのことも反映してマージ」の指示を受領し、PR #831で当時の記録をmainへ取り込み済みです。両マップの再改訂、Excelの再公開、過去履歴の書き換えを伴うものではありません。

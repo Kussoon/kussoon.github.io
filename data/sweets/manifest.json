@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
-  "approved_master": "https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal",
+  "approved_master": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
   "current_working_master": {
     "version": "0.4.4",
     "adoption_status": "approved",
     "approved_on": "2026-12-01",
-    "storage": "chatgpt_library_private",
+    "storage": "github_public",
     "filename": "kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
-    "path": "https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal",
-    "library_file_id": "libfile_77164d0d1f1c8191a988a34e0989f854",
+    "path": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
     "sha256": "7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d",
     "source_version": "0.4.3",
     "record_count": 518,
@@ -38,7 +37,12 @@
     "ui_note": "詳細欄の位置項目を非表示とし、参考候補の案内文に残る位置精度・店舗入口の説明も削除。住所未確定の注意・掲載理由を維持。全店舗データ・座標・管理正本は変更なし。",
     "previous_ui_release_pr": 830,
     "release_method": "approved_direct_commit",
-    "detail_position_display": false
+    "detail_position_display": false,
+    "private_backup": {
+      "library_file_id": "libfile_77164d0d1f1c8191a988a34e0989f854",
+      "path": "https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal"
+    },
+    "public_url": "https://kussoon.com/data/sweets/masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx"
   },
   "evidence": "../../v2/verification/sweets-s2-coordinate-audit/20261112-final/",
   "previous_approved_master": {
@@ -62,5 +66,5 @@
     "held": 81,
     "pending_evidence": 1
   },
-  "retrieval_note": "The current Excel and audit package require the owner’s ChatGPT Library access. No management workbook or internal audit materials were added to this public branch for this release. Verify the SHA-256 after retrieval. Historical repository XLSX files are not the current source of truth."
+  "retrieval_note": "ユーザーの明示指示により最新版の承認済みExcel0.4.4を公開GitHubへ追加。原本とハッシュは同一。内部監査パッケージ・管理CSVの保管範囲は変更しない。"
 }

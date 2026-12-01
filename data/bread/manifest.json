@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_master": {
     "version": "1.4.7",
-    "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal",
+    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
     "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
     "public_count": 256,
@@ -34,13 +34,17 @@
       "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
     },
     "release_pr": null,
-    "storage": "chatgpt_library_private",
+    "storage": "github_public",
     "filename": "five-city-master-v1.4.7-20261201.xlsx",
-    "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446"
+    "private_backup": {
+      "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446",
+      "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal"
+    },
+    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
   },
   "current_working_master": {
     "version": "1.4.7",
-    "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal",
+    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
     "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
     "record_count": 266,
     "public_count": 256,
@@ -72,9 +76,13 @@
       "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
     },
     "release_pr": null,
-    "storage": "chatgpt_library_private",
+    "storage": "github_public",
     "filename": "five-city-master-v1.4.7-20261201.xlsx",
-    "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446"
+    "private_backup": {
+      "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446",
+      "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal"
+    },
+    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
   },
   "review_csv": {
     "path": null,
@@ -113,7 +121,7 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "次回監査は所有者限定の正本v1.4.7を使用。公開マップ1.3.17・公開256・管理266は不変。Excel本体と内部管理資料を公開ブランチへ追加しない。",
+  "note": "次回監査正本は公開Excel v1.4.7。公開マップ1.3.17・公開256・管理266は不変。公開対象を最新版正本に限定し、管理CSV・監査資料を追加しない。",
   "listing_exclusions": {
     "path": null,
     "count": 9,
@@ -129,8 +137,9 @@
     "includes": "旧正本・CSV・採否記録・座標監査・除外履歴・1月引き継ぎ・旧西宮Excel"
   },
   "privacy": {
-    "current_public_workbooks_removed": true,
+    "current_public_workbooks_removed": false,
     "historical_git_objects_purged": false,
-    "note": "正本と管理資料を所有者限定保管へ移行。Git履歴・旧ブランチ・過去PRの参照削除は別途必要。過去の取得済みコピーは回収できない。"
+    "note": "ユーザーの再公開指示により最新版Excel1.4.7のみ公開。旧版・同期CSV・内部監査資料は所有者限定のまま。過去Git参照の削除は未実施。",
+    "latest_approved_master_public": true
   }
 }
