@@ -118,6 +118,8 @@ header,.container,main,.controls,.searchbar,.options,.lower,#side{min-width:0;ma
 .reset-row{display:flex;justify-content:flex-start;width:100%}
 .reset-row #reset{min-height:42px}
 .stats{padding:12px 2px}
+.stats #city-counts{display:none}
+@media(min-width:1000px){.stats{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.stats #city-counts{display:inline;color:var(--sub)}}
 .footer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
 .footer-actions button,.footer-actions .footer-link{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:9px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;margin:0}
 .footer-actions .footer-top{background:var(--accent);color:var(--accentTxt);font-weight:800;border-color:var(--accent)}
@@ -296,14 +298,14 @@ header h1,header .subtitle{position:relative}
 .map-legend-content strong{font-weight:750}
 @media(prefers-reduced-motion:reduce){.map-legend-control>summary::after{transition:none}}
 </style></head><body>
-<header id="page-top"><h1>阪神間 お菓子マップ</h1><p class="page-release" aria-label="版とデータ更新日"><span>Ver. 1.0.12</span><span>データ更新日：2026年12月1日</span></p><p class="subtitle">西宮・芦屋・尼崎・宝塚・伊丹の5市を横断して探せます</p></header>
+<header id="page-top"><h1>阪神間 お菓子マップ</h1><p class="page-release" aria-label="版とデータ更新日"><span>Ver. 1.0.13</span><span>データ更新日：2026年12月1日</span></p><p class="subtitle">西宮・芦屋・尼崎・宝塚・伊丹の5市を横断して探せます</p></header>
 <main class="container stack">
 <section class="panel controls" aria-label="店舗の絞り込み">
  <div class="searchbar"><input id="search" type="search" placeholder="店名・地名・施設名を検索" aria-label="店舗検索" autocomplete="off"><button type="button" class="smallbtn" id="clear">クリア</button></div>
  <div><strong>市を選択（複数可）</strong><div class="cityset" id="cities"></div></div>
  <div class="options"><div class="category-line"><strong class="category-title" id="category-title">種類</strong><div class="category-controls"><fieldset class="category-radios" aria-labelledby="category-title"><legend class="visually-hidden">種類</legend><label><input type="radio" name="category" value="洋菓子">洋菓子</label><label><input type="radio" name="category" value="和菓子">和菓子</label><label><input type="radio" name="category" value="all" checked>すべて</label></fieldset><button type="button" id="reset" class="smallbtn">条件をリセット</button></div></div></div>
 </section>
-<div class="stats" aria-live="polite"><strong id="display-count"></strong></div>
+<div class="stats" aria-live="polite"><strong id="display-count"></strong><small id="city-counts" aria-label="市別の通常掲載店舗数" title="市別の通常掲載店舗数（絞り込みに連動）"></small></div>
 <div class="lower">
 <section class="panel mapbox" aria-label="店舗地図"><div class="mapbar"><h2>店舗地図</h2></div><div id="map" role="application" aria-label="Leafletお菓子店地図"></div><div id="sweetPinPanel" class="sweet-pin-panel" hidden aria-label="選択した店舗の吹き出し"></div><div id="facilityPanel" class="facilityPanel" hidden aria-live="polite"></div><details class="map-legend-control"><summary>凡例</summary><div class="map-legend-content"><ul><li><strong>緑の丸：</strong>通常掲載</li><li><strong>赤い丸：</strong>参考候補（理由は店舗詳細へ）</li><li><strong>ピン中央の数字：</strong>同じ施設・位置の店舗数</li><li><strong>橙の丸数字：</strong>近接するピンのまとまり</li></ul></div></details></section>
 <section class="stack" id="side"><section class="panel results"><h2>店舗一覧 <span class="muted" id="listcount"></span> <span class="list-order">（市別・店名順：英字／日本語）</span></h2><div id="list" class="resultgrid" aria-live="polite"></div><nav class="pager" aria-label="一覧ページ切替"><button id="prev" type="button">前へ</button><span id="pageinfo"></span><button id="next" type="button">次へ</button></nav></section><section id="detail" class="panel detail" hidden aria-live="polite"></section></section>
@@ -312,7 +314,7 @@ header h1,header .subtitle{position:relative}
 <button id="backToTop" type="button" aria-label="ページの先頭に戻る" title="先頭に戻る" hidden>↑ <span>先頭に戻る</span></button>
 <footer class="sitefooter kussoon-unified-footer" id="page-footer"><div class="container">
 <nav class="footer-actions" aria-label="ページ下部の移動"><div class="footer-links"><a class="footer-link" href="#page-top">このマップの先頭へ</a></div><div class="footer-return"><button id="footerBackTop" type="button" class="footer-top">↑ 先頭に戻る</button></div></nav>
-<p class="sweets-version">Ver. 1.0.12</p>
+<p class="sweets-version">Ver. 1.0.13</p>
 <p class="sweets-version">データ更新日：2026年12月1日</p>
 <nav aria-label="サイト共通案内" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:12px 0;width:100%"><a href="/privacy/">プライバシーポリシー</a></nav>
 <nav class="sweets-footer-info" aria-label="サイト情報">
@@ -461,7 +463,7 @@ function renderMap(){
 }
 function fitVisible(points){map.invalidateSize({pan:false});if(points.length===1){map.setView(points[0],16,{animate:false})}else if(points.length){map.fitBounds(L.latLngBounds(points),{padding:[45,45],maxZoom:16,animate:false})}else{map.setView([34.756,135.37],11,{animate:false})}}
 function goToStore(s){page=Math.max(0,Math.floor(shown.findIndex(x=>x.store_id===s.store_id)/perPage));renderList();centerStore(s);const arr=groups.get(groupKey(s));if(arr&&arr.length>1)openFacility(arr);showDetail(s)}
-function update(refit){shown=data.filter(matches).sort((a,b)=>cityNames.indexOf(a.city)-cityNames.indexOf(b.city)||a.store_name.localeCompare(b.store_name,'ja'));page=0;selectedId=null;$('detail').hidden=true;$('facilityPanel').hidden=true;closeSweetPreview();updateTopButton();const normals=shown.filter(s=>s.map_display==='normal').length;const refs=shown.length-normals;$('display-count').textContent='通常掲載 '+normals+'店／参考候補 '+refs+'店／表示合計 '+shown.length+'店';renderList();if(map){const points=renderMap();if(refit)fitVisible(points)}}
+function update(refit){shown=data.filter(matches).sort((a,b)=>cityNames.indexOf(a.city)-cityNames.indexOf(b.city)||a.store_name.localeCompare(b.store_name,'ja'));page=0;selectedId=null;$('detail').hidden=true;$('facilityPanel').hidden=true;closeSweetPreview();updateTopButton();const normals=shown.filter(s=>s.map_display==='normal').length;const refs=shown.length-normals;$('display-count').textContent='通常掲載 '+normals+'店／参考候補 '+refs+'店／表示合計 '+shown.length+'店';$('city-counts').textContent=cityNames.map(c=>c.replace('市','')+' '+shown.filter(s=>s.city===c&&s.map_display==='normal').length+'店').join('｜');renderList();if(map){const points=renderMap();if(refit)fitVisible(points)}}
 $('search').addEventListener('input',()=>update(true));$('clear').onclick=()=>{$('search').value='';update(true);$('search').focus()};document.querySelectorAll('input[name=category]').forEach(x=>x.addEventListener('change',()=>{event('sweets-category-filter');update(true)}));$('reset').onclick=()=>{selectedCities.clear();for(let c of cityNames)selectedCities.add(c);citywrap.querySelectorAll('input').forEach(x=>x.checked=true);$('search').value='';document.querySelector('input[name=category][value=all]').checked=true;update(true)};function turnPage(delta){page+=delta;renderList();requestAnimationFrame(()=>{const listHead=document.querySelector('#side .results h2');const top=listHead.getBoundingClientRect().top+window.scrollY-105;window.scrollTo({top:Math.max(0,top),behavior:'instant'})});event('sweets-list-page')}$('prev').onclick=()=>turnPage(-1);$('next').onclick=()=>turnPage(1);
 const topButton=$('backToTop');
 function updateTopButton(){const footer=document.querySelector('.sitefooter');const footerVisible=footer.getBoundingClientRect().top<window.innerHeight-30;const scrolled=(window.scrollY||document.documentElement.scrollTop)>=420;topButton.hidden=!scrolled||footerVisible}
@@ -469,7 +471,7 @@ window.addEventListener('scroll',updateTopButton,{passive:true});
 topButton.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('sweets-back-to-top')});$('footerBackTop').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('sweets-footer-back-to-top')});window.addEventListener('resize',updateTopButton,{passive:true});
 updateTopButton();
 if(typeof L==='undefined'){document.getElementById('map').replaceChildren(safeText('p','地図ライブラリを読み込めません。ネット接続をご確認ください。','empty'));update(false);return;}
-map=L.map('map',{scrollWheelZoom:false,zoomControl:false}).setView([34.756,135.37],11);
+map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([34.756,135.37],11);
 // Height toggle is a Leaflet control, anchored to the map's upper-left corner.
 // Resize only the map viewport, never change its center or zoom level.
 const SweetsSizeControl=L.Control.extend({

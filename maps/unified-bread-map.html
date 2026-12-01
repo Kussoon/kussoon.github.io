@@ -988,7 +988,7 @@ header,.container,main,.controls,.searchbar,.options,.lower,#side{min-width:0;ma
 .map-legend-content strong{font-weight:750}
 @media(prefers-reduced-motion:reduce){.map-legend-control>summary::after{transition:none}}
 </style></head><body>
-<header id="page-top"><h1>阪神間 パン屋マップ</h1><p class="page-release" aria-label="版とデータ更新日"><span>Version 1.3.15</span><span>最終更新日：2026年12月1日（一部情報更新）</span></p><p class="subtitle">5市のパン屋をまとめて探せます。</p></header>
+<header id="page-top"><h1>阪神間 パン屋マップ</h1><p class="page-release" aria-label="版とデータ更新日"><span>Version 1.3.16</span><span>最終更新日：2026年12月1日</span></p><p class="subtitle">5市のパン屋をまとめて探せます。</p></header>
 <main class="container stack">
 <section class="panel controls" aria-label="店舗の絞り込み">
  <div class="searchbar"><input id="search" type="search" placeholder="店名・地名・施設名を検索" aria-label="店舗検索" autocomplete="off"><button type="button" class="smallbtn" id="clear">クリア</button></div>
@@ -1010,7 +1010,7 @@ header,.container,main,.controls,.searchbar,.options,.lower,#side{min-width:0;ma
   </div>
   <div class="footer-return"><button id="footerBackTop" type="button" class="footer-top">↑ 先頭に戻る</button></div>
 </nav>
-<p class="bread-footer-version">Version 1.3.15</p>
+<p class="bread-footer-version">Version 1.3.16</p>
 <details class="bread-footer-details">
   <summary>このマップの掲載データについて</summary>
   <p>阪神間5市（西宮・芦屋・尼崎・宝塚・伊丹）のパン屋265件を掲載しています（監査基準日：2026-12-01。一部情報の更新であり、全店の当日営業確認ではありません）。営業状況は変わることがあります。訪問前に各店舗の公式情報をご確認ください。</p>
@@ -1182,7 +1182,7 @@ window.addEventListener('scroll',updateTopButton,{passive:true});
 topButton.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('breads-back-to-top')});$('footerBackTop').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('breads-footer-back-to-top')});window.addEventListener('resize',updateTopButton,{passive:true});
 updateTopButton();
 if(typeof L==='undefined'){document.getElementById('map').replaceChildren(safeText('p','地図ライブラリを読み込めません。ネット接続をご確認ください。','empty'));update(false);return;}
-map=L.map('map',{scrollWheelZoom:false,zoomControl:false,zoomSnap:0.25,zoomDelta:0.5}).setView([34.756,135.37],11);
+map=L.map('map',{scrollWheelZoom:true,zoomControl:false,zoomSnap:0.25,zoomDelta:0.5}).setView([34.756,135.37],11);
 // Height toggle is a Leaflet control, anchored to the map's upper-left corner.
 // Resize only the map viewport, never change its center or zoom level.
 const BreadsSizeControl=L.Control.extend({
