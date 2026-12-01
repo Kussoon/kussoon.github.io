@@ -1,0 +1,45 @@
+# 阪神間のパン屋・お菓子マップとExcel正本（2026年12月1日）
+
+この記録は正式公開済みの版と次回監査用正本の対応を固定します。HTMLや店舗データを再変更するPRではありません。
+
+| 対象 | 正式版 | 保存場所・取得先 |
+|---|---|---|
+| パン屋マップ | 1.3.17 | [公開ページ](https://kussoon.com/maps/unified-bread-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-bread-map.html) |
+| パン屋Excel | 1.4.7 | [正式正本を取得（所有者限定）](https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal) |
+| お菓子マップ | 1.0.14 | [公開ページ](https://kussoon.com/maps/unified-sweets-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-sweets-map.html) |
+| お菓子Excel | 0.4.4 | [正式正本を取得（所有者限定）](https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal) |
+
+パン屋Excel・旧版・CSV・内部監査資料は所有者限定保管へ移行しました。[パン屋管理資料（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal)。過去のGitコミット・旧ブランチ・PRの参照は未削除であり、完全な非公開化は別途対応が必要です。
+
+お菓子Excelのファイル名は `kussoon-sweets-common-master-v0.4.4-20261201.xlsx`。従来の非公開保管を維持し、Excel本体・管理CSV・内部監査資料を公開GitHubへ追加しません。
+
+## SHA-256
+
+| 対象 | SHA-256 |
+|---|---|
+| パン屋HTML 1.3.17 | `821e3bb04ec7c92dd1badb3c62d7a98a588dcdc5f8107d860bc113ce928590ff` |
+| パン屋Excel 1.4.7 | `9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33` |
+| お菓子HTML 1.0.14 | `c39e3dca5fdf34ae64b10bd9e5c25d81df38f01e82f92d928f96539082ce425a` |
+| お菓子Excel 0.4.4 | `7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d` |
+
+## 件数と更新内容
+
+- パン屋：管理266件、公開256件（通常250・参考6）。掲載除外9件と既存閉店履歴1件は別管理。No.120イオン西宮門戸店は参考候補を維持。指定9件のID・座標・調査記録・除外履歴を保持し、古い情報だけで再掲載しません。
+- お菓子：管理518件、HTML登録435件（通常364・参考71）。初期表示392件と非表示43件の従来条件を維持。正本v0.4.4の内容・ハッシュと全店舗データは不変です。
+- 両マップの全店舗詳細で「ピンの位置」項目を表示しません。お菓子の参考候補案内文に残る位置精度・店舗入口の説明も削除し、住所未確定の注意と掲載理由は維持しました。
+- 管理用の座標・位置精度・取得元・調査記録を保持し、地図の座標は変更していません。
+- 市別旧ページは統合マップへの案内で、旧店舗一覧と当該詳細項目の残存はありません。独立ページがない市への新規ページ作成は行っていません。
+
+## 検証と正式公開の記録
+
+パン屋の正式反映は [d3bd98b](https://github.com/Kussoon/kussoon.github.io/commit/d3bd98ba6bd3c798260af6f6e4a9eacd8ca0b606)、お菓子は [66d0d30](https://github.com/Kussoon/kussoon.github.io/commit/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec)。ユーザー指示により正式公開済みです。
+
+- パン屋：Excel11シート・CSV・HTML・manifestの全件照合、ID重複0件、既存ID・全座標・調査記録の保全を確認。[除外履歴と報告（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal)。
+- お菓子：店舗データ435件のJSONが1.0.13と完全一致し、Excel v0.4.4のハッシュを確認。通常364件・参考71件の詳細を直接描画して位置説明が表示されないことを確認。
+- 各マップともChromium/WebKit、PC1366px・iPhone14 Plus相当414px・SE3相当375px、ライト/ダークの計12条件を通過。検索・絞り込み・詳細・地図に戻る・ズームの既存動作を確認しました。
+- 正式公開後にHTML・manifest等のHTTP200と検証済みファイルのSHA-256一致を確認。WebKitのPC幅・スマホ幅でも公開後の動作を確認しました。
+- 今回改訂のiPhone実機確認は実施していません。過去版の実機確認と区別します。
+
+## 次回監査
+
+2027年1月監査の正本はパン屋v1.4.7、お菓子v0.4.4。開始時に [パン屋manifest](bread/manifest.json) と [お菓子manifest](sweets/manifest.json) の最新版を照合してください。[パン屋の1月引き継ぎ（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal) と、お菓子の所有者限定監査資料を参照します。詳細欄の位置項目を再表示しないでください。
