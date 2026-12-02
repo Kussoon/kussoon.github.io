@@ -28,9 +28,23 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .tab{border:1px solid var(--border);background:#f4f8fb;border-radius:8px;min-height:46px;padding:6px 4px;font-size:.85rem;line-height:1.3;font-weight:bold}
 .tab[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tab small{display:block;font-size:.72rem;font-weight:normal;margin-top:3px}
-.selector{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.selector label{font-size:.85rem;font-weight:bold}
-.selector select{flex:1;min-width:0;max-width:100%;padding:10px 34px 10px 9px;border:1px solid #c7d8e5;border-radius:7px;background:white;min-height:46px;font-size:1rem}
+.selector{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.selector-label{font-size:.85rem;font-weight:bold}
+.type-picker{grid-column:1/-1;position:relative;min-width:0;z-index:10}
+.type-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 14px 10px 9px;border:1px solid #c7d8e5;border-radius:7px;background:white;min-height:46px;font-size:1rem;text-align:left}
+.type-trigger::after{content:"";flex:none;width:9px;height:9px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin:0 4px 5px}
+.type-trigger[aria-expanded=true]::after{transform:rotate(225deg);margin:5px 4px 0}
+#typeValue{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-options{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:420px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #b9ccd9;border-radius:9px;box-shadow:0 6px 20px #20374630;z-index:20;touch-action:pan-y}
+.type-options.above{top:auto;bottom:calc(100% + 4px)}
+.type-option{position:relative;padding:10px 12px 10px 32px;line-height:1.42;cursor:pointer;overflow-wrap:anywhere}
+.type-option + .type-option{border-top:1px solid #e5edf2}
+.type-option[aria-selected=true]{background:#e8f3fa;font-weight:700}
+.type-option[aria-selected=true]::before{content:"✓";position:absolute;left:10px;top:10px;color:#245b82;font-weight:700}
+.type-option.active{background:#d9eaf5;outline:2px solid #3984bb;outline-offset:-2px}
+.choice-name,.choice-category{display:block}
+.choice-category{white-space:nowrap;color:var(--muted)}
+.type-option[aria-selected=true] .choice-category{color:#245b82}
 .controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .control{padding:8px 14px;border-radius:7px;border:1px solid #c2d4e2;background:#f4f8fb;min-height:44px;font-size:.9rem;font-weight:700}
 .control.primary{background:#1e6795;color:white;border-color:#1e6795}
@@ -156,7 +170,7 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
-@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -168,7 +182,7 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.5　検証版</span></div>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.6　検証版</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
 <div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は0.5秒間隔で切り替え、強い明暗差は避けています。「音声が出ています」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
@@ -179,9 +193,12 @@ window.kussoonUmamiBeforeSend=function(type,payload){
     <button class="tab" type="button" data-group="2" aria-pressed="false">短い動画<small>3種類</small></button>
     <button class="tab" type="button" data-group="3" aria-pressed="false">スマホアプリ<small>4種類</small></button>
   </div>
-  <div class="selector"><label for="type">広告の種類</label><select id="type"></select></div>
-  <div class="controls">
-    <span id="count"></span>
+  <div class="selector">
+    <span class="selector-label" id="typeLabel">広告の種類</span><span id="count"></span>
+    <div class="type-picker" id="typePicker">
+      <button type="button" class="type-trigger" id="type" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="typeOptions" aria-labelledby="typeLabel typeValue"><span id="typeValue"></span></button>
+      <div class="type-options" id="typeOptions" role="listbox" aria-labelledby="typeLabel" hidden></div>
+    </div>
   </div>
   <div class="explain">
     <h2 id="heading"><span id="headingText"></span><span class="no-audio" id="noAudio" hidden>(ここでは音声は出ません)</span></h2><p id="description"></p><p class="rule" id="rule"></p>
@@ -248,6 +265,8 @@ const groupLabels=['PC Web','スマホWeb','短い動画','スマホアプリ'];
 const choiceTitle=n=>(n+1)+'. '+choices[n].item[1]+'【'+groupLabels[choices[n].g]+'】';
 const $=id=>document.getElementById(id);
 const screen=$('screen'),shell=$('shell'),select=$('type'),status=$('status'),densityInfo=$('densityInfo');
+const picker=$('typePicker'),optionList=$('typeOptions'),optionNodes=[];
+let selectedIndex=0,activeIndex=0;
 let g=0,i=0,running=false,generation=0,timers=[],listeners=[],scroller=null;
 const current=()=>groups[g].items[i];
 const mode=()=>current()[0];
@@ -263,12 +282,43 @@ function listen(el,event,fn,opts){el.addEventListener(event,fn,opts);listeners.p
 function clearRun(){generation++;running=false;timers.forEach(([id,repeat])=>repeat?clearInterval(id):clearTimeout(id));timers=[];listeners.forEach(remove=>remove());listeners=[];scroller=null;screen.replaceChildren();densityInfo.hidden=true;densityInfo.textContent=''}
 function el(tag,cls='',html=''){const node=document.createElement(tag);if(cls)node.className=cls;if(html)node.innerHTML=html;return node}
 function button(text,cls,handler){const b=el('button',cls);b.type='button';b.textContent=text;b.addEventListener('click',handler);return b}
+function closeOptions(){
+  optionList.hidden=true;select.setAttribute('aria-expanded','false');select.removeAttribute('aria-activedescendant');
+  optionNodes.forEach(node=>node.classList.remove('active'));
+}
+function positionOptions(){
+  if(optionList.hidden)return;
+  const rect=select.getBoundingClientRect(),vp=window.visualViewport;
+  const top=vp?vp.offsetTop:0,bottom=top+(vp?vp.height:window.innerHeight);
+  const below=bottom-rect.bottom-12,above=rect.top-top-12;
+  const placeAbove=below<240&&above>below;
+  optionList.classList.toggle('above',placeAbove);
+  optionList.style.maxHeight=Math.max(80,Math.min(420,placeAbove?above:below))+'px';
+}
+function setActive(n){
+  activeIndex=Math.max(0,Math.min(choices.length-1,n));
+  optionNodes.forEach((node,index)=>node.classList.toggle('active',index===activeIndex));
+  const option=optionNodes[activeIndex];
+  select.setAttribute('aria-activedescendant',option.id);
+  const y=option.offsetTop;
+  if(y<optionList.scrollTop)optionList.scrollTop=y;
+  else if(y+option.offsetHeight>optionList.scrollTop+optionList.clientHeight)optionList.scrollTop=y+option.offsetHeight-optionList.clientHeight;
+}
+function openOptions(){
+  optionList.hidden=false;select.setAttribute('aria-expanded','true');
+  positionOptions();setActive(selectedIndex);
+}
+function choose(n){
+  const chosen=choices[n];if(!chosen)return;
+  g=chosen.g;i=chosen.i;refresh();
+}
 function setGroup(n){g=n;i=0;refresh()}
 function refresh(){
   clearRun();
   document.querySelectorAll('.tab').forEach((b,n)=>b.setAttribute('aria-pressed',String(g===n)));
   const offset=groups.slice(0,g).reduce((a,x)=>a+x.items.length,0);
-  select.value=String(offset+i);const item=current();
+  selectedIndex=offset+i;closeOptions();$('typeValue').textContent=choiceTitle(selectedIndex);select.title=choiceTitle(selectedIndex);
+  optionNodes.forEach((node,index)=>node.setAttribute('aria-selected',String(index===selectedIndex)));const item=current();
   $('headingText').textContent=choiceTitle(offset+i);$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';$('tip').textContent=item[4];
   $('count').textContent=(offset+i+1)+' / 23';
   $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
@@ -493,11 +543,31 @@ function start(){
   if(g===2){videoBase(true);setStatus('本編の再生ボタンを押してください。')}
   else if(g===3){appBase(true,mode()==='appLaunch');setStatus(mode()==='appLaunch'?'アプリアイコンを押してください。':'ゲームのマスを押してください。')}
   else webStart();
-  $('simulation').scrollIntoView({block:'start',behavior:'auto'});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setGroup(Number(b.dataset.group))));
-select.replaceChildren(...choices.map((choice,n)=>{const op=document.createElement('option');op.value=String(n);op.textContent=choiceTitle(n);return op}));
-select.addEventListener('change',()=>{const chosen=choices[Number(select.value)];if(!chosen)return;g=chosen.g;i=chosen.i;refresh()});
+choices.forEach((choice,n)=>{
+  const op=el('div','type-option');op.id='type-option-'+n;op.setAttribute('role','option');op.setAttribute('aria-selected','false');
+  const name=el('span','choice-name');name.textContent=(n+1)+'. '+choice.item[1];
+  const category=el('span','choice-category');category.textContent='【'+groupLabels[choice.g]+'】';
+  op.append(name,category);op.addEventListener('click',()=>{choose(n);select.focus({preventScroll:true})});optionNodes.push(op);optionList.append(op);
+});
+select.addEventListener('click',()=>{if(optionList.hidden)openOptions();else closeOptions()});
+select.addEventListener('keydown',e=>{
+  const key=e.key;
+  if(key==='Escape'&&!optionList.hidden){e.preventDefault();e.stopPropagation();closeOptions();return}
+  if(key==='Tab'){closeOptions();return}
+  if(!['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(key))return;
+  e.preventDefault();
+  if(optionList.hidden){openOptions();if(key==='Home')setActive(0);if(key==='End')setActive(choices.length-1);return}
+  if(key==='ArrowDown')setActive(activeIndex+1);
+  else if(key==='ArrowUp')setActive(activeIndex-1);
+  else if(key==='Home')setActive(0);
+  else if(key==='End')setActive(choices.length-1);
+  else choose(activeIndex);
+});
+document.addEventListener('click',e=>{if(!optionList.hidden&&!picker.contains(e.target))closeOptions()});
+window.addEventListener('resize',positionOptions);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',positionOptions);
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{refresh();setStatus('体験を終了し、初期状態に戻りました。')});
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
