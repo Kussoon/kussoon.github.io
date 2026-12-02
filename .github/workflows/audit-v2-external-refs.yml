@@ -1,0 +1,24 @@
+name: V2 references outside V2 audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-v2-external-refs.cjs'
+      - '.github/workflows/audit-v2-external-refs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventory references without modifying files
+        run: node scripts/audit-v2-external-refs.cjs v2-dependency-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-external-reference-audit
+          path: v2-dependency-audit.json
