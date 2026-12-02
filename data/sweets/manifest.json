@@ -66,5 +66,26 @@
     "held": 81,
     "pending_evidence": 1
   },
-  "retrieval_note": "ユーザーの明示指示により最新版の承認済みExcel0.4.4を公開GitHubへ追加。原本とハッシュは同一。内部監査パッケージ・管理CSVの保管範囲は変更しない。"
+  "retrieval_note": "ユーザーの明示指示により最新版の承認済みExcel0.4.4を公開GitHubへ追加。原本とハッシュは同一。内部監査パッケージ・管理CSVの保管範囲は変更しない。",
+  "pending_candidate": {
+    "html": {
+      "version": "1.0.15",
+      "path": "../../v2/verification/map-display-policy/20261202/sweets.html",
+      "status": "awaiting_user_device_confirmation"
+    },
+    "master": {
+      "version": "0.4.5",
+      "filename": "kussoon-sweets-common-master-v0.4.5-candidate-20261202.xlsx",
+      "path": null,
+      "storage": "private_library_candidate",
+      "record_count": 518,
+      "public_html_records": 435,
+      "initial_display_records": 392,
+      "normal_records": 364,
+      "reference_records": 71,
+      "reference_suppressed_records": 43,
+      "sheets": 10
+    },
+    "policy": "吹き出し公式リンクはサイト優先・SNS次点。位置精度・入口特定の注意文を公開画面から除去。所在地と住所代表点は許容し、所在地不明・住所座標不一致は調査継続。店舗数・ID・掲載区分・座標は不変。"
+  }
 }

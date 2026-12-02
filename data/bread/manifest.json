@@ -121,7 +121,7 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "次回監査正本は公開Excel v1.4.7。公開マップ1.3.17・公開256・管理266は不変。公開対象を最新版正本に限定し、管理CSV・監査資料を追加しない。",
+  "note": "次回監査正本は公開Excel v1.4.7。公開マップ1.3.17・公開256・管理266は不変。公開対象を最新版正本に限定し、管理CSV・監査資料を追加しない。 2026-12-02候補：V2の表示仕様候補を確認中。正式版1.3.17・正本v1.4.7は実機確認と承認まで維持。",
   "listing_exclusions": {
     "path": null,
     "count": 9,
@@ -141,5 +141,21 @@
     "historical_git_objects_purged": false,
     "note": "ユーザーの再公開指示により最新版Excel1.4.7のみ公開。旧版・同期CSV・内部監査資料は所有者限定のまま。過去Git参照の削除は未実施。",
     "latest_approved_master_public": true
+  },
+  "pending_candidate": {
+    "html": {
+      "version": "1.3.18",
+      "path": "../../v2/verification/map-display-policy/20261202/bread.html",
+      "status": "awaiting_user_device_confirmation"
+    },
+    "master": {
+      "version": "1.4.8",
+      "filename": "five-city-master-v1.4.8-candidate-20261202.xlsx",
+      "path": null,
+      "storage": "private_library_candidate",
+      "record_count": 266,
+      "public_count": 256
+    },
+    "policy": "吹き出し公式リンクはサイト優先・SNS次点。位置精度・入口特定の注意文を公開画面から除去。所在地と住所代表点は許容し、所在地不明・住所座標不一致は調査継続。店舗数・ID・掲載区分・座標は不変。"
   }
 }
