@@ -28,12 +28,12 @@
       "library_file_id": "libfile_4c3607843e208191ba62a2feb497dced",
       "member": "master-518.csv"
     },
-    "html_version": "1.0.14",
+    "html_version": "1.0.16",
     "public_html": "../../maps/unified-sweets-map.html",
     "next_monthly_audit": "2027-01-01",
-    "html_sha256": "c39e3dca5fdf34ae64b10bd9e5c25d81df38f01e82f92d928f96539082ce425a",
-    "ui_release_pr": null,
-    "data_unchanged_from_html_version": "1.0.11",
+    "html_sha256": "40d7d70ddbf650734f9d910b932b583f735cb4f05abe135301210f2ab66299e4",
+    "ui_release_pr": 833,
+    "data_unchanged_from_html_version": "1.0.14",
     "ui_note": "詳細欄の位置項目を非表示とし、参考候補の案内文に残る位置精度・店舗入口の説明も削除。住所未確定の注意・掲載理由を維持。全店舗データ・座標・管理正本は変更なし。",
     "previous_ui_release_pr": 830,
     "release_method": "approved_direct_commit",
@@ -69,9 +69,9 @@
   "retrieval_note": "ユーザーの明示指示により最新版の承認済みExcel0.4.4を公開GitHubへ追加。原本とハッシュは同一。内部監査パッケージ・管理CSVの保管範囲は変更しない。",
   "pending_candidate": {
     "html": {
-      "version": "1.0.15",
-      "path": "../../v2/verification/map-display-policy/20261202/sweets.html",
-      "status": "awaiting_user_device_confirmation"
+      "version": "1.0.16",
+      "path": "../../v2/verification/map-content-audit/20261202/sweets.html",
+      "status": "published_from_user_authorized_release"
     },
     "master": {
       "version": "0.4.5",
