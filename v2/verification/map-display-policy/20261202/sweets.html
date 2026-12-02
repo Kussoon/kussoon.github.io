@@ -336,7 +336,10 @@ const $=id=>document.getElementById(id), selectedCities=new Set(cityNames);let s
 const perPage=24;
 const categoryValue=()=>document.querySelector('input[name=category]:checked').value;
 // Only references with explicit affirmative operational evidence become visible by default.
-function isOfficialSocialUrl(url){try{const h=new URL(url).hostname.toLowerCase().replace(/^www\\./,'');return ['instagram.com','facebook.com','fb.com','x.com','twitter.com','tiktok.com','youtube.com','youtu.be','threads.net','line.me','lin.ee'].some(d=>h===d||h.endsWith('.'+d))}catch(_){return false}}\nfunction sweetsPopupOfficialUrl(store){const site=store.official_url||'';if(site&&!isOfficialSocialUrl(site))return site;return store.official_sns|| (isOfficialSocialUrl(site)?site:'')}\nfunction scrubLocationText(value){return String(value??'').split(/(?<=[。！？])|\\n/).filter(x=>!/(住所に基づく暫定位置|暫定(?:的な)?位置|入口未確認|入口は未確認|店舗入口.{0,30}(?:示すものではありません|未確認|とは限りません)|入口.{0,20}(?:未確認|とは限りません)|位置.{0,20}(?:精度.{0,10}(?:未確認|不明|確認が必要)|未確認)|地図ピン.{0,20}(?:精度|未確認)|座標.{0,15}(?:未確認|不明)|施設の代表位置を示しています|施設代表点（店舗入口ではありません）)/.test(x)).join('').replace(/\\s+/g,' ').trim()}\nfunction sweetsOfficialLinkLabel(url) {
+function isOfficialSocialUrl(url){try{const h=new URL(url).hostname.toLowerCase().replace(/^www\./,'');return ['instagram.com','facebook.com','fb.com','x.com','twitter.com','tiktok.com','youtube.com','youtu.be','threads.net','line.me','lin.ee'].some(d=>h===d||h.endsWith('.'+d))}catch(_){return false}}
+function sweetsPopupOfficialUrl(store){const site=store.official_url||'';if(site&&!isOfficialSocialUrl(site))return site;return store.official_sns|| (isOfficialSocialUrl(site)?site:'')}
+function scrubLocationText(value){return String(value??'').split(/(?<=[。！？])|\n/).filter(x=>!/(住所に基づく暫定位置|暫定(?:的な)?位置|入口未確認|入口は未確認|店舗入口.{0,30}(?:示すものではありません|未確認|とは限りません)|入口.{0,20}(?:未確認|とは限りません)|位置.{0,20}(?:精度.{0,10}(?:未確認|不明|確認が必要)|未確認)|地図ピン.{0,20}(?:精度|未確認)|座標.{0,15}(?:未確認|不明)|施設の代表位置を示しています|施設代表点（店舗入口ではありません）)/.test(x)).join('').replace(/\s+/g,' ').trim()}
+function sweetsOfficialLinkLabel(url) {
   if (!url) return '公式';
   try {
     const host = new URL(url).hostname.toLowerCase();
