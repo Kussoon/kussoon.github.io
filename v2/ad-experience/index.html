@@ -41,9 +41,10 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .explain h2{margin:0 0 4px;font-size:1.15rem;line-height:1.45}
 .explain p{margin:0;font-size:.91rem;color:#43596a}
 .explain .rule{margin-top:7px;font-size:.84rem;color:#7b4b16}
-.simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px}
-.sim-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:.79rem;font-weight:bold;color:#4b6378}
-#status{min-height:2em;font-weight:normal;line-height:1.45;max-width:75%;text-align:right}
+.simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px;scroll-margin-top:8px}
+.sim-header{display:flex;align-items:center;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;margin-bottom:8px;font-size:.79rem;font-weight:bold;color:#4b6378}
+.sim-header .stage-stop{min-height:36px;border:1px solid #dfb5ac;background:#fff7f4;color:#912d1c;border-radius:6px;padding:5px 10px;font-weight:bold;font-size:.8rem}
+#status{width:100%;font-weight:normal;line-height:1.45;text-align:left}
 .shell{margin:auto;width:100%;max-width:780px;border:2px solid #304457;border-radius:12px;background:#dbe5ec;overflow:hidden;box-shadow:0 5px 20px #1c3e5519}
 .shell.phone{max-width:354px;border:5px solid #304457;border-radius:24px;padding:0}
 .shell.video{max-width:680px}
@@ -53,8 +54,8 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .address{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#fff;border:1px solid #c3cfd8;border-radius:5px;padding:2px 8px;flex:1}
 .phone .chrome{padding:7px 8px;justify-content:center}
 .phone .dots{display:none}
-.screen{position:relative;width:100%;height:400px;background:#fff;overflow:hidden;isolation:isolate;color:#223242}
-.phone .screen{height:clamp(355px,65vh,475px)}
+.screen{position:relative;width:100%;height:clamp(240px,60vh,400px);background:#fff;overflow:hidden;isolation:isolate;color:#223242}
+.phone .screen{height:clamp(300px,63vh,475px)}
 .video .screen{height:auto;aspect-ratio:16/9;background:#172832}
 .scroller{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:auto;background:#fff}
 .article{max-width:660px;margin:0 auto;background:#fff}
@@ -136,11 +137,11 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .app-label{font-size:.8rem;font-weight:700}
 #densityInfo{margin:9px auto 0;max-width:780px;padding:8px 12px;border-radius:7px;background:#fff9ea;color:#684c20;font-size:.82rem}
 #densityInfo[hidden]{display:none}
-.tip{font-size:.8rem;color:var(--muted);margin:10px 0 0;text-align:center}
+.tip{font-size:.8rem;color:var(--muted);margin:0 0 9px;text-align:left}
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
-@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:365px}.article-block{padding:13px}.ad .big{font-size:1.1rem}.video .screen{aspect-ratio:4/3}.video-overlay .tagline{font-size:.7rem}.video-overlay .fake-cta{display:none}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.ad .big{font-size:1.1rem}.video .screen{aspect-ratio:4/3}.video-overlay .tagline{font-size:.7rem}.video-overlay .fake-cta{display:none}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -152,7 +153,7 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.1　検証版</span></div>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.2　検証版</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
 <div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は色の差を抑え、ゆっくりした切り替えにしています。いつでも「中断・リセット」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
@@ -174,14 +175,14 @@ window.kussoonUmamiBeforeSend=function(type,payload){
   <div class="explain">
     <h2 id="heading"></h2><p id="description"></p><p class="rule" id="rule"></p>
   </div>
-  <div class="simulation">
-    <div class="sim-header"><span>疑似体験画面</span><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
+  <div class="simulation" id="simulation">
+    <div class="sim-header"><span>疑似体験画面</span><button id="stageStop" class="stage-stop" type="button">中断・設定へ戻る</button><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
+    <p class="tip" id="tip"></p>
     <div id="shell" class="shell">
       <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span id="address" class="address">おでかけ日和（架空サイト）</span></div>
       <div id="screen" class="screen"></div>
     </div>
     <div id="densityInfo" hidden></div>
-    <p class="tip" id="tip"></p>
   </div>
 </section>
 <section class="sources">
@@ -471,12 +472,14 @@ function start(){
   clearRun();running=true;$('start').disabled=true;
   if(g===2){videoBase(true);setStatus('本編の再生ボタンを押してください。')}
   else if(g===3){appBase(true,mode()==='appLaunch');setStatus(mode()==='appLaunch'?'アプリアイコンを押してください。':'ゲームのマスを押してください。')}
-  else webStart()
+  else webStart();
+  $('simulation').scrollIntoView({block:'start',behavior:'auto'});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setGroup(Number(b.dataset.group))));
 select.addEventListener('change',()=>{i=Number(select.value);refresh()});
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。')});
+$('stageStop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。');$('start').scrollIntoView({block:'center',behavior:'auto'});$('start').focus({preventScroll:true})});
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running){refresh();setStatus('体験を中断しました。')}});
 refresh();
