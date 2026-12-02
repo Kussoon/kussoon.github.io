@@ -19,10 +19,21 @@ for (const file of files) {
   let lineNo = 0;
   for (const line of txt.split(/\r?\n/)) {
     lineNo++;
-    if (!/(?:\/v2\/|(?:\.\.\/)+v2\/|(?:^|[ "'(\t])v2\/)/i.test(line)) continue;
-    const scope = file.startsWith('.github/') ? 'ci' : file.startsWith('scripts/') ? 'dev-script' : /\.(?:md|txt|csv)$/i.test(file) ? 'documentation' : 'site';
-    byClass[scope] = (byClass[scope] || 0) + 1;
-    matches.push({file, line: lineNo, scope, text: line.slice(0, 900)});
+    // Exclude accidental "/v2/" byte sequences inside inline base64 fonts/images.
+    const checked = line.replace(/data:[^,\s"'<>]*;base64,[A-Za-z0-9+/=]+/gi, '[inline-base64-data]');
+    const pattern = /\/v2\/|(?:\.\.\/)+v2\/|(?:^|[ "'(\t])v2\//gi;
+    let match;
+    while ((match = pattern.exec(checked)) !== null) {
+      // Some legacy HTML embeds multi-megabyte base64 strings outside data: URIs.
+      // A V2-like substring surrounded by 48 base64 characters is encoded data, not a URL.
+      const left = checked.slice(Math.max(0, match.index - 48), match.index);
+      const right = checked.slice(match.index + match[0].length, match.index + match[0].length + 48);
+      if (left.length === 48 && right.length === 48 && /^[A-Za-z0-9+/=]+$/.test(left) && /^[A-Za-z0-9+/=]+$/.test(right)) continue;
+      const scope = file.startsWith('.github/') ? 'ci' : file.startsWith('scripts/') ? 'dev-script' : /\.(?:md|txt|csv)$/i.test(file) ? 'documentation' : 'site';
+      byClass[scope] = (byClass[scope] || 0) + 1;
+      const start = Math.max(0, match.index - 80);
+      matches.push({file, line: lineNo, scope, matched: match[0], text: checked.slice(start, match.index + 280)});
+    }
   }
 }
 const report = {
