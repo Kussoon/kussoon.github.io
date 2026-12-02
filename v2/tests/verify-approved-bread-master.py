@@ -16,8 +16,8 @@ def sheet(z,i):
  return rows
 def check(data=None):
  m=json.loads((D/'manifest.json').read_text());a=m['approved_master'];html=(R/m['html_release']['path']).read_text()
- assert a['storage']=='github_public' and a['version']=='1.4.7'
- assert a['path']=='masters/five-city-master-v1.4.7-20261201.xlsx'
+ assert a['storage']=='github_public' and a['version']=='1.4.8'
+ assert a['path']=='masters/five-city-master-v1.4.8-20261202.xlsx'
  assert m['current_working_master']==a
  assert hashlib.sha256(html.encode()).hexdigest()==m['html_release']['sha256']
  assert ('Version '+m['html_release']['version']) in html and 'noindex' not in html
