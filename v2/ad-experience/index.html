@@ -38,14 +38,14 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .control.nav{padding-inline:10px}
 #count{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);margin-left:auto}
 .explain{border-top:1px solid #e3ebf1;padding-top:10px;margin-top:10px}
-.explain-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-bottom:4px}
-.explain h2{margin:0;font-size:1.15rem;line-height:1.45}
-.no-audio{margin-left:auto;color:#b32623;font-size:clamp(.7rem,2.9vw,.9rem);font-weight:800;white-space:nowrap;line-height:1.4}
+.explain h2{margin:0 0 4px;font-size:1.15rem;line-height:1.45}
+.no-audio{display:inline-block;color:#b32623;font:inherit;white-space:nowrap;margin-left:.2em;max-width:100%}
 .explain p{margin:0;font-size:.91rem;color:#43596a}
 .explain .rule{margin-top:7px;font-size:.84rem;color:#7b4b16}
 .simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px;scroll-margin-top:8px}
 .sim-header{display:flex;align-items:center;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;margin-bottom:8px;font-size:.79rem;font-weight:bold;color:#4b6378}
-.experience-controls{margin:0 auto 7px;max-width:780px;justify-content:center}
+.experience-controls{margin:0 auto 7px;max-width:780px;justify-content:center;flex-wrap:nowrap}
+.experience-controls .control{white-space:nowrap;flex:0 0 auto}
 .simulation:has(.shell.phone) .experience-controls{max-width:354px}
 .simulation:has(.shell.video) .experience-controls{max-width:680px}
 #status{width:100%;font-weight:normal;line-height:1.45;text-align:left}
@@ -156,7 +156,7 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
-@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -168,10 +168,10 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.4　検証版</span></div>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.5　検証版</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
-<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は0.5秒間隔で切り替え、強い明暗差は避けています。「音声が出ています」と表示される場合も実際は無音です。いつでも「中断・リセット」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
+<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は0.5秒間隔で切り替え、強い明暗差は避けています。「音声が出ています」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
 <section class="panel" aria-label="広告疑似体験">
   <div class="tabs" id="tabs" aria-label="閲覧環境">
     <button class="tab" type="button" data-group="0" aria-pressed="true">PCのWeb<small>6種類</small></button>
@@ -181,19 +181,19 @@ window.kussoonUmamiBeforeSend=function(type,payload){
   </div>
   <div class="selector"><label for="type">広告の種類</label><select id="type"></select></div>
   <div class="controls">
-    <button id="prev" class="control nav" type="button">← 前へ</button>
-    <button id="next" class="control nav" type="button">次へ →</button>
     <span id="count"></span>
   </div>
   <div class="explain">
-    <div class="explain-title"><h2 id="heading"></h2><span class="no-audio" id="noAudio" hidden>ここでは音声は出ません</span></div><p id="description"></p><p class="rule" id="rule"></p>
+    <h2 id="heading"><span id="headingText"></span><span class="no-audio" id="noAudio" hidden>(ここでは音声は出ません)</span></h2><p id="description"></p><p class="rule" id="rule"></p>
   </div>
   <div class="simulation" id="simulation">
     <div class="sim-header"><span>疑似体験画面</span><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
     <p class="tip" id="tip"></p>
     <div class="controls experience-controls">
       <button id="start" class="control primary" type="button">体験を開始</button>
-      <button id="stop" class="control stop" type="button">中断・リセット</button>
+      <button id="stop" class="control stop" type="button">やめる</button>
+      <button id="prev" class="control nav" type="button">← 前へ</button>
+      <button id="next" class="control nav" type="button">次へ →</button>
     </div>
     <div id="shell" class="shell">
       <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span id="address" class="address">おでかけ日和（架空サイト）</span></div>
@@ -223,7 +223,7 @@ const groups=[
     ['popup','ポップアップ広告','記事を読み始めると突然広告が重なります。','閉じられるタイプも対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
     ['pre','プレスティシャル広告','ページを読む前に広告が挟まります。','スマホでは待ち時間付き・待ち時間なしの両方が対象です。','閉じると目的の記事に進みます（待ち時間なしの例）。'],
     ['density30','広告密度30%超','画面が狭いうえ、記事の途中に大きな広告が繰り返し現れます。','スマホではメインコンテンツの縦の長さの30%超が対象です。','記事を下まで読み進めてください。'],
-    ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。','強い明暗差を避け、広告全体の色を0.5秒間隔で切り替えます。','広告の横をスクロールしてみてください。'],
+    ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。','強い明暗差を避け、広告全体の色を0.5秒間隔で切り替えます。','スクロールしてみてください。'],
     ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。','','操作なしで動画が動き始める様子を確認してください。'],
     ['postwait','カウントダウン付きポスティシャル広告','次の記事へのリンクを押すと広告が出て、遷移が中断されます。','すぐ閉じられず、待ち時間が発生する形式です。','画面内の「次の記事を読む」を押してください。'],
     ['scrollover','全画面スクロールオーバー広告','スクロール中に大きな広告がコンテンツに重なります。','コンテンツに重なり、スクロールで移動させる大きな広告です。','少しずつ画面内を下にスクロールし、重なる広告をどかしてください。'],
@@ -244,6 +244,8 @@ const groups=[
   ]}
 ];
 const choices=groups.flatMap((group,g)=>group.items.map((item,i)=>({g,i,item})));
+const groupLabels=['PC Web','スマホWeb','短い動画','スマホアプリ'];
+const choiceTitle=n=>(n+1)+'. '+choices[n].item[1]+'【'+groupLabels[choices[n].g]+'】';
 const $=id=>document.getElementById(id);
 const screen=$('screen'),shell=$('shell'),select=$('type'),status=$('status'),densityInfo=$('densityInfo');
 let g=0,i=0,running=false,generation=0,timers=[],listeners=[],scroller=null;
@@ -267,7 +269,7 @@ function refresh(){
   document.querySelectorAll('.tab').forEach((b,n)=>b.setAttribute('aria-pressed',String(g===n)));
   const offset=groups.slice(0,g).reduce((a,x)=>a+x.items.length,0);
   select.value=String(offset+i);const item=current();
-  $('heading').textContent=item[1];$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';$('tip').textContent=item[4];
+  $('headingText').textContent=choiceTitle(offset+i);$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';$('tip').textContent=item[4];
   $('count').textContent=(offset+i+1)+' / 23';
   $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
   shell.className='shell '+groups[g].device;
@@ -494,10 +496,10 @@ function start(){
   $('simulation').scrollIntoView({block:'start',behavior:'auto'});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setGroup(Number(b.dataset.group))));
-select.replaceChildren(...choices.map(({item},n)=>{const op=document.createElement('option');op.value=String(n);op.textContent=(n+1)+'. '+item[1];return op}));
+select.replaceChildren(...choices.map((choice,n)=>{const op=document.createElement('option');op.value=String(n);op.textContent=choiceTitle(n);return op}));
 select.addEventListener('change',()=>{const chosen=choices[Number(select.value)];if(!chosen)return;g=chosen.g;i=chosen.i;refresh()});
 $('start').addEventListener('click',start);
-$('stop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。')});
+$('stop').addEventListener('click',()=>{refresh();setStatus('体験を終了し、初期状態に戻りました。')});
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running){refresh();setStatus('体験を中断しました。')}});
 refresh();
