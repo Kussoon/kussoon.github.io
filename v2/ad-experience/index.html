@@ -43,7 +43,9 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .explain .rule{margin-top:7px;font-size:.84rem;color:#7b4b16}
 .simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px;scroll-margin-top:8px}
 .sim-header{display:flex;align-items:center;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;margin-bottom:8px;font-size:.79rem;font-weight:bold;color:#4b6378}
-.sim-header .stage-stop{min-height:36px;border:1px solid #dfb5ac;background:#fff7f4;color:#912d1c;border-radius:6px;padding:5px 10px;font-weight:bold;font-size:.8rem}
+.experience-controls{margin:0 auto 7px;max-width:780px;justify-content:center}
+.simulation:has(.shell.phone) .experience-controls{max-width:354px}
+.simulation:has(.shell.video) .experience-controls{max-width:680px}
 #status{width:100%;font-weight:normal;line-height:1.45;text-align:left}
 .shell{margin:auto;width:100%;max-width:780px;border:2px solid #304457;border-radius:12px;background:#dbe5ec;overflow:hidden;box-shadow:0 5px 20px #1c3e5519}
 .shell.phone{max-width:354px;border:5px solid #304457;border-radius:24px;padding:0}
@@ -70,14 +72,16 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .landscape::after{left:50%;background:#80ac87;bottom:-56%}
 .landscape b{position:absolute;top:15px;right:25px;width:33px;height:33px;border-radius:50%;background:#f9e3a2}
 .article-link{border:0;background:transparent;color:#1766a1;text-decoration:underline;padding:8px 0;font-weight:bold;min-height:40px}
-.ad{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#ffe2a3,#ffedc9 62%,#e8f3df);color:#784214;border:1px solid #d3a245;padding:12px;width:100%;gap:5px}
-.ad .sponsored{font-size:.65rem;font-weight:700;line-height:1.15;position:absolute;top:7px;left:8px;background:#fff9e9;padding:3px 5px;border:1px solid #e0c993;border-radius:3px;color:#795b2f}
-.ad .big{font-size:clamp(1rem,4.7vw,1.6rem);font-weight:900;line-height:1.18;letter-spacing:.02em}
+.ad{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#ffe2a3,#ffedc9 62%,#e8f3df);color:#784214;border:5px solid #000;padding:23px 10px 7px;width:100%;gap:3px}
+.ad .sponsored{font-size:.65rem;font-weight:700;line-height:1.15;position:absolute;top:7px;left:8px;background:#fff9e9;padding:3px 5px;border:1px solid #e0c993;border-radius:3px;color:#795b2f;z-index:2}
+.ad .big{font-size:clamp(1.35rem,5.5vw,2.25rem);font-weight:900;line-height:1.18;letter-spacing:.02em}
 .ad .tagline{font-size:.8rem;line-height:1.3}
-.ad .mark{font-size:2.2rem;line-height:1;display:block}
+.ad .mark{font-size:clamp(2.6rem,10vw,4.6rem);line-height:1;display:block}
+.popup .mark{font-size:clamp(2rem,7vw,3.25rem)}
+.popup .big{font-size:clamp(1.25rem,5vw,1.8rem)}
 .ad .fake-cta{background:#9a4f25;color:#fff7e8;font-size:.78rem;font-weight:bold;padding:4px 14px;border-radius:5px;display:inline-block}
 .ad .smallnote{font-size:.68rem;color:#74562e}
-.ad .close{position:absolute;top:5px;right:5px;background:#fff;border:1px solid #b9a176;border-radius:5px;min-width:40px;min-height:40px;padding:4px 8px;color:#5a4126;font-weight:700}
+.ad .close{position:absolute;top:5px;right:5px;background:#fff;border:1px solid #b9a176;border-radius:5px;min-width:40px;min-height:40px;padding:4px 8px;color:#5a4126;font-weight:700;z-index:3}
 .ad .ad-control{background:white;border:1px solid #a87535;border-radius:5px;padding:7px 12px;min-height:38px;font-weight:bold;font-size:.84rem;color:#5d421e}
 .ad .ad-control:disabled{background:#e9dac5;color:#715b44}
 .ad .wait{font-size:.88rem;font-weight:700;background:#ffffffb8;border-radius:5px;padding:4px 10px;margin-top:4px}
@@ -85,31 +89,38 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .overlay .popup{width:min(79%,390px);height:66%;max-height:310px;box-shadow:0 7px 25px #0003;border-radius:8px}
 .phone .overlay .popup{width:91%;height:67%}
 .overlay.full{padding:0;background:white}
-.overlay.full .ad{height:100%;width:100%;border:0}
-.sticky-ad{position:absolute;z-index:4;bottom:0;left:0;right:0;height:38%;gap:2px;padding:6px;font-size:.8rem}
+.overlay.full .ad{height:100%;width:100%}
+.sticky-ad{position:absolute;z-index:4;bottom:0;left:0;right:0;height:38%;gap:2px;padding:20px 4px 4px;font-size:.8rem}
 .sticky-ad .mark{display:none}
-.sticky-ad .big{font-size:1.2rem}
+.sticky-ad .big{font-size:clamp(1.25rem,5.2vw,1.9rem)}
 .sticky-ad .tagline{font-size:.78rem}
+@media(max-height:500px){.sticky-ad .fake-cta{display:none}}
 .inline-ad{margin:0;min-height:96px}
-.inline-ad .big{font-size:1.15rem}
-.scroller .inline-ad .mark{font-size:1.5rem}
+.inline-ad .big{font-size:clamp(1.35rem,5vw,2rem)}
 .video-ad{background:linear-gradient(115deg,#c1dfd0,#fff0bd);color:#2b654b}
 .video-ad .big{color:#24553e}
-.video-ad .ad-scene{font-size:1.35rem;font-weight:bold;letter-spacing:.06em}
+.video-ad .ad-scene{position:relative;flex:1 1 56px;width:100%;min-height:28px;max-height:180px;overflow:hidden;container-type:size}
+.video-ad .moving-cup{position:absolute;left:18%;top:50%;transform:translate(-50%,-50%);font-size:2.8rem;font-size:clamp(1.15rem,min(92cqh,28cqw),5.5rem);line-height:1}
 .video-ad .ad-progress{position:absolute;bottom:0;height:5px;background:#9a4f25;left:0;width:0;transition:width .3s linear}
-.video-ad .sound-mark{font-weight:800;font-size:.73rem;background:#fff8e4;color:#74491e;padding:3px 6px;border-radius:4px}
-.video-ad.playing .ad-scene{animation:gentle-motion 3.8s ease-in-out infinite alternate}
-@keyframes gentle-motion{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
-.mini-video{position:absolute;z-index:5;width:44%;height:115px;bottom:4px;right:4px;gap:2px;padding:18px 4px 6px;border:2px solid #78927d;box-shadow:0 4px 11px #0003}
+.video-ad .sound-mark{display:block;font-weight:900;font-size:clamp(1.2rem,5.4vw,1.8rem);line-height:1.2;background:#fff4df;color:#8d241b;border:2px solid #8d241b;padding:3px 5px;border-radius:4px}
+.video-ad.playing .moving-cup{animation:gentle-motion 3.2s ease-in-out infinite alternate}
+.video-ad.playing .sound-mark{animation:audio-notice 1.8s ease-in-out infinite alternate}
+@keyframes gentle-motion{from{left:18%}to{left:82%}}
+@keyframes audio-notice{0%,25%{opacity:1}75%,100%{opacity:.2}}
+.timed-video{padding:20px 6px 6px;gap:2px}
+.timed-video .wait{margin-top:0;padding:2px 8px;line-height:1.3}
+.timed-video .tagline{font-size:.75rem}
+.timed-video .big{font-size:clamp(1.3rem,4.6vw,2.15rem)}
+.mini-video{position:absolute;z-index:5;width:44%;height:115px;bottom:4px;right:4px;gap:2px;padding:18px 4px 6px;border:5px solid #000;box-shadow:0 4px 11px #0003}
 .phone .mini-video{height:106px;width:51%}
-.mini-video .big{font-size:.95rem}
-.mini-video .ad-scene{line-height:1.15}
+.mini-video .big{font-size:clamp(1rem,4.4vw,1.4rem)}
+.mini-video .ad-scene{min-height:24px;flex-basis:32px}
 .mini-video .sponsored{top:3px;left:3px;font-size:.61rem}
-.mini-video .ad-scene{font-size:1rem}
 .mini-video .tagline{font-size:.69rem}
 .mini-video .close{min-height:30px;min-width:30px;right:2px;top:2px;padding:2px;font-size:.8rem}
 .scroll-over{position:absolute;z-index:5;left:0;right:0;height:82%;pointer-events:none;box-shadow:0 8px 20px #0004}
 .blink-demo{transition:background-color .3s,color .3s;background:#f8e4a0}
+.blink-demo .mark,.blink-demo .fake-cta{display:none}
 .blink-demo.alt{background:#d1e4c2;color:#31583a}
 .video-screen{position:absolute;inset:0;background:#1a303c;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
 .video-scene{position:absolute;inset:0 0 36px;background:linear-gradient(#b3dbf2 0 55%,#b6d0a9 55% 72%,#829b7a 72% 100%);overflow:hidden}
@@ -125,7 +136,9 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .video-track{height:5px;background:#71818a;flex:1;border-radius:8px;overflow:hidden}
 .video-track i{display:block;width:0;height:100%;background:#82c5e3;transition:width .3s linear}
 .video-overlay{position:absolute;z-index:3;top:27%;left:15%;width:70%;height:43%;box-shadow:0 6px 15px #0004}
-.video-overlay .mark{display:none}
+.video-overlay{padding:20px 4px 2px;gap:2px}
+.video-overlay .mark,.video-overlay .fake-cta,.video-overlay .tagline{display:none}
+.video-overlay .big{font-size:clamp(1.1rem,4.8vw,1.85rem)}
 .play-center{z-index:2;background:#173848e8;border:1px solid #fff6;border-radius:10px;color:#fff;font-weight:bold;padding:13px 19px;min-height:48px}
 .app-screen{position:absolute;inset:0;background:linear-gradient(#f1f6fa,#dbe7ee);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:15px;color:#345367}
 .app-screen h3{margin:0;font-size:1.1rem}
@@ -141,7 +154,7 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
-@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.ad .big{font-size:1.1rem}.video .screen{aspect-ratio:4/3}.video-overlay .tagline{font-size:.7rem}.video-overlay .fake-cta{display:none}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -153,10 +166,10 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.2　検証版</span></div>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.3　検証版</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
-<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は色の差を抑え、ゆっくりした切り替えにしています。いつでも「中断・リセット」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
+<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅はゆっくりした切り替えにしています。「音声が出ています」と表示される場合も実際は無音です。いつでも「中断・リセット」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
 <section class="panel" aria-label="広告疑似体験">
   <div class="tabs" id="tabs" aria-label="閲覧環境">
     <button class="tab" type="button" data-group="0" aria-pressed="true">PCのWeb<small>6種類</small></button>
@@ -166,8 +179,6 @@ window.kussoonUmamiBeforeSend=function(type,payload){
   </div>
   <div class="selector"><label for="type">広告の種類</label><select id="type"></select></div>
   <div class="controls">
-    <button id="start" class="control primary" type="button">体験を開始</button>
-    <button id="stop" class="control stop" type="button">中断・リセット</button>
     <button id="prev" class="control nav" type="button">← 前へ</button>
     <button id="next" class="control nav" type="button">次へ →</button>
     <span id="count"></span>
@@ -176,8 +187,12 @@ window.kussoonUmamiBeforeSend=function(type,payload){
     <h2 id="heading"></h2><p id="description"></p><p class="rule" id="rule"></p>
   </div>
   <div class="simulation" id="simulation">
-    <div class="sim-header"><span>疑似体験画面</span><button id="stageStop" class="stage-stop" type="button">中断・設定へ戻る</button><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
+    <div class="sim-header"><span>疑似体験画面</span><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
     <p class="tip" id="tip"></p>
+    <div class="controls experience-controls">
+      <button id="start" class="control primary" type="button">体験を開始</button>
+      <button id="stop" class="control stop" type="button">中断・リセット</button>
+    </div>
     <div id="shell" class="shell">
       <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span id="address" class="address">おでかけ日和（架空サイト）</span></div>
       <div id="screen" class="screen"></div>
@@ -196,7 +211,7 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 const groups=[
   {device:'pc',items:[
     ['popup','ポップアップ広告','記事を開いた後、画面に広告が突然重なります。','閉じられる広告でも、記事を覆うポップアップが対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
-    ['sound','音声付き自動再生動画広告','記事内の動画広告が、操作していないのに自動再生されます。','音声は再現せず、音声が流れる想定をラベルで示します。','動画の広告を見てください。操作なしで再生が始まります。'],
+    ['sound','音声付き自動再生動画広告','記事内の動画広告が、操作していないのに自動再生されます。','音声は再現せず、広告内の大きな「音声が出ています」の点滅で示します。','動画の広告を見てください。操作なしで再生が始まります。'],
     ['prewait','カウントダウン付きプレスティシャル広告','目的の記事が表示される前に広告が出て、待ち時間中は閉じられません。','PCでは、すぐ閉じられる表示前広告とは区別されます。','5秒の待ち時間が終わると記事へ進めます。'],
     ['sticky','大型スティッキー広告','画面下部に広告が張り付き、スクロール中も消えません。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
     ['density50','広告密度50%超','記事中に大きな広告が何度も現れ、読める文章が少なくなります。','PCの通常の基準はメインコンテンツの縦の長さの50%超です。','記事を下まで読み進め、広告の割合を体験してください。'],
@@ -207,7 +222,7 @@ const groups=[
     ['pre','プレスティシャル広告','ページを読む前に広告が挟まります。','スマホでは待ち時間付き・待ち時間なしの両方が対象です。','閉じると目的の記事に進みます（待ち時間なしの例）。'],
     ['density30','広告密度30%超','画面が狭いうえ、記事の途中に大きな広告が繰り返し現れます。','スマホではメインコンテンツの縦の長さの30%超が対象です。','記事を下まで読み進めてください。'],
     ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。','安全のため急激・強い点滅は使わず、約2秒間隔の穏やかな色変化で代用します。','広告の横をスクロールしてみてください。'],
-    ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。','このページは無音です。音声自動再生の状態をラベルで再現します。','操作なしで動画が動き始める様子を確認してください。'],
+    ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。','このページは無音です。音声自動再生の状態を「音声が出ています」の点滅で再現します。','操作なしで動画が動き始める様子を確認してください。'],
     ['postwait','カウントダウン付きポスティシャル広告','次の記事へのリンクを押すと広告が出て、遷移が中断されます。','すぐ閉じられず、待ち時間が発生する形式です。','画面内の「次の記事を読む」を押してください。'],
     ['scrollover','全画面スクロールオーバー広告','スクロール中に大きな広告がコンテンツに重なります。','コンテンツに重なり、スクロールで移動させる大きな広告です。','少しずつ画面内を下にスクロールし、重なる広告をどかしてください。'],
     ['sticky','大型スティッキー広告','スクロールしても下端に広告が残って画面が狭くなります。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
@@ -247,10 +262,11 @@ function setGroup(n){g=n;i=0;refresh()}
 function refresh(){
   clearRun();
   document.querySelectorAll('.tab').forEach((b,n)=>b.setAttribute('aria-pressed',String(g===n)));
-  select.replaceChildren(...groups[g].items.map((item,n)=>{const op=document.createElement('option');op.value=n;op.textContent=(n+1)+'. '+item[1];return op}));
+  const offset=groups.slice(0,g).reduce((a,x)=>a+x.items.length,0);
+  select.replaceChildren(...groups[g].items.map((item,n)=>{const op=document.createElement('option');op.value=n;op.textContent=(offset+n+1)+'. '+item[1];return op}));
   select.value=i;const item=current();
   $('heading').textContent=item[1];$('description').textContent=item[2];$('rule').textContent=item[3];$('tip').textContent=item[4];
-  $('count').textContent=(groups.slice(0,g).reduce((a,x)=>a+x.items.length,0)+i+1)+' / 23';
+  $('count').textContent=(offset+i+1)+' / 23';
   $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
   shell.className='shell '+groups[g].device;
   $('address').textContent=g===2?'動画プレイヤー（疑似）':g===3?'スマホアプリ（疑似）':'おでかけ日和（架空サイト）';
@@ -262,9 +278,9 @@ function basicAd(cls='',text='週末限定！',video=false,sound=false){
   const a=el('div','ad '+cls+(video?' video-ad playing':''));
   a.setAttribute('aria-label','架空の広告');
   a.innerHTML='<span class="sponsored">サンプル広告</span>'+
-    (video?'<div class="ad-scene" aria-hidden="true">☕　▸　🌿</div>':'<span class="mark" aria-hidden="true">☕</span>')+
+    (video?'<div class="ad-scene" aria-hidden="true"><span class="moving-cup">☕</span></div>':'<span class="mark" aria-hidden="true">☕</span>')+
     '<div class="big">'+text+'</div><div class="tagline">架空のカフェのキャンペーン</div><span class="fake-cta" aria-hidden="true">今だけお得</span>'+
-    (sound?'<span class="sound-mark">🔊 音声ありの想定（実際は無音）</span>':'')+
+    (sound?'<span class="sound-mark" aria-label="音声が出ている想定（実際は無音）">音声が出ています</span>':'')+
     (video?'<span class="ad-progress"></span>':'');
   return a;
 }
@@ -351,7 +367,7 @@ function webStart(){
   }else if(key==='density50'||key==='density30'||key==='densityVideo'){
     density(body,key==='density50'?.60:.40,key==='densityVideo');
   }else if(key==='sound'){
-    const a=compactVideo('inline-ad',true);a.style.height='148px';
+    const a=compactVideo('inline-ad',true);a.style.height='220px';
     const first=body.querySelector('.article-block');first.querySelector('.landscape').after(a);
     setStatus('操作なしで動画広告が始まりました（音声は再現しません）。');
   }else if(key==='flash'){
@@ -427,7 +443,7 @@ function videoBase(active){
   }
 }
 function timedVideo({duration,skip,onDone,label}){
-  const ad=basicAd('','動画広告',true);ad.querySelector('.tagline').textContent=label;
+  const ad=basicAd('timed-video','動画広告',true);ad.querySelector('.tagline').textContent=label;ad.querySelector('.fake-cta').remove();
   const over=overlayWith(ad,true);const wait=el('div','wait');ad.append(wait);
   let remaining=duration,done=false;
   const control=skip===null?null:button('スキップ','ad-control',finish);
@@ -479,7 +495,6 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setG
 select.addEventListener('change',()=>{i=Number(select.value);refresh()});
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。')});
-$('stageStop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。');$('start').scrollIntoView({block:'center',behavior:'auto'});$('start').focus({preventScroll:true})});
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running){refresh();setStatus('体験を中断しました。')}});
 refresh();
