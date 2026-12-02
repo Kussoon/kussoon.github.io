@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "approved_master": {
-    "version": "1.4.7",
-    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
-    "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
+    "version": "1.4.8",
+    "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
+    "sha256": "59923d908bc6b3366494bf56430bf4ffefac05d2fa078ab422da596277254f3d",
     "record_count": 266,
     "public_count": 256,
     "listing_counts": {
@@ -26,26 +26,26 @@
       "公開表示文・校閲履歴"
     ],
     "adoption_status": "approved",
-    "approved_date": "2026-12-01",
-    "data_date": "2026-12-01",
+    "approved_date": "2026-12-02",
+    "data_date": "2026-12-02",
     "previous_master": {
-      "storage": "private_archive",
-      "version": "1.4.6",
-      "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
+      "storage": "github_public_history",
+      "version": "1.4.7",
+      "member": "data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
     },
-    "release_pr": null,
+    "release_pr": 833,
     "storage": "github_public",
-    "filename": "five-city-master-v1.4.7-20261201.xlsx",
+    "filename": "five-city-master-v1.4.8-20261202.xlsx",
     "private_backup": {
       "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446",
       "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal"
     },
-    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
+    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.8-20261202.xlsx"
   },
   "current_working_master": {
-    "version": "1.4.7",
-    "path": "masters/five-city-master-v1.4.7-20261201.xlsx",
-    "sha256": "9c3aa0da73256c6e3a7628701d83b44b775e1334f508be2232fed3aa2190ee33",
+    "version": "1.4.8",
+    "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
+    "sha256": "59923d908bc6b3366494bf56430bf4ffefac05d2fa078ab422da596277254f3d",
     "record_count": 266,
     "public_count": 256,
     "listing_counts": {
@@ -68,21 +68,21 @@
       "公開表示文・校閲履歴"
     ],
     "adoption_status": "approved",
-    "approved_date": "2026-12-01",
-    "data_date": "2026-12-01",
+    "approved_date": "2026-12-02",
+    "data_date": "2026-12-02",
     "previous_master": {
-      "storage": "private_archive",
-      "version": "1.4.6",
-      "member": "data/bread/masters/five-city-master-v1.4.6-20261201.xlsx"
+      "storage": "github_public_history",
+      "version": "1.4.7",
+      "member": "data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
     },
-    "release_pr": null,
+    "release_pr": 833,
     "storage": "github_public",
-    "filename": "five-city-master-v1.4.7-20261201.xlsx",
+    "filename": "five-city-master-v1.4.8-20261202.xlsx",
     "private_backup": {
       "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446",
       "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal"
     },
-    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
+    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.8-20261202.xlsx"
   },
   "review_csv": {
     "path": null,
@@ -121,7 +121,7 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "次回監査正本は公開Excel v1.4.7。公開マップ1.3.17・公開256・管理266は不変。公開対象を最新版正本に限定し、管理CSV・監査資料を追加しない。 2026-12-02正式版：HTML1.3.19（PR #833候補）。全店舗追加監査の完了は示さない。正本v1.4.7は維持。",
+  "note": "次回監査正本は公開Excel v1.4.8。公開マップはパン屋1.3.19・お菓子1.0.16。パン屋はNo.22の公開リンク・公開文を更新し、266管理件・公開256件・ID・掲載区分・座標は維持。全店舗追加監査の完了は示さない。",
   "listing_exclusions": {
     "path": null,
     "count": 9,
@@ -150,11 +150,12 @@
     },
     "master": {
       "version": "1.4.8",
-      "filename": "five-city-master-v1.4.8-candidate-20261202.xlsx",
-      "path": null,
-      "storage": "private_library_candidate",
+      "filename": "five-city-master-v1.4.8-20261202.xlsx",
+      "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
+      "storage": "github_public",
       "record_count": 266,
-      "public_count": 256
+      "public_count": 256,
+      "status": "published_from_user_authorized_release"
     },
     "policy": "吹き出し公式リンクはサイト優先・SNS次点。位置精度・入口特定の注意文を公開画面から除去。所在地と住所代表点は許容し、所在地不明・住所座標不一致は調査継続。店舗数・ID・掲載区分・座標は不変。"
   }
