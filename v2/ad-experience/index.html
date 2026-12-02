@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="広告の表示形式23種類を、架空の広告を使って安全に疑似体験するKussoon検証ページ。">
+<meta name="theme-color" content="#edf4f9">
+<title>わずらわしい広告 23種類の疑似体験｜Kussoon 検証版</title>
+<style>
+:root{color-scheme:light;--ink:#263849;--muted:#566a7b;--blue:#245b82;--border:#d4e2ec;--page:#f3f7fa;--ad:#fff0c8;--accent:#a85b18}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #3984bb;outline-offset:3px}
+button:disabled{opacity:.53;cursor:default}
+a{color:#1e6594}
+main{max-width:1020px;margin:auto;padding:16px 14px 32px}
+.topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:.85rem}
+.version{font-size:.73rem;color:#536a7c;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:white}
+h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color:#1d3d56}
+.lead{margin:0 0 12px}
+.notice{margin:12px 0;padding:10px 13px;border:1px solid #d9bc8e;border-radius:9px;background:#fffaef;font-size:.85rem;color:#6d491d}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 3px 12px #183d5b0a}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:13px}
+.tab{border:1px solid var(--border);background:#f4f8fb;border-radius:8px;min-height:46px;padding:6px 4px;font-size:.85rem;line-height:1.3;font-weight:bold}
+.tab[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab small{display:block;font-size:.72rem;font-weight:normal;margin-top:3px}
+.selector{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.selector label{font-size:.85rem;font-weight:bold}
+.selector select{flex:1;min-width:0;max-width:100%;padding:10px 34px 10px 9px;border:1px solid #c7d8e5;border-radius:7px;background:white;min-height:46px;font-size:1rem}
+.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.control{padding:8px 14px;border-radius:7px;border:1px solid #c2d4e2;background:#f4f8fb;min-height:44px;font-size:.9rem;font-weight:700}
+.control.primary{background:#1e6795;color:white;border-color:#1e6795}
+.control.stop{background:#fff7f4;color:#912d1c;border-color:#dfb5ac}
+.control.nav{padding-inline:10px}
+#count{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);margin-left:auto}
+.explain{border-top:1px solid #e3ebf1;padding-top:10px;margin-top:10px}
+.explain h2{margin:0 0 4px;font-size:1.15rem;line-height:1.45}
+.explain p{margin:0;font-size:.91rem;color:#43596a}
+.explain .rule{margin-top:7px;font-size:.84rem;color:#7b4b16}
+.simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px}
+.sim-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:.79rem;font-weight:bold;color:#4b6378}
+#status{min-height:2em;font-weight:normal;line-height:1.45;max-width:75%;text-align:right}
+.shell{margin:auto;width:100%;max-width:780px;border:2px solid #304457;border-radius:12px;background:#dbe5ec;overflow:hidden;box-shadow:0 5px 20px #1c3e5519}
+.shell.phone{max-width:354px;border:5px solid #304457;border-radius:24px;padding:0}
+.shell.video{max-width:680px}
+.chrome{display:flex;align-items:center;padding:6px 9px;gap:6px;background:#e1e8ed;border-bottom:1px solid #a4b4c3;min-height:33px;font-size:.72rem;color:#40566a}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:8px;height:8px;border-radius:50%;background:#a6b9c5}
+.address{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#fff;border:1px solid #c3cfd8;border-radius:5px;padding:2px 8px;flex:1}
+.phone .chrome{padding:7px 8px;justify-content:center}
+.phone .dots{display:none}
+.screen{position:relative;width:100%;height:400px;background:#fff;overflow:hidden;isolation:isolate;color:#223242}
+.phone .screen{height:clamp(355px,65vh,475px)}
+.video .screen{height:auto;aspect-ratio:16/9;background:#172832}
+.scroller{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:auto;background:#fff}
+.article{max-width:660px;margin:0 auto;background:#fff}
+.article-block{padding:18px 22px;overflow:hidden}
+.phone .article-block{padding:14px 13px}
+.article-block h3{font-size:1.08rem;margin:0 0 8px;color:#243a4b}
+.article-block p{font-size:.91rem;line-height:1.8;margin:9px 0}
+.mockbrand{font-size:.75rem;font-weight:800;color:#3a7259;letter-spacing:.08em;border-bottom:1px solid #d6e1d6;padding-bottom:5px;margin-bottom:9px}
+.mockdate{font-size:.7rem;color:#70808c;margin:0 0 6px}
+.landscape{position:relative;height:120px;background:linear-gradient(#bce1f3 0 57%,#b3d4a0 57%);overflow:hidden;border-radius:5px}
+.landscape::before,.landscape::after{content:"";position:absolute;bottom:-45%;width:76%;height:105%;background:#679a76;transform:rotate(29deg);border-radius:24%;left:-14%}
+.landscape::after{left:50%;background:#80ac87;bottom:-56%}
+.landscape b{position:absolute;top:15px;right:25px;width:33px;height:33px;border-radius:50%;background:#f9e3a2}
+.article-link{border:0;background:transparent;color:#1766a1;text-decoration:underline;padding:8px 0;font-weight:bold;min-height:40px}
+.ad{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#ffe2a3,#ffedc9 62%,#e8f3df);color:#784214;border:1px solid #d3a245;padding:12px;width:100%;gap:5px}
+.ad .sponsored{font-size:.65rem;font-weight:700;line-height:1.15;position:absolute;top:7px;left:8px;background:#fff9e9;padding:3px 5px;border:1px solid #e0c993;border-radius:3px;color:#795b2f}
+.ad .big{font-size:clamp(1rem,4.7vw,1.6rem);font-weight:900;line-height:1.18;letter-spacing:.02em}
+.ad .tagline{font-size:.8rem;line-height:1.3}
+.ad .mark{font-size:2.2rem;line-height:1;display:block}
+.ad .fake-cta{background:#9a4f25;color:#fff7e8;font-size:.78rem;font-weight:bold;padding:4px 14px;border-radius:5px;display:inline-block}
+.ad .smallnote{font-size:.68rem;color:#74562e}
+.ad .close{position:absolute;top:5px;right:5px;background:#fff;border:1px solid #b9a176;border-radius:5px;min-width:40px;min-height:40px;padding:4px 8px;color:#5a4126;font-weight:700}
+.ad .ad-control{background:white;border:1px solid #a87535;border-radius:5px;padding:7px 12px;min-height:38px;font-weight:bold;font-size:.84rem;color:#5d421e}
+.ad .ad-control:disabled{background:#e9dac5;color:#715b44}
+.ad .wait{font-size:.88rem;font-weight:700;background:#ffffffb8;border-radius:5px;padding:4px 10px;margin-top:4px}
+.overlay{position:absolute;inset:0;z-index:7;background:#17283a85;display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay .popup{width:min(79%,390px);height:66%;max-height:310px;box-shadow:0 7px 25px #0003;border-radius:8px}
+.phone .overlay .popup{width:91%;height:67%}
+.overlay.full{padding:0;background:white}
+.overlay.full .ad{height:100%;width:100%;border:0}
+.sticky-ad{position:absolute;z-index:4;bottom:0;left:0;right:0;height:38%;gap:2px;padding:6px;font-size:.8rem}
+.sticky-ad .mark{display:none}
+.sticky-ad .big{font-size:1.2rem}
+.sticky-ad .tagline{font-size:.78rem}
+.inline-ad{margin:0;min-height:96px}
+.inline-ad .big{font-size:1.15rem}
+.scroller .inline-ad .mark{font-size:1.5rem}
+.video-ad{background:linear-gradient(115deg,#c1dfd0,#fff0bd);color:#2b654b}
+.video-ad .big{color:#24553e}
+.video-ad .ad-scene{font-size:1.35rem;font-weight:bold;letter-spacing:.06em}
+.video-ad .ad-progress{position:absolute;bottom:0;height:5px;background:#9a4f25;left:0;width:0;transition:width .3s linear}
+.video-ad .sound-mark{font-weight:800;font-size:.73rem;background:#fff8e4;color:#74491e;padding:3px 6px;border-radius:4px}
+.video-ad.playing .ad-scene{animation:gentle-motion 3.8s ease-in-out infinite alternate}
+@keyframes gentle-motion{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.mini-video{position:absolute;z-index:5;width:44%;height:115px;bottom:4px;right:4px;gap:2px;padding:18px 4px 6px;border:2px solid #78927d;box-shadow:0 4px 11px #0003}
+.phone .mini-video{height:106px;width:51%}
+.mini-video .big{font-size:.95rem}
+.mini-video .ad-scene{line-height:1.15}
+.mini-video .sponsored{top:3px;left:3px;font-size:.61rem}
+.mini-video .ad-scene{font-size:1rem}
+.mini-video .tagline{font-size:.69rem}
+.mini-video .close{min-height:30px;min-width:30px;right:2px;top:2px;padding:2px;font-size:.8rem}
+.scroll-over{position:absolute;z-index:5;left:0;right:0;height:82%;pointer-events:none;box-shadow:0 8px 20px #0004}
+.blink-demo{transition:background-color .3s,color .3s;background:#f8e4a0}
+.blink-demo.alt{background:#d1e4c2;color:#31583a}
+.video-screen{position:absolute;inset:0;background:#1a303c;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.video-scene{position:absolute;inset:0 0 36px;background:linear-gradient(#b3dbf2 0 55%,#b6d0a9 55% 72%,#829b7a 72% 100%);overflow:hidden}
+.video-scene .mountain{position:absolute;width:70%;height:90%;bottom:-34%;left:-6%;transform:rotate(32deg);background:#66906d;border-radius:18%}
+.video-scene .mountain.two{left:47%;bottom:-45%;background:#799c78}
+.train{position:absolute;bottom:15%;left:-34%;width:35%;height:15%;background:#f3efdf;border:3px solid #486776;border-radius:14px 7px 5px 5px;display:flex;gap:4px;padding:4px;box-shadow:0 6px 0 #526b61}
+.train b{flex:1;background:#56869e;border-radius:3px}
+.video-scene.playing .train{animation:train-motion 8s linear infinite}
+@keyframes train-motion{from{transform:translateX(0)}to{transform:translateX(400%)}}
+.video-label{position:absolute;top:8px;left:8px;background:#fffde6d9;padding:3px 8px;border-radius:4px;font-size:.78rem;font-weight:bold;color:#294634}
+.video-toolbar{position:absolute;bottom:0;left:0;right:0;display:flex;gap:7px;align-items:center;padding:6px 9px;height:36px;background:#15252e;color:#f7fcff;font-size:.75rem}
+.video-toolbar button{background:none;border:0;color:white;padding:2px 5px;font-weight:bold;font-size:.8rem}
+.video-track{height:5px;background:#71818a;flex:1;border-radius:8px;overflow:hidden}
+.video-track i{display:block;width:0;height:100%;background:#82c5e3;transition:width .3s linear}
+.video-overlay{position:absolute;z-index:3;top:27%;left:15%;width:70%;height:43%;box-shadow:0 6px 15px #0004}
+.video-overlay .mark{display:none}
+.play-center{z-index:2;background:#173848e8;border:1px solid #fff6;border-radius:10px;color:#fff;font-weight:bold;padding:13px 19px;min-height:48px}
+.app-screen{position:absolute;inset:0;background:linear-gradient(#f1f6fa,#dbe7ee);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:15px;color:#345367}
+.app-screen h3{margin:0;font-size:1.1rem}
+.app-screen p{margin:0;text-align:center;font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,210px);gap:8px}
+.tile{background:#fff;border:2px solid #8fb4c8;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;font-size:1.4rem;min-width:0;color:#3a7895}
+.tile.done{background:#bfe3c7;color:#2c6d4b;border-color:#89bd99}
+.launch-icon{width:88px;height:88px;border:2px solid #92b4c9;background:#fff;border-radius:23px;font-size:2rem}
+.app-label{font-size:.8rem;font-weight:700}
+#densityInfo{margin:9px auto 0;max-width:780px;padding:8px 12px;border-radius:7px;background:#fff9ea;color:#684c20;font-size:.82rem}
+#densityInfo[hidden]{display:none}
+.tip{font-size:.8rem;color:var(--muted);margin:10px 0 0;text-align:center}
+.sources{margin-top:16px;color:#54677a;font-size:.82rem}
+.sources p{margin:7px 0}
+footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
+@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.selector label{width:100%}.selector select{width:100%}.controls{gap:5px}.control{padding:7px 10px}.simulation{padding:8px 6px}.shell.pc .screen{height:365px}.article-block{padding:13px}.ad .big{font-size:1.1rem}.video .screen{aspect-ratio:4/3}.video-overlay .tagline{font-size:.7rem}.video-overlay .fake-cta{display:none}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+window.kussoonUmamiBeforeSend=function(type,payload){
+  ['url','referrer'].forEach(function(key){if(typeof payload[key]==='string')payload[key]=payload[key].split(/[?#]/)[0]});return payload;
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
+<script defer src="/common/site-footer.js"></script>
+</head>
+<body><main>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.1　検証版</span></div>
+<h1>わずらわしい広告 23種類の疑似体験</h1>
+<p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
+<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は色の差を抑え、ゆっくりした切り替えにしています。いつでも「中断・リセット」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
+<section class="panel" aria-label="広告疑似体験">
+  <div class="tabs" id="tabs" aria-label="閲覧環境">
+    <button class="tab" type="button" data-group="0" aria-pressed="true">PCのWeb<small>6種類</small></button>
+    <button class="tab" type="button" data-group="1" aria-pressed="false">スマホのWeb<small>10種類</small></button>
+    <button class="tab" type="button" data-group="2" aria-pressed="false">短い動画<small>3種類</small></button>
+    <button class="tab" type="button" data-group="3" aria-pressed="false">スマホアプリ<small>4種類</small></button>
+  </div>
+  <div class="selector"><label for="type">広告の種類</label><select id="type"></select></div>
+  <div class="controls">
+    <button id="start" class="control primary" type="button">体験を開始</button>
+    <button id="stop" class="control stop" type="button">中断・リセット</button>
+    <button id="prev" class="control nav" type="button">← 前へ</button>
+    <button id="next" class="control nav" type="button">次へ →</button>
+    <span id="count"></span>
+  </div>
+  <div class="explain">
+    <h2 id="heading"></h2><p id="description"></p><p class="rule" id="rule"></p>
+  </div>
+  <div class="simulation">
+    <div class="sim-header"><span>疑似体験画面</span><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
+    <div id="shell" class="shell">
+      <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span id="address" class="address">おでかけ日和（架空サイト）</span></div>
+      <div id="screen" class="screen"></div>
+    </div>
+    <div id="densityInfo" hidden></div>
+    <p class="tip" id="tip"></p>
+  </div>
+</section>
+<section class="sources">
+  <p><strong>参考資料：</strong> <a href="https://www.betterads.org/standards/" target="_blank" rel="noopener noreferrer">Coalition for Better Ads（Better Ads Standards）</a>。2026年12月2日配信の<a href="https://news.yahoo.co.jp/articles/700eb03f79d0485e49f3fee33ffa0f67e34ed00d" target="_blank" rel="noopener noreferrer">Web担当者Forumの記事（Yahoo!ニュース）</a>も参照しました。</p>
+  <p>サイズ、表示位置、タイミングを理解するための教育用シミュレーションです。基準に該当しない広告がすべて快適という意味ではありません。</p>
+</section>
+<footer><small>© 2026 Kussoon ｜ 検証版（検索エンジンへの登録対象外）</small></footer>
+</main>
+<script>
+'use strict';
+const groups=[
+  {device:'pc',items:[
+    ['popup','ポップアップ広告','記事を開いた後、画面に広告が突然重なります。','閉じられる広告でも、記事を覆うポップアップが対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
+    ['sound','音声付き自動再生動画広告','記事内の動画広告が、操作していないのに自動再生されます。','音声は再現せず、音声が流れる想定をラベルで示します。','動画の広告を見てください。操作なしで再生が始まります。'],
+    ['prewait','カウントダウン付きプレスティシャル広告','目的の記事が表示される前に広告が出て、待ち時間中は閉じられません。','PCでは、すぐ閉じられる表示前広告とは区別されます。','5秒の待ち時間が終わると記事へ進めます。'],
+    ['sticky','大型スティッキー広告','画面下部に広告が張り付き、スクロール中も消えません。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
+    ['density50','広告密度50%超','記事中に大きな広告が何度も現れ、読める文章が少なくなります。','PCの通常の基準はメインコンテンツの縦の長さの50%超です。','記事を下まで読み進め、広告の割合を体験してください。'],
+    ['densityVideo','広告密度30%超＋追従動画','記事内の広告が多いうえに、小さな動画広告まで付いてきます。','追従動画と組み合わせた場合のPCの基準は広告密度30%超です。','記事を上下にスクロールしてください。']
+  ]},
+  {device:'phone',items:[
+    ['popup','ポップアップ広告','記事を読み始めると突然広告が重なります。','閉じられるタイプも対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
+    ['pre','プレスティシャル広告','ページを読む前に広告が挟まります。','スマホでは待ち時間付き・待ち時間なしの両方が対象です。','閉じると目的の記事に進みます（待ち時間なしの例）。'],
+    ['density30','広告密度30%超','画面が狭いうえ、記事の途中に大きな広告が繰り返し現れます。','スマホではメインコンテンツの縦の長さの30%超が対象です。','記事を下まで読み進めてください。'],
+    ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。','安全のため急激・強い点滅は使わず、約2秒間隔の穏やかな色変化で代用します。','広告の横をスクロールしてみてください。'],
+    ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。','このページは無音です。音声自動再生の状態をラベルで再現します。','操作なしで動画が動き始める様子を確認してください。'],
+    ['postwait','カウントダウン付きポスティシャル広告','次の記事へのリンクを押すと広告が出て、遷移が中断されます。','すぐ閉じられず、待ち時間が発生する形式です。','画面内の「次の記事を読む」を押してください。'],
+    ['scrollover','全画面スクロールオーバー広告','スクロール中に大きな広告がコンテンツに重なります。','コンテンツに重なり、スクロールで移動させる大きな広告です。','少しずつ画面内を下にスクロールし、重なる広告をどかしてください。'],
+    ['sticky','大型スティッキー広告','スクロールしても下端に広告が残って画面が狭くなります。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
+    ['popout','スティッキー・ポップアウト動画広告','最初は記事内にあった動画広告が、スクロールで画面外に出ると小窓になって追従します。','閉じられる型と閉じられない型があります（体験は閉じられる型）。','動画の枠を画面の上までスクロールしてください。'],
+    ['combo','追従動画＋大型インライン広告','追従動画と縦長の静止画広告が同時に表示されます。','大型インライン広告300×600以上との組み合わせです。画面に合わせた比率の縮尺例です。','画面下の動画が残った状態で記事をスクロールしてください。']
+  ]},
+  {device:'video',items:[
+    ['preroll','長くスキップできないプレロール広告','本編を再生しようとすると、まず長時間の広告が流れます。','広告の合計が31秒超で、最初の6秒以内にはスキップできないものが対象です。','再生ボタンを押してください。32秒広告が始まり、7秒後にスキップ可能になります。'],
+    ['midroll','ミッドロール広告','本編を見ている途中で広告が再生され、本編が中断されます。','本編8分以下の短い動画の途中に入る広告が対象です。','動画を再生してください。5秒後に6秒間広告が入ります。'],
+    ['display','大型ディスプレイ広告','動画の中央付近に広告が重なって映像が見えにくくなります。','プレイヤーの20%超を覆うか中央の3分の1に重なる広告が対象です。','動画を再生してください。再生途中に広告が画面を覆います。']
+  ]},
+  {device:'phone',items:[
+    ['appImage','割り込み型インタースティシャル広告（静止画）','アプリの操作中、予期しないタイミングで全画面広告が出ます。','自然な区切りではなく、操作を突然妨げる体験です。','好きなパズルのマスを押してゲームを進めてください。'],
+    ['appVideo','割り込み型動画インタースティシャル広告','プレイ中に全画面の動画広告が始まります。','画像広告ではなく動画広告で、操作が一時的に止まります。','パズルのマスを押してください。5秒後から閉じられます。'],
+    ['appUnskip','スキップできない割り込み型動画広告','ゲームの操作中に広告が割り込み、最後まで飛ばせません。','この例では15秒間、閉じるボタンがありません。','パズルのマスを押してください。広告が終了するまで待たされます。'],
+    ['appLaunch','アプリ起動時の動画インタースティシャル広告','アプリを起動しようとすると、起動画面より先に動画広告が出ます。','アプリ起動前に出る動画広告が対象です（例は30秒、5秒後にスキップ可能）。','画面内のアプリアイコンを押して起動してみてください。']
+  ]}
+];
+const $=id=>document.getElementById(id);
+const screen=$('screen'),shell=$('shell'),select=$('type'),status=$('status'),densityInfo=$('densityInfo');
+let g=0,i=0,running=false,generation=0,timers=[],listeners=[],scroller=null;
+const current=()=>groups[g].items[i];
+const mode=()=>current()[0];
+function setStatus(t){status.textContent=t;}
+function timer(fn,ms,repeat=false){
+  const token=generation;
+  const safe=()=>{if(running&&generation===token)fn()};
+  const id=repeat?setInterval(safe,ms):setTimeout(safe,ms);
+  timers.push([id,repeat]);return id;
+}
+function cancelTimer(id){clearTimeout(id);clearInterval(id);timers=timers.filter(t=>t[0]!==id)}
+function listen(el,event,fn,opts){el.addEventListener(event,fn,opts);listeners.push(()=>el.removeEventListener(event,fn,opts))}
+function clearRun(){generation++;running=false;timers.forEach(([id,repeat])=>repeat?clearInterval(id):clearTimeout(id));timers=[];listeners.forEach(remove=>remove());listeners=[];scroller=null;screen.replaceChildren();densityInfo.hidden=true;densityInfo.textContent=''}
+function el(tag,cls='',html=''){const node=document.createElement(tag);if(cls)node.className=cls;if(html)node.innerHTML=html;return node}
+function button(text,cls,handler){const b=el('button',cls);b.type='button';b.textContent=text;b.addEventListener('click',handler);return b}
+function setGroup(n){g=n;i=0;refresh()}
+function refresh(){
+  clearRun();
+  document.querySelectorAll('.tab').forEach((b,n)=>b.setAttribute('aria-pressed',String(g===n)));
+  select.replaceChildren(...groups[g].items.map((item,n)=>{const op=document.createElement('option');op.value=n;op.textContent=(n+1)+'. '+item[1];return op}));
+  select.value=i;const item=current();
+  $('heading').textContent=item[1];$('description').textContent=item[2];$('rule').textContent=item[3];$('tip').textContent=item[4];
+  $('count').textContent=(groups.slice(0,g).reduce((a,x)=>a+x.items.length,0)+i+1)+' / 23';
+  $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
+  shell.className='shell '+groups[g].device;
+  $('address').textContent=g===2?'動画プレイヤー（疑似）':g===3?'スマホアプリ（疑似）':'おでかけ日和（架空サイト）';
+  $('start').disabled=false;
+  renderReady();setStatus('体験を開始してください。')
+}
+function move(d){let n=i+d;if(n<0){if(g===0)return;g--;n=groups[g].items.length-1}else if(n>=groups[g].items.length){if(g===groups.length-1)return;g++;n=0}i=n;refresh()}
+function basicAd(cls='',text='週末限定！',video=false,sound=false){
+  const a=el('div','ad '+cls+(video?' video-ad playing':''));
+  a.setAttribute('aria-label','架空の広告');
+  a.innerHTML='<span class="sponsored">サンプル広告</span>'+
+    (video?'<div class="ad-scene" aria-hidden="true">☕　▸　🌿</div>':'<span class="mark" aria-hidden="true">☕</span>')+
+    '<div class="big">'+text+'</div><div class="tagline">架空のカフェのキャンペーン</div><span class="fake-cta" aria-hidden="true">今だけお得</span>'+
+    (sound?'<span class="sound-mark">🔊 音声ありの想定（実際は無音）</span>':'')+
+    (video?'<span class="ad-progress"></span>':'');
+  return a;
+}
+function compactVideo(cls,sound=false){
+  const a=basicAd(cls,'動画広告',true,sound);
+  a.querySelector('.fake-cta').remove();a.querySelector('.tagline').textContent='再生中';
+  let phase=0;const progress=a.querySelector('.ad-progress');
+  const id=timer(()=>{if(!a.isConnected){cancelTimer(id);return}phase=(phase+10)%110;progress.style.width=phase+'%'},500,true);
+  return a;
+}
+function addClose(ad,fn){
+  const close=button('×','close',fn);close.setAttribute('aria-label','広告を閉じる');ad.append(close);return close;
+}
+const paragraphs=[
+  ['海辺の公園へ','休日の朝、少し早めに家を出て、海辺の公園まで歩いてみました。水面には朝の光が反射し、散歩をする人たちの姿が見えます。普段は車で通り過ぎる場所でも、歩いてみると新しい発見があります。','ゆっくり歩くと、季節の変化にも気づきます。風の音や鳥の声を聞きながら、しばらくベンチで休むことにしました。'],
+  ['歩く速さで見える景色','公園にはいくつかの散歩道があります。木立の中を通る道と海沿いの道では、見える景色がずいぶん違います。同じ公園でも、歩くコースを変えるだけで新鮮な気分になります。','遊歩道から少し離れると、花壇や小さな広場がありました。休憩できるベンチもところどころに配置されています。'],
+  ['小さな発見を楽しむ','水辺では、遠くを走る船や鳥が水面を滑るように進む様子を見つけました。写真を撮るだけでなく、しばらく立ち止まって眺めるのも楽しいものです。','季節や時間帯が変われば、同じ場所から見える景色も変わります。また別の日に訪れてみたくなりました。'],
+  ['また次の休日に','短い散歩でも、ちょっとした気分転換になりました。遠くへ出かけなくても、身近な場所に楽しみは見つかるのかもしれません。','今回は海辺を歩きましたが、次は川沿いの道を歩いて、また新しい景色を探してみようと思います。']
+];
+function article({nextLink=false,second=false}={}){
+  screen.replaceChildren();
+  scroller=el('div','scroller');scroller.tabIndex=0;scroller.setAttribute('aria-label','記事：ここをスクロール');
+  const body=el('article','article');
+  paragraphs.forEach((p,n)=>{
+    const block=el('section','article-block');
+    if(n===0){block.innerHTML='<div class="mockbrand">おでかけ日和 <span style="float:right;font-weight:400">架空サイト</span></div><div class="mockdate">休日の読み物</div><h3>'+ (second?'川沿いの小さな散歩道':'海辺の公園を歩く')+'</h3><div class="landscape" aria-hidden="true"><b></b></div><p>'+p[1]+'</p><p>'+p[2]+'</p>'}
+    else block.innerHTML='<h3>'+p[0]+'</h3><p>'+p[1]+'</p><p>'+p[2]+'</p>';
+    if(n===0&&nextLink){
+      const link=button('次の記事を読む →','article-link',()=>{if(!running)return;setStatus('リンクを押すと、移動前に広告が開きます。');waitingOverlay(5,()=>{article({second:true});setStatus('広告が消え、次の記事が表示されました。')},'ポスティシャル広告')});
+      block.append(link);
+    }
+    body.append(block);
+  });
+  scroller.append(body);screen.append(scroller);return body;
+}
+function overlayWith(ad,full=false){const over=el('div','overlay'+(full?' full':''));const under=[...screen.children];under.forEach(n=>n.inert=true);over.append(ad);screen.append(over);over.restoreUnder=()=>under.forEach(n=>n.inert=false);return over}
+function removeOverlay(over){over.restoreUnder();over.remove()}
+function closeOverlay(over,text){removeOverlay(over);setStatus(text||'広告を閉じました。続きを体験できます。')}
+function waitingOverlay(seconds,done,label){
+  const ad=basicAd('',label);const over=overlayWith(ad,true);
+  const wait=el('div','wait');ad.append(wait);
+  const go=button('記事へ進む','ad-control',finish);go.disabled=true;ad.append(go);
+  let remaining=seconds,finished=false;
+  function finish(){if(finished||remaining>0)return;finished=true;removeOverlay(over);done()}
+  function update(){wait.textContent=remaining>0?'あと '+remaining+' 秒':'表示可能になりました';go.disabled=remaining>0}
+  update();
+  const id=timer(()=>{remaining--;update();if(remaining<=0){cancelTimer(id);finish()}},1000,true);
+}
+function insertAfterBlock(body,ad,n=0){const blocks=body.querySelectorAll('.article-block');blocks[n].after(ad)}
+function addSticky(){const a=basicAd('sticky-ad','画面下部の固定広告');screen.append(a);return a}
+function addMini({dismiss=false}={}){const a=compactVideo('mini-video');if(dismiss)addClose(a,()=>{a.remove();setStatus('追従動画を閉じました。')});screen.append(a);return a}
+function density(body,target,withMini=false){
+  const blocks=[...body.querySelectorAll('.article-block')];
+  const normal=blocks.reduce((sum,b)=>sum+b.offsetHeight,0);
+  const ads=[];const h=Math.ceil(normal*target/(1-target)/3);
+  for(let n=0;n<3;n++){const a=basicAd('inline-ad','大きな広告 '+(n+1));a.style.height=h+'px';blocks[n].after(a);ads.push(a)}
+  let mini=null;if(withMini)mini=addMini();
+  function measure(){
+    if(!body.isConnected)return;
+    const adH=ads.reduce((s,a)=>s+a.offsetHeight,0)+(mini?mini.offsetHeight:0);
+    const total=body.offsetHeight;
+    densityInfo.hidden=false;
+    densityInfo.textContent='体験中の広告密度：約 '+Math.round(adH/total*100)+'%（広告の高さ合計 '+adH+'px ／ 記事全体 '+total+'px'+(mini?'・追従動画の高さは1回分を加算':'')+'）';
+  }
+  measure();listen(window,'resize',measure);setStatus('記事中に大きな広告が繰り返し表示されています。');
+}
+function webStart(){
+  const key=mode();
+  const body=article({nextLink:key==='postwait'});
+  if(key==='popup'){
+    setStatus('記事を表示しました。');
+    timer(()=>{const a=basicAd('popup','今だけキャンペーン！');const o=overlayWith(a);addClose(a,()=>closeOverlay(o));setStatus('突然ポップアップ広告が記事を覆いました。')},1500);
+  }else if(key==='prewait'){
+    scroller.hidden=true;waitingOverlay(5,()=>{scroller.hidden=false;setStatus('広告が終わり、目的の記事が表示されました。')},'表示前広告');setStatus('記事を表示する前に5秒間待たされます。');
+  }else if(key==='pre'){
+    scroller.hidden=true;const a=basicAd('','表示前広告');const o=overlayWith(a,true);
+    const b=button('広告を閉じて記事へ','ad-control',()=>{removeOverlay(o);scroller.hidden=false;setStatus('広告を閉じて記事に進みました。')});a.append(b);
+    setStatus('目的の記事より先に広告が開きました。');
+  }else if(key==='postwait'){
+    setStatus('記事の中にある「次の記事を読む」を押してください。');
+  }else if(key==='sticky'){
+    addSticky();setStatus('画面下部の38%を占める広告が固定されています。');
+    listen(scroller,'scroll',()=>setStatus('スクロールしても広告は同じ場所に残ります。'),{passive:true});
+  }else if(key==='density50'||key==='density30'||key==='densityVideo'){
+    density(body,key==='density50'?.60:.40,key==='densityVideo');
+  }else if(key==='sound'){
+    const a=compactVideo('inline-ad',true);a.style.height='148px';
+    const first=body.querySelector('.article-block');first.querySelector('.landscape').after(a);
+    setStatus('操作なしで動画広告が始まりました（音声は再現しません）。');
+  }else if(key==='flash'){
+    const a=basicAd('inline-ad blink-demo','期間限定セール');a.style.height='120px';
+    const first=body.querySelector('.article-block');first.querySelector('.landscape').after(a);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer(()=>a.classList.toggle('alt'),2000,true);
+    setStatus('広告の色がゆっくり切り替わります。');
+  }else if(key==='scrollover'){
+    const a=basicAd('scroll-over','スクロールで進む広告');a.append(el('span','smallnote','さらにスクロール ↑'));a.hidden=true;screen.append(a);
+    let seen=false,cleared=false;const trigger=65;
+    listen(scroller,'scroll',()=>{
+      const y=scroller.scrollTop;
+      if(y<trigger){a.hidden=true;return}
+      const h=screen.clientHeight*.82,offset=y-trigger;
+      if(offset>h+20){a.hidden=true;if(seen&&!cleared){cleared=true;setStatus('広告をスクロールでどかしました。')}return}
+      a.hidden=false;a.style.top='0px';a.style.transform='translateY('+(-offset)+'px)';
+      if(!seen){seen=true;setStatus('広告が記事に重なりました。さらにスクロールしてください。')}
+    },{passive:true});
+    setStatus('画面内を少しずつ下にスクロールしてください。');
+  }else if(key==='popout'){
+    const a=compactVideo('inline-ad');a.style.height='150px';
+    const first=body.querySelector('.article-block');first.querySelector('.landscape').after(a);
+    let mini=null,dismissed=false;
+    listen(scroller,'scroll',()=>{
+      if(dismissed)return;
+      const out=a.getBoundingClientRect().bottom<=scroller.getBoundingClientRect().top;
+      if(out&&!mini){mini=addMini();addClose(mini,()=>{mini.remove();mini=null;dismissed=true;setStatus('追従動画を閉じました。')});setStatus('動画が記事から切り離され、画面下部に移動しました。')}
+      else if(!out&&mini){mini.remove();mini=null;setStatus('動画広告が記事内の場所に戻りました。')}
+    },{passive:true});
+    setStatus('記事内の動画広告を上へスクロールしてください。');
+  }else if(key==='combo'){
+    const a=basicAd('inline-ad','大型の縦長広告');a.style.width='min(85%,300px)';a.style.aspectRatio='1 / 2';a.style.margin='0 auto';insertAfterBlock(body,a);addMini();setStatus('縦長広告に加えて画面下部に動画が固定されています。');
+  }
+}
+function videoBase(active){
+  screen.replaceChildren();
+  const view=el('div','video-screen'),scene=el('div','video-scene','<div class="mountain"></div><div class="mountain two"></div><div class="train"><b></b><b></b><b></b></div><span class="video-label">海辺を走る電車（架空の動画）</span>');
+  const bar=el('div','video-toolbar');
+  const toggle=button('▶','',()=>{if(!active||blocked)return;if(!begun)begin();else{playing=!playing;draw()}});
+  toggle.setAttribute('aria-label','動画を再生・一時停止');
+  const track=el('div','video-track','<i></i>');const time=el('span','','0:00 / 0:20');
+  bar.append(toggle,track,time);view.append(scene,bar);screen.append(view);
+  const startBtn=button('▶ 本編を再生','play-center',()=>{if(active&&!begun)begin()});
+  if(!active)startBtn.disabled=true;
+  view.append(startBtn);
+  let begun=false,playing=false,blocked=false,t=0,adShown=false;
+  function draw(){
+    scene.classList.toggle('playing',playing&&!blocked);
+    toggle.textContent=playing&&!blocked?'Ⅱ':'▶';
+    track.firstElementChild.style.width=(t/20*100)+'%';
+    time.textContent='0:'+String(t).padStart(2,'0')+' / 0:20';
+  }
+  function playContent(){blocked=false;playing=true;draw();setStatus('本編を再生中です。')}
+  function begin(){
+    begun=true;startBtn.remove();
+    if(mode()==='preroll'){
+      blocked=true;setStatus('本編の前に32秒の動画広告が始まりました。');
+      timedVideo({duration:32,skip:7,onDone:playContent,label:'本編再生前の広告'});
+    }else playContent();
+    const playTimer=timer(()=>{
+      if(!playing||blocked)return;
+      t++;
+      if(t===5&&!adShown&&mode()==='midroll'){
+        adShown=true;blocked=true;draw();setStatus('本編の途中で動画広告に割り込まれました。');
+        timedVideo({duration:6,skip:null,onDone:playContent,label:'本編を中断する広告'});
+      }
+      if(t===3&&!adShown&&mode()==='display'){
+        adShown=true;const a=basicAd('video-overlay','画面を覆う広告');addClose(a,()=>{a.remove();setStatus('重なっていた広告を閉じました。')});view.append(a);setStatus('再生中の映像に大きな広告が重なりました。');
+      }
+      if(t>=20){t=20;playing=false;cancelTimer(playTimer);toggle.disabled=true;setStatus('本編が終了しました。');}
+      draw();
+    },1000,true);
+  }
+}
+function timedVideo({duration,skip,onDone,label}){
+  const ad=basicAd('','動画広告',true);ad.querySelector('.tagline').textContent=label;
+  const over=overlayWith(ad,true);const wait=el('div','wait');ad.append(wait);
+  let remaining=duration,done=false;
+  const control=skip===null?null:button('スキップ','ad-control',finish);
+  if(control)ad.append(control);
+  const progress=ad.querySelector('.ad-progress');
+  function update(){
+    wait.textContent='広告　残り '+remaining+' 秒';
+    progress.style.width=((duration-remaining)/duration*100)+'%';
+    if(control){const until=Math.max(0,skip-(duration-remaining));control.disabled=until>0;control.textContent=until>0?'スキップまで '+until+' 秒':'広告をスキップ'}
+  }
+  function finish(){if(done)return;if(remaining>0&&(skip===null||duration-remaining<skip))return;done=true;cancelTimer(id);removeOverlay(over);onDone()}
+  update();const id=timer(()=>{remaining--;update();if(remaining<=0)finish()},1000,true);
+}
+function appBase(active,launch=false){
+  screen.replaceChildren();
+  const app=el('div','app-screen');
+  if(launch){
+    app.append(el('h3','','ホーム画面'));
+    const icon=button('✦','launch-icon',()=>{if(!active)return;setStatus('起動画面より先に動画広告が出ました。');timedVideo({duration:30,skip:5,label:'アプリ起動前の広告',onDone:()=>{appBase(true,false);setStatus('アプリが起動しました。')}})});
+    icon.setAttribute('aria-label','パズルアプリを起動');icon.disabled=!active;
+    app.append(icon,el('span','app-label','ひらめきパズル'));screen.append(app);return;
+  }
+  const title=el('h3','','ひらめきパズル'),goal=el('p','','好きなマスを押して色を変えましょう。'),score=el('p','','スコア 0 / 9'),tiles=el('div','tiles');
+  let n=0,interrupted=mode()==='appLaunch';
+  for(let a=0;a<9;a++){
+    const b=button('◇','tile',()=>{
+      if(!active||b.classList.contains('done'))return;
+      b.classList.add('done');b.textContent='✓';n++;score.textContent='スコア '+n+' / 9';
+      if(!interrupted){
+        interrupted=true;setStatus('ゲーム操作中に広告が突然割り込みました。');
+        if(mode()==='appImage'){
+          const ad=basicAd('','全面画像広告');const over=overlayWith(ad,true);addClose(ad,()=>closeOverlay(over,'ゲームに戻りました。'));
+        }else if(mode()==='appVideo'){timedVideo({duration:15,skip:5,label:'ゲーム中の動画広告',onDone:()=>setStatus('ゲームに戻りました。')})}
+        else if(mode()==='appUnskip'){timedVideo({duration:15,skip:null,label:'スキップ不可の動画広告',onDone:()=>setStatus('15秒経過してゲームに戻りました。')})}
+      }else if(n===9){setStatus('パズルが完成しました。')}
+    });b.disabled=!active;b.setAttribute('aria-label','マス '+(a+1));tiles.append(b);
+  }
+  app.append(title,goal,tiles,score);screen.append(app);
+}
+function renderReady(){if(g===2)videoBase(false);else if(g===3)appBase(false,mode()==='appLaunch');else article({nextLink:false})}
+function start(){
+  clearRun();running=true;$('start').disabled=true;
+  if(g===2){videoBase(true);setStatus('本編の再生ボタンを押してください。')}
+  else if(g===3){appBase(true,mode()==='appLaunch');setStatus(mode()==='appLaunch'?'アプリアイコンを押してください。':'ゲームのマスを押してください。')}
+  else webStart()
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setGroup(Number(b.dataset.group))));
+select.addEventListener('change',()=>{i=Number(select.value);refresh()});
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',()=>{refresh();setStatus('体験を中断・リセットしました。')});
+$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running){refresh();setStatus('体験を中断しました。')}});
+refresh();
+</script>
+</body>
+</html>
