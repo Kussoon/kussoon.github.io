@@ -57,12 +57,11 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .explain p{margin:0;font-size:.91rem;color:#43596a}
 .explain .rule{margin-top:7px;font-size:.84rem;color:#7b4b16}
 .simulation{margin-top:12px;padding:12px;background:#e9f0f5;border-radius:10px;scroll-margin-top:8px}
-.sim-header{display:flex;align-items:center;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;margin-bottom:8px;font-size:.79rem;font-weight:bold;color:#4b6378}
 .experience-controls{margin:0 auto 7px;max-width:780px;justify-content:center;flex-wrap:nowrap}
 .experience-controls .control{white-space:nowrap;flex:0 0 auto}
 .simulation:has(.shell.phone) .experience-controls{max-width:354px}
 .simulation:has(.shell.video) .experience-controls{max-width:680px}
-#status{width:100%;font-weight:normal;line-height:1.45;text-align:left}
+#status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .shell{margin:auto;width:100%;max-width:780px;border:2px solid #304457;border-radius:12px;background:#dbe5ec;overflow:hidden;box-shadow:0 5px 20px #1c3e5519}
 .shell.phone{max-width:354px;border:5px solid #304457;border-radius:24px;padding:0}
 .shell.video{max-width:680px}
@@ -166,7 +165,6 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .app-label{font-size:.8rem;font-weight:700}
 #densityInfo{margin:9px auto 0;max-width:780px;padding:8px 12px;border-radius:7px;background:#fff9ea;color:#684c20;font-size:.82rem}
 #densityInfo[hidden]{display:none}
-.tip{font-size:.8rem;color:var(--muted);margin:0 0 9px;text-align:left}
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
@@ -182,7 +180,7 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.6　検証版</span></div>
+<div class="topline"><a href="/">← Kussoonトップへ</a><span class="version">v0.7　検証版</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead">記事を読み、動画を見て、ゲームを操作しながら、広告が閲覧をどのように妨げるのかを体験してみましょう。</p>
 <div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は0.5秒間隔で切り替え、強い明暗差は避けています。「音声が出ています」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
@@ -203,9 +201,8 @@ window.kussoonUmamiBeforeSend=function(type,payload){
   <div class="explain">
     <h2 id="heading"><span id="headingText"></span><span class="no-audio" id="noAudio" hidden>(ここでは音声は出ません)</span></h2><p id="description"></p><p class="rule" id="rule"></p>
   </div>
-  <div class="simulation" id="simulation">
-    <div class="sim-header"><span>疑似体験画面</span><span id="status" role="status" aria-live="polite">体験を開始してください。</span></div>
-    <p class="tip" id="tip"></p>
+  <div class="simulation" id="simulation" role="region" aria-label="疑似体験画面">
+    <span id="status" role="status" aria-live="polite"></span>
     <div class="controls experience-controls">
       <button id="start" class="control primary" type="button">体験を開始</button>
       <button id="stop" class="control stop" type="button">やめる</button>
@@ -229,35 +226,35 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 'use strict';
 const groups=[
   {device:'pc',items:[
-    ['popup','ポップアップ広告','記事を開いた後、画面に広告が突然重なります。','閉じられる広告でも、記事を覆うポップアップが対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
-    ['sound','音声付き自動再生動画広告','記事内の動画広告が、操作していないのに自動再生されます。','','動画の広告を見てください。操作なしで再生が始まります。'],
-    ['prewait','カウントダウン付きプレスティシャル広告','目的の記事が表示される前に広告が出て、待ち時間中は閉じられません。','PCでは、すぐ閉じられる表示前広告とは区別されます。','5秒の待ち時間が終わると記事へ進めます。'],
-    ['sticky','大型スティッキー広告','画面下部に広告が張り付き、スクロール中も消えません。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
-    ['density50','広告密度50%超','記事中に大きな広告が何度も現れ、読める文章が少なくなります。','PCの通常の基準はメインコンテンツの縦の長さの50%超です。','記事を下まで読み進め、広告の割合を体験してください。'],
-    ['densityVideo','広告密度30%超＋追従動画','記事内の広告が多いうえに、小さな動画広告まで付いてきます。','追従動画と組み合わせた場合のPCの基準は広告密度30%超です。','記事を上下にスクロールしてください。']
+    ['popup','ポップアップ広告','記事を開いた後、画面に広告が突然重なります。',''],
+    ['sound','音声付き自動再生動画広告','記事内の動画広告が、操作していないのに自動再生されます。',''],
+    ['prewait','カウントダウン付きプレスティシャル広告','目的の記事が表示される前に広告が出て、待ち時間中は閉じられません。',''],
+    ['sticky','大型スティッキー広告','画面下部に広告が張り付き、スクロール中も消えません。','画面の30%を超える固定広告が対象です（体験例は38%）。'],
+    ['density50','広告密度50%超','記事中に大きな広告が何度も現れ、読める文章が少なくなります。','PCの通常の基準はメインコンテンツの縦の長さの50%超です。'],
+    ['densityVideo','広告密度30%超＋追従動画','記事内の広告が多いうえに、小さな動画広告まで付いてきます。','追従動画と組み合わせた場合のPCの基準は広告密度30%超です。']
   ]},
   {device:'phone',items:[
-    ['popup','ポップアップ広告','記事を読み始めると突然広告が重なります。','閉じられるタイプも対象です。','記事を読み始めてください。約1.5秒後に広告が出ます。'],
-    ['pre','プレスティシャル広告','ページを読む前に広告が挟まります。','スマホでは待ち時間付き・待ち時間なしの両方が対象です。','閉じると目的の記事に進みます（待ち時間なしの例）。'],
-    ['density30','広告密度30%超','画面が狭いうえ、記事の途中に大きな広告が繰り返し現れます。','スマホではメインコンテンツの縦の長さの30%超が対象です。','記事を下まで読み進めてください。'],
-    ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。','強い明暗差を避け、広告全体の色を0.5秒間隔で切り替えます。','スクロールしてみてください。'],
-    ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。','','操作なしで動画が動き始める様子を確認してください。'],
-    ['postwait','カウントダウン付きポスティシャル広告','次の記事へのリンクを押すと広告が出て、遷移が中断されます。','すぐ閉じられず、待ち時間が発生する形式です。','画面内の「次の記事を読む」を押してください。'],
-    ['scrollover','全画面スクロールオーバー広告','スクロール中に大きな広告がコンテンツに重なります。','コンテンツに重なり、スクロールで移動させる大きな広告です。','少しずつ画面内を下にスクロールし、重なる広告をどかしてください。'],
-    ['sticky','大型スティッキー広告','スクロールしても下端に広告が残って画面が狭くなります。','画面の30%を超える固定広告が対象です（体験例は38%）。','画面内を上下にスクロールしてください。'],
-    ['popout','スティッキー・ポップアウト動画広告','最初は記事内にあった動画広告が、スクロールで画面外に出ると小窓になって追従します。','閉じられる型と閉じられない型があります（体験は閉じられる型）。','動画の枠を画面の上までスクロールしてください。'],
-    ['combo','追従動画＋大型インライン広告','追従動画と縦長の静止画広告が同時に表示されます。','大型インライン広告300×600以上との組み合わせです。画面に合わせた比率の縮尺例です。','画面下の動画が残った状態で記事をスクロールしてください。']
+    ['popup','ポップアップ広告','記事を読み始めると突然広告が重なります。',''],
+    ['pre','プレスティシャル広告','ページを読む前に広告が挟まります。',''],
+    ['density30','広告密度30%超','画面が狭いうえ、記事の途中に大きな広告が繰り返し現れます。','スマホではメインコンテンツの縦の長さの30%超が対象です。'],
+    ['flash','点滅するアニメーション広告','記事内の広告の色や表示が繰り返し変化して注意がそれます。',''],
+    ['sound','音声付き自動再生動画広告','記事内広告が、操作なしで音声付き動画を再生する想定です。',''],
+    ['postwait','カウントダウン付きポスティシャル広告','次の記事へのリンクを押すと広告が出て、遷移が中断されます。',''],
+    ['scrollover','全画面スクロールオーバー広告','スクロール中に大きな広告がコンテンツに重なります。',''],
+    ['sticky','大型スティッキー広告','スクロールしても下端に広告が残って画面が狭くなります。','画面の30%を超える固定広告が対象です（体験例は38%）。'],
+    ['popout','スティッキー・ポップアウト動画広告','最初は記事内にあった動画広告が、スクロールで画面外に出ると小窓になって追従します。',''],
+    ['combo','追従動画＋大型インライン広告','追従動画と縦長の静止画広告が同時に表示されます。','大型インライン広告300×600以上との組み合わせです。画面に合わせた比率の縮尺例です。']
   ]},
   {device:'video',items:[
-    ['preroll','長くスキップできないプレロール広告','本編を再生しようとすると、まず長時間の広告が流れます。','広告の合計が31秒超で、最初の6秒以内にはスキップできないものが対象です。','再生ボタンを押してください。32秒広告が始まり、7秒後にスキップ可能になります。'],
-    ['midroll','ミッドロール広告','本編を見ている途中で広告が再生され、本編が中断されます。','本編8分以下の短い動画の途中に入る広告が対象です。','動画を再生してください。5秒後に6秒間広告が入ります。'],
-    ['display','大型ディスプレイ広告','動画の中央付近に広告が重なって映像が見えにくくなります。','プレイヤーの20%超を覆うか中央の3分の1に重なる広告が対象です。','動画を再生してください。再生途中に広告が画面を覆います。']
+    ['preroll','長くスキップできないプレロール広告','本編を再生しようとすると、まず長時間の広告が流れます。','広告の合計が31秒超で、最初の6秒以内にはスキップできないものが対象です。'],
+    ['midroll','ミッドロール広告','本編を見ている途中で広告が再生され、本編が中断されます。',''],
+    ['display','大型ディスプレイ広告','動画の中央付近に広告が重なって映像が見えにくくなります。','プレイヤーの20%超を覆うか中央の3分の1に重なる広告が対象です。']
   ]},
   {device:'phone',items:[
-    ['appImage','割り込み型インタースティシャル広告（静止画）','アプリの操作中、予期しないタイミングで全画面広告が出ます。','自然な区切りではなく、操作を突然妨げる体験です。','好きなパズルのマスを押してゲームを進めてください。'],
-    ['appVideo','割り込み型動画インタースティシャル広告','プレイ中に全画面の動画広告が始まります。','画像広告ではなく動画広告で、操作が一時的に止まります。','パズルのマスを押してください。5秒後から閉じられます。'],
-    ['appUnskip','スキップできない割り込み型動画広告','ゲームの操作中に広告が割り込み、最後まで飛ばせません。','この例では15秒間、閉じるボタンがありません。','パズルのマスを押してください。広告が終了するまで待たされます。'],
-    ['appLaunch','アプリ起動時の動画インタースティシャル広告','アプリを起動しようとすると、起動画面より先に動画広告が出ます。','アプリ起動前に出る動画広告が対象です（例は30秒、5秒後にスキップ可能）。','画面内のアプリアイコンを押して起動してみてください。']
+    ['appImage','割り込み型インタースティシャル広告（静止画）','アプリの操作中、予期しないタイミングで全画面広告が出ます。',''],
+    ['appVideo','割り込み型動画インタースティシャル広告','プレイ中に全画面の動画広告が始まります。',''],
+    ['appUnskip','スキップできない割り込み型動画広告','ゲームの操作中に広告が割り込み、最後まで飛ばせません。',''],
+    ['appLaunch','アプリ起動時の動画インタースティシャル広告','アプリを起動しようとすると、起動画面より先に動画広告が出ます。','']
   ]}
 ];
 const choices=groups.flatMap((group,g)=>group.items.map((item,i)=>({g,i,item})));
@@ -319,7 +316,7 @@ function refresh(){
   const offset=groups.slice(0,g).reduce((a,x)=>a+x.items.length,0);
   selectedIndex=offset+i;closeOptions();$('typeValue').textContent=choiceTitle(selectedIndex);select.title=choiceTitle(selectedIndex);
   optionNodes.forEach((node,index)=>node.setAttribute('aria-selected',String(index===selectedIndex)));const item=current();
-  $('headingText').textContent=choiceTitle(offset+i);$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';$('tip').textContent=item[4];
+  $('headingText').textContent=choiceTitle(offset+i);$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';
   $('count').textContent=(offset+i+1)+' / 23';
   $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
   shell.className='shell '+groups[g].device;
