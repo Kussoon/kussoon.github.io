@@ -6,7 +6,7 @@
 - 都道府県47件のTopologyを `v2/data/national/2026-common/national-2026-pilot/manifest.json` に基づいて選択し、同じディレクトリ構造で配置
 - 全国俯瞰データとmanifestも複製
 - `2026-shared-preview/` に存在する共通境界のデータ7件を複製
-- `v2/data/offices/` の庁舎情報49件を複製
+- `v2/data/offices/` の庁舎情報JSON48件とREADME1件を複製
 - 読み仮名ファイル `municipality-readings-all-source.json` を複製
 - `v2/data/national/2026-common/` 内の未参照試作用16件（168331073 bytes）は対象外
 
@@ -18,7 +18,7 @@
 - 内容の再生成・変更（全データは元のGit blob SHAを再利用）
 
 ## 検証
-- manifest中の全47都道府県ファイル、新URL、全国俯瞰データ、庁舎49件、読み仮名、共有境界の配信を確認
+- manifest中の全47都道府県ファイル、新URL、全国俯瞰データ、庁舎情報JSON48件、読み仮名、共有境界の配信を確認
 - 全国マップで全都道府県、境界・色・地名・検索・クイズ・役所・ズーム・全画面をブラウザとiPhone Safariで確認
 - 別リポジトリの旧パスをすべて新パスに移した後に、V2旧データを削除するための別PRを作る
 
