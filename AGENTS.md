@@ -4,7 +4,7 @@
 
 - This repository is public, including its Git files and history. Never put new drafts, experiments, review HTML, unreleased articles or their assets under its `v2/` (or elsewhere in the public repository for private review).
 - Create and update V2 work in the separate **private** repository `Kussoon/kussoon-v2-preview`. Its authenticated Cloudflare preview is the review destination; do not use public Pages or public PR artifacts to share unpublished material.
-- Public `v2/` is a frozen legacy snapshot, excluded from GitHub Pages by `_config.yml` (PR #851). Existing references needed by legacy tests are not permission to add or update public drafts. Do not remove the exclusion or restore public preview links.
+- Public `v2/` is a frozen legacy snapshot (not the current town-map specification), excluded from GitHub Pages by `_config.yml` (PR #851). Existing references needed by legacy tests are not permission to add or update public drafts. Do not remove the exclusion or restore public preview links.
 - Publish only approved final material into the appropriate official directories, with existing regression checks and formal URL compatibility. Do not expose credentials or private preview contents.
 - For town-map work, read the current normative specification in the private repository; if it cannot be accessed, stop and report the blocker rather than rely on the frozen historical copy.
 
