@@ -1,4 +1,5 @@
-# Keep development sources in Git; never include the V2 tree in public Pages.
-# Review/preview publishing is a separate authenticated environment.
+# Retain the default Pages builder exclusion of the CNAME source file.
+# Keep all development sources in Git, but exclude V2 from public Pages.
 exclude:
+  - CNAME
   - v2

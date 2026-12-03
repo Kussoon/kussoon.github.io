@@ -24,6 +24,7 @@ jobs:
         run: |
           test "$(git -C baseline rev-parse HEAD:v2)" = "$(git -C candidate rev-parse HEAD:v2)"
           git -C candidate ls-tree -r --name-only HEAD v2 | wc -l
+          cmp baseline/CNAME candidate/CNAME
       - name: Build baseline using GitHub Pages Jekyll builder
         uses: actions/jekyll-build-pages@v1
         with:
@@ -43,6 +44,7 @@ jobs:
           candidate = Path('candidate-output')
           assert (baseline / 'v2' / 'index.html').is_file(), 'baseline must contain V2'
           assert not (candidate / 'v2').exists(), 'V2 was included in candidate Pages output'
+          assert not (baseline / 'CNAME').exists() and not (candidate / 'CNAME').exists(), 'preserve the default Pages output exclusion of CNAME; source is verified separately'
           def inventory(root):
               items = {}
               for file in root.rglob('*'):
@@ -57,7 +59,7 @@ jobs:
           missing = sorted(before.keys() - after.keys())
           added = sorted(after.keys() - before.keys())
           changed = sorted(key for key in before.keys() & after.keys() if before[key] != after[key])
-          for key in ('index.html', 'CNAME', 'sitemap.xml', 'robots.txt', 'maps/national-municipalities.html', 'maps/unified-bread-map.html'):
+          for key in ('index.html', 'sitemap.xml', 'robots.txt', 'maps/national-municipalities.html', 'maps/unified-bread-map.html'):
               assert key in after, f'missing production file: {key}'
           print(f'Non-V2 output: baseline={len(before)}, candidate={len(after)}')
           print(f'Missing={missing}; added={added}; changed={changed}')
