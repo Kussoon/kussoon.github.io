@@ -46,10 +46,13 @@ const server=http.createServer(async(req,res)=>{
     }
     await run('national map: search, zoom, readings, fullscreen, quiz',async page=>{
      await page.goto(origin+'/maps/national-municipalities.html?studyPref=28');
-     await page.waitForFunction(()=>!document.querySelector('#quizStart').disabled,{},{timeout:90000});
+     await page.waitForFunction(()=>window.KussoonV2ProgressivePreview?.controller.snapshot().count===1905,{},{timeout:90000});
      await page.fill('#placeSearch','西宮');
      await page.locator('#searchResults button').first().waitFor();
      await page.fill('#placeSearch','');
+     // studyPref is a nationwide focused view; the quiz is intentionally available only in prefecture detail mode.
+     await page.goto(origin+'/maps/national-municipalities.html?pref=28');
+     await page.waitForFunction(()=>!document.querySelector('#quizStart').disabled,{},{timeout:90000});
      await page.click('#mapZoomIn');await page.click('#mapZoomOut');
      await page.click('#mapReadingToggle');assert.equal(await page.locator('#mapReadingToggle').getAttribute('aria-pressed'),'true');
      await page.click('#mapFullscreen');await page.click('#mapFullscreen');
