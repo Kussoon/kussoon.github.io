@@ -1,0 +1,35 @@
+name: Protect public repository V2 boundary
+on:
+  pull_request:
+    paths:
+      - 'v2/**'
+      - '.github/workflows/v2-source-freeze.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'v2/**'
+      - '.github/workflows/v2-source-freeze.yml'
+permissions:
+  contents: read
+jobs:
+  no-new-public-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/workflows
+      - name: Reject new or changed legacy V2 files (removals allowed)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          test -n "$BASE"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE"
+          changes="$(git diff --no-renames --name-only --diff-filter=ACMTUXB "$BASE" HEAD -- v2/)"
+          if [ -n "$changes" ]; then
+            echo 'Public V2 is frozen. Create private drafts in Kussoon/kussoon-v2-preview.'
+            printf '%s\n' "$changes"
+            exit 1
+          fi
+          echo 'PASS: no additions or modifications to public legacy V2'
