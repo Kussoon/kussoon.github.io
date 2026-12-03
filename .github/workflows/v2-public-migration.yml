@@ -1,0 +1,47 @@
+name: V2 public migration integration
+on:
+  pull_request:
+    paths:
+      - 'maps/national-municipalities.html'
+      - 'maps/assets/national-runtime/**'
+      - 'maps/data/**'
+      - 'scripts/verify-v2-public-migration.cjs'
+      - '.github/workflows/v2-public-migration.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Kussoon/hyogo
+          ref: c4dce02991530c3d86aa96a7bc4dcf0f8475d024
+          path: candidate-hyogo
+      - uses: actions/checkout@v4
+        with:
+          repository: Kussoon/games
+          ref: c2ef49fa77c84e947912ec2ae1e1f7759b0f23d4
+          path: candidate-games
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: v2/tests/browser/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: v2/tests/browser
+      - run: npx playwright install --with-deps chromium webkit
+        working-directory: v2/tests/browser
+      - name: Hyogo existing contracts
+        working-directory: candidate-hyogo
+        run: |
+          node v2-quiz1.contract.test.cjs
+          node v2-quiz2.contract.test.cjs
+          node v2-region-reading.contract.test.cjs
+      - name: Browser checks with all V2 HTTP requests refused
+        env:
+          HYOGO_CHECKOUT: candidate-hyogo
+          GAMES_CHECKOUT: candidate-games
+        run: node scripts/verify-v2-public-migration.cjs
