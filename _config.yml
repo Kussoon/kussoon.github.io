@@ -1,0 +1,4 @@
+# Keep development sources in Git; never include the V2 tree in public Pages.
+# Review/preview publishing is a separate authenticated environment.
+exclude:
+  - v2

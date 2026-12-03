@@ -1,0 +1,66 @@
+name: V2 public Pages exclusion validation
+on:
+  pull_request:
+    paths:
+      - '_config.yml'
+      - '.github/workflows/v2-publication-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  compare-pages-builds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout unchanged production baseline
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - name: Checkout proposed Pages configuration
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+      - name: Verify original development tree is identical
+        run: |
+          test "$(git -C baseline rev-parse HEAD:v2)" = "$(git -C candidate rev-parse HEAD:v2)"
+          git -C candidate ls-tree -r --name-only HEAD v2 | wc -l
+      - name: Build baseline using GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: baseline
+          destination: baseline-output
+      - name: Build candidate using GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: candidate
+          destination: candidate-output
+      - name: Require V2 exclusion and exact preservation of other output
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          baseline = Path('baseline-output')
+          candidate = Path('candidate-output')
+          assert (baseline / 'v2' / 'index.html').is_file(), 'baseline must contain V2'
+          assert not (candidate / 'v2').exists(), 'V2 was included in candidate Pages output'
+          def inventory(root):
+              items = {}
+              for file in root.rglob('*'):
+                  if file.is_file():
+                      relative = file.relative_to(root)
+                      if relative.parts[0] != 'v2':
+                          items[str(relative)] = hashlib.sha256(file.read_bytes()).hexdigest()
+              return items
+          before = inventory(baseline)
+          after = inventory(candidate)
+          assert before, 'empty baseline'
+          missing = sorted(before.keys() - after.keys())
+          added = sorted(after.keys() - before.keys())
+          changed = sorted(key for key in before.keys() & after.keys() if before[key] != after[key])
+          for key in ('index.html', 'CNAME', 'sitemap.xml', 'robots.txt', 'maps/national-municipalities.html', 'maps/unified-bread-map.html'):
+              assert key in after, f'missing production file: {key}'
+          print(f'Non-V2 output: baseline={len(before)}, candidate={len(after)}')
+          print(f'Missing={missing}; added={added}; changed={changed}')
+          assert not (missing or added or changed), 'unexpected public output difference'
+          print('PASS: V2 excluded; all other public output is byte-identical')
+          PY
