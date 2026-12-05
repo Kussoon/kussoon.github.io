@@ -25,15 +25,21 @@
 .duolingo-link{display:inline-block;vertical-align:baseline;white-space:nowrap;margin:0 .2em;padding:0 .5em;border:1px solid var(--link);border-radius:6px;background:var(--paper);color:var(--link);font-size:.78em;font-weight:700;line-height:1.65;text-decoration:none}.duolingo-link:hover{background:var(--bg);text-decoration:underline}.duolingo-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 article h2.translated-title{font-size:clamp(1.35rem,4.5vw,1.72rem)}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 17px;margin-bottom:10px}.foot .version{text-align:right;font-size:11px;margin-top:10px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--sub);margin-bottom:16px}
+.hero{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,5vw,38px);border-radius:20px;box-shadow:0 6px 18px #0000000a}
+.eyebrow{font-weight:900;color:var(--accent);letter-spacing:.1em;font-size:.74rem}
+.hero h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.25;margin:8px 0 12px;letter-spacing:.03em}
+.hero time{font-size:.83rem;color:var(--sub)}
+.hero{margin-bottom:20px}
+.crumb b{color:var(--ink)}
 </style>
 <script>window.kussoonUmamiBeforeSend=function(type,payload){if(payload&&typeof payload==='object'){if(typeof payload.url==='string'){try{payload.url=new URL(payload.url,location.origin).pathname}catch(e){payload.url=location.pathname}}if(typeof payload.referrer==='string'){try{const r=new URL(payload.referrer,location.href);payload.referrer=r.origin+r.pathname}catch(e){payload.referrer=''}}}return payload;};</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
 </head>
 <body id="top"><main>
-<nav class="crumb" aria-label="パンくずリスト"><a href="/">Kussoonトップ</a><a href="/reading/">読み物・雑学</a></nav>
-<article><h1>速く上達するための近道</h1>
-
-<span>最近、ChatGPTを相手に英会話を始めました。通勤の行き帰りに、朝夕それぞれ約15分ずつです。</span>
+<nav class="crumb" aria-label="パンくずリスト"><a href="/">Kussoonトップ</a><span>›</span><a href="/reading/">読み物・雑学</a><span>›</span><b>速く上達するための近道</b></nav>
+<header class="hero"><span class="eyebrow">KUSSOON READING</span><h1>速く上達するための近道</h1><time datetime="2026-12-05">2026年12月5日 公開</time></header>
+<article><span>最近、ChatGPTを相手に英会話を始めました。通勤の行き帰りに、朝夕それぞれ約15分ずつです。</span>
 
 <span>話題は、天気・体調・病院・運転・自動車など、私の生活に即したものです。対話というより、私が英語で「このような状況を英語ではどう表現しますか？」とか「これはアメリカではどうですか？」と尋ねると、ChatGPTが私のテキトーな質問文を直し、必要なら質問にも答えてくれる、という形が基本です。直してもらった英文を声に出して繰り返すと、褒めてくれたり、足りない部分や間違っている所を補ってくれたりします。</span>
 
@@ -292,7 +298,7 @@ article h2.translated-title{font-size:clamp(1.35rem,4.5vw,1.72rem)}
 <h2>原文</h2>
 <span lang="en">Learn Anything So Fast People Think You're Cheating</span>
 <a href="https://onlines.gusibi.site/blog/learn-anything-so-fast-people-think-youre-cheating">https://onlines.gusibi.site/blog/learn-anything-so-fast-people-think-youre-cheating</a></article>
-<footer class="foot"><nav class="links" aria-label="Kussoon共通案内"><a href="/">Kussoonトップ</a><a href="/reading/">読み物・雑学</a><a href="/ideas/">工夫・アイデア</a><a href="/games/">学ぶ・遊ぶ</a><a href="/local/">地域を調べる</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a></nav><p>© 2026 Kussoon. All rights reserved.</p><div class="version">速く上達するための近道 v1.0.0</div></footer>
+<footer class="foot"><nav class="links" aria-label="Kussoon共通案内"><a href="/">Kussoonトップ</a><a href="/reading/">読み物・雑学</a><a href="/ideas/">工夫・アイデア</a><a href="/games/">学ぶ・遊ぶ</a><a href="/local/">地域を調べる</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a></nav><p>© 2026 Kussoon. All rights reserved.</p><div class="version">速く上達するための近道 v1.0.1</div></footer>
 </main><a class="backtop" href="#top">一番上へ</a><dialog id="mma-help" class="mma-help" aria-label="MMAの説明" aria-describedby="mma-definition"><p id="mma-definition">MMAとは「Mixed Martial Arts（ミックスド・マーシャル・アーツ）」の略で、日本語で総合格闘技と呼ばれる、日本発祥の格闘スポーツです。</p><button type="button" class="mma-close">閉じる</button></dialog>
 <script>
 (()=>{const d=document.getElementById('mma-help'),close=d.querySelector('.mma-close');let trigger=null;
