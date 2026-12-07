@@ -92,24 +92,36 @@
     "member": "data/bread/views/five-city-master-v1.4.7-20261201.csv"
   },
   "html_release": {
-    "version": "1.3.19",
+    "version": "1.3.32",
     "path": "maps/unified-bread-map.html",
-    "data_date": "2026-12-01",
-    "sha256": "04e3856a43461493d38f818e3be9c2477a09a9d104f91b4d7cfa02c34b3bcce9",
-    "release_pr": 833,
+    "data_date": "2026-12-07",
+    "sha256": "4b51ab30e4ae50b63320bc2f6838d11901aacd9642ff940603a839dc9ef1ad0b",
+    "release_pr": null,
     "release_atomically_with_master": true,
     "iphone_safari": {
-      "status": "prior_version_confirmed_current_release_authorized",
-      "date": "2026-12-01",
-      "note": "今回の1.3.17についてユーザーから検証後の正式公開指示を受領。今回改訂の実機確認済みとは扱わない。"
+      "status": "not_verified_for_this_revision",
+      "date": null,
+      "note": "候補版の今回改訂についてiPhone Safari実機確認は未実施。正式公開のユーザー指示に基づく。"
     },
     "preview_pr": 828,
-    "previous_version": "1.3.17",
-    "previous_release_pr": null,
-    "release_type": "official_links_and_public_text",
-    "master_unchanged": false,
+    "previous_version": "1.3.19",
+    "previous_release_pr": 833,
+    "release_type": "re-audited_map_content",
+    "master_unchanged": true,
     "ui_note": "全店舗の詳細欄から「ピンの位置」を削除。既存の座標・ズーム・詳細への移動・地図に戻る操作を維持。",
-    "release_method": "approved_direct_commit"
+    "release_method": "approved_direct_commit",
+    "master_alignment": "identity_location_only",
+    "record_count": 265,
+    "listing_counts": {
+      "通常掲載": 250,
+      "参考候補": 6,
+      "掲載除外": 8,
+      "閉店履歴": 1
+    },
+    "omitted_excluded_ids": [
+      119
+    ],
+    "source_private_pr": 17
   },
   "evidence_prs": {
     "baseline_audit": 410,
@@ -121,7 +133,7 @@
     "iphone_preview": 420,
     "production_html_proposal": 421
   },
-  "note": "次回監査正本は公開Excel v1.4.8。公開マップはパン屋1.3.19・お菓子1.0.16。パン屋はNo.22の公開リンク・公開文を更新し、266管理件・公開256件・ID・掲載区分・座標は維持。全店舗追加監査の完了は示さない。",
+  "note": "次回監査正本は公開Excel v1.4.8。公開マップはパン屋1.3.32・お菓子1.0.16。パン屋は再調査済み候補の公開文・リンク・営業時間を反映し、表示256店（通常250・参考6）。管理Excel v1.4.8は今回変更していない。店舗の基本ID・掲載区分・座標を維持し、掲載除外No.119はHTMLデータから除外。",
   "listing_exclusions": {
     "path": null,
     "count": 9,
@@ -144,8 +156,8 @@
   },
   "pending_candidate": {
     "html": {
-      "version": "1.3.19",
-      "path": "../../v2/verification/map-content-audit/20261202/bread.html",
+      "version": "1.3.32",
+      "path": "../../v2/verification/map-content-audit/20261204/bread.html",
       "status": "published_from_user_authorized_release"
     },
     "master": {
