@@ -4,6 +4,7 @@ on:
     paths:
       - 'data/bread/**'
       - 'maps/unified-bread-map.html'
+      - '.github/scripts/verify-approved-bread-master.py'
       - 'v2/tests/verify-approved-bread-master.py'
       - '.github/workflows/bread-master-adoption.yml'
 permissions:
@@ -17,4 +18,4 @@ jobs:
         with:
           fetch-depth: 2
       - name: Verify approved public workbook, all shared HTML values and publication scope
-        run: python3 v2/tests/verify-approved-bread-master.py
+        run: python3 .github/scripts/verify-approved-bread-master.py
