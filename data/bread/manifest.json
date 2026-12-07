@@ -97,7 +97,7 @@
     "data_date": "2026-12-07",
     "sha256": "4b51ab30e4ae50b63320bc2f6838d11901aacd9642ff940603a839dc9ef1ad0b",
     "release_pr": 855,
-    "release_atomically_with_master": true,
+    "release_atomically_with_master": false,
     "iphone_safari": {
       "status": "not_verified_for_this_revision",
       "date": null,
@@ -109,7 +109,7 @@
     "release_type": "re-audited_map_content",
     "master_unchanged": true,
     "ui_note": "全店舗の詳細欄から「ピンの位置」を削除。既存の座標・ズーム・詳細への移動・地図に戻る操作を維持。",
-    "release_method": "approved_direct_commit",
+    "release_method": "approved_audited_html_only",
     "master_alignment": "identity_location_only",
     "record_count": 265,
     "listing_counts": {
