@@ -1,8 +1,10 @@
 # 阪神間 お菓子マップの管理正本
 
-[公開マップ](../../maps/unified-sweets-map.html) は **Ver. 1.0.17** です。2026年12月1日の調査に、12月12日までの訂正と追加情報を反映しました。
+[公開マップ](../../maps/unified-sweets-map.html) は **Ver. 1.0.18** です。2026年12月1日の調査に、12月12日までの訂正と追加情報を反映しました。
 
-次回の更新には、所有者が保管する管理用Excel **v0.4.42**（14シート）を使用します。ファイル名は `kussoon-sweets-common-master-v0.4.42-20261212.xlsx` です。管理記録を含むため、最新版のExcelは公開していません。取得後に [manifest.json](manifest.json) の `current_working_master.sha256` と照合してください。
+次回の更新には、所有者が保管する管理用Excel **v0.4.43**（14シート）を使用します。ファイル名は `kussoon-sweets-common-master-v0.4.43-20261212.xlsx` です。管理記録を含むため、最新版のExcelは公開していません。取得後に [manifest.json](manifest.json) の `current_working_master.sha256` と照合してください。
+
+12月12日の追加更新：公式サイト・公式SNS・Instagramの同一URLを50店舗（掲載45、非表示5）から64件削除。公式サイト、公式SNS、Instagramの順で優先し、異なるURLやその他の掲載情報を保持しました。店舗ID・掲載区分・住所・座標は変更していません。
 
 ## 店舗数
 
