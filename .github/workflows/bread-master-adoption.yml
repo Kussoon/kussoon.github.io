@@ -1,21 +1,33 @@
-name: Bread approved public master and HTML
+name: Bread approved master and HTML
 on:
   pull_request:
     paths:
-      - 'data/bread/**'
       - 'maps/unified-bread-map.html'
+      - 'data/bread/**'
       - '.github/scripts/verify-approved-bread-master.py'
-      - 'v2/tests/verify-approved-bread-master.py'
+      - '.github/scripts/bread-release.browser.cjs'
       - '.github/workflows/bread-master-adoption.yml'
 permissions:
   contents: read
 jobs:
-  verify-atomic-release:
+  browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - name: Verify approved public workbook, all shared HTML values and publication scope
+      - name: Verify approved release metadata, projection and historical workbook
         run: python3 .github/scripts/verify-approved-bread-master.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers and retrieve pinned MarkerCluster
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bread-browser" playwright@1.51.1 --no-audit --no-fund
+          "$RUNNER_TEMP/bread-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+          curl -fsSL --retry 3 --max-time 40 https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js -o "$RUNNER_TEMP/bread-cluster.js"
+          echo "1e4e1d22972a3926f48598e0caf14e3fe7049835d428a344fed4f9e3665b3508  $RUNNER_TEMP/bread-cluster.js" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 40 https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css -o "$RUNNER_TEMP/bread-cluster.css"
+          curl -fsSL --retry 3 --max-time 40 https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css -o "$RUNNER_TEMP/bread-cluster-default.css"
+      - name: Verify Chromium and WebKit at three widths and both color schemes
+        run: |
+          NODE_PATH="$RUNNER_TEMP/bread-browser/node_modules" BREAD_CLUSTER="$RUNNER_TEMP/bread-cluster.js" BREAD_CLUSTER_CSS="$RUNNER_TEMP/bread-cluster.css" BREAD_CLUSTER_DEFAULT_CSS="$RUNNER_TEMP/bread-cluster-default.css" node .github/scripts/bread-release.browser.cjs

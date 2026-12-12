@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "approved_master": {
+  "schema_version": 2,
+  "previous_approved_master": {
     "version": "1.4.8",
     "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
     "sha256": "59923d908bc6b3366494bf56430bf4ffefac05d2fa078ab422da596277254f3d",
@@ -43,16 +43,17 @@
     "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.8-20261202.xlsx"
   },
   "current_working_master": {
-    "version": "1.4.8",
-    "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
-    "sha256": "59923d908bc6b3366494bf56430bf4ffefac05d2fa078ab422da596277254f3d",
-    "record_count": 266,
-    "public_count": 256,
+    "version": "1.4.29",
+    "storage": "owner_private",
+    "filename": "bread-master-v1.4.29-20261212.xlsx",
+    "path": null,
+    "sha256": "072cdad60282bdbb99afa241696d470f1e635b87d4b49004013a11097006f906",
+    "record_count": 268,
+    "public_count": 254,
     "listing_counts": {
-      "通常掲載": 250,
-      "参考候補": 6,
-      "閉店履歴": 1,
-      "掲載除外": 9
+      "通常掲載": 254,
+      "掲載除外": 13,
+      "閉店履歴": 1
     },
     "worksheets": [
       "概要",
@@ -65,110 +66,75 @@
       "新規掲載保留候補",
       "未解決事項",
       "備考原文・公開文校閲履歴",
-      "公開表示文・校閲履歴"
+      "公開表示文・校閲履歴",
+      "公開情報",
+      "同期差分",
+      "西宮01-10",
+      "西宮11-30",
+      "西宮31-50",
+      "西宮51-70",
+      "西宮71-90",
+      "西宮91-100",
+      "西宮101-121",
+      "No122・芦屋125-144",
+      "芦屋145-147・尼崎150-166",
+      "尼崎167-186",
+      "尼崎187-206",
+      "尼崎207-226",
+      "宝塚・伊丹227-246",
+      "伊丹・宝塚247-266",
+      "掲載区分再検討",
+      "公開リンク整理"
     ],
     "adoption_status": "approved",
-    "approved_date": "2026-12-02",
-    "data_date": "2026-12-02",
-    "previous_master": {
-      "storage": "github_public_history",
-      "version": "1.4.7",
-      "member": "data/bread/masters/five-city-master-v1.4.7-20261201.xlsx"
+    "data_date": "2026-12-12",
+    "counts_by_city": {
+      "西宮市": 117,
+      "芦屋市": 22,
+      "尼崎市": 66,
+      "宝塚市": 24,
+      "伊丹市": 25
     },
-    "release_pr": 833,
-    "storage": "github_public",
-    "filename": "five-city-master-v1.4.8-20261202.xlsx",
-    "private_backup": {
-      "library_file_id": "libfile_8a4520b8104881918c643bfbad3d1446",
-      "path": "https://chatgpt.com/library?file_id=libfile_8a4520b8104881918c643bfbad3d1446&account_id=personal"
-    },
-    "public_url": "https://kussoon.com/data/bread/masters/five-city-master-v1.4.8-20261202.xlsx"
-  },
-  "review_csv": {
-    "path": null,
-    "sha256": "ae67f6ef110ab5bd604964287760e8734642e5d6a8b473fe6b9503fc58dde1b6",
-    "purpose": "read-only synchronized view; not an Excel master replacement",
-    "storage": "private_archive",
-    "member": "data/bread/views/five-city-master-v1.4.7-20261201.csv"
+    "approved_on": "2026-12-12",
+    "release_pr": 859
   },
   "html_release": {
-    "version": "1.3.32",
+    "version": "1.3.33",
     "path": "maps/unified-bread-map.html",
-    "data_date": "2026-12-07",
-    "sha256": "4b51ab30e4ae50b63320bc2f6838d11901aacd9642ff940603a839dc9ef1ad0b",
-    "release_pr": 855,
-    "release_atomically_with_master": false,
-    "iphone_safari": {
-      "status": "not_verified_for_this_revision",
-      "date": null,
-      "note": "候補版の今回改訂についてiPhone Safari実機確認は未実施。正式公開のユーザー指示に基づく。"
-    },
-    "preview_pr": 828,
-    "previous_version": "1.3.19",
-    "previous_release_pr": 833,
-    "release_type": "re-audited_map_content",
-    "master_unchanged": true,
-    "ui_note": "全店舗の詳細欄から「ピンの位置」を削除。既存の座標・ズーム・詳細への移動・地図に戻る操作を維持。",
-    "release_method": "approved_audited_html_only",
-    "master_alignment": "identity_location_only",
-    "record_count": 265,
+    "sha256": "2b48835858c3fd46b4121c4234417cf8cbb6602dbd7964f4d34dc93f9fceb534",
+    "record_count": 254,
     "listing_counts": {
-      "通常掲載": 250,
-      "参考候補": 6,
-      "掲載除外": 8,
-      "閉店履歴": 1
+      "通常掲載": 254
     },
-    "omitted_excluded_ids": [
-      119
-    ],
-    "source_private_pr": 17
+    "data_date": "2026-12-12",
+    "master_alignment": "public_projection_exact",
+    "status": "approved",
+    "iphone_safari": {
+      "status": "not_verified_for_this_revision"
+    },
+    "public_projection_sha256": "2edcdf998b9a5710e7d9e7137c89d039780336eaea883a157bca08dda75aaf24",
+    "owner_workbook_verification": {
+      "shared_checks": 6858,
+      "mismatches": 0,
+      "checked_on": "2026-12-12"
+    },
+    "duplicate_links_removed": {
+      "stores": 91,
+      "links": 93
+    },
+    "source_private_pr": 33,
+    "source_private_version": "1.3.38",
+    "release_pr": 859
   },
-  "evidence_prs": {
-    "baseline_audit": 410,
-    "ikari_four": 412,
-    "secondary_research": 413,
-    "nine_store_candidate": 414,
-    "cluster_fix": 415,
-    "integration": 418,
-    "iphone_preview": 420,
-    "production_html_proposal": 421
-  },
-  "note": "次回監査正本は公開Excel v1.4.8。公開マップはパン屋1.3.32・お菓子1.0.16。パン屋は再調査済み候補の公開文・リンク・営業時間を反映し、表示256店（通常250・参考6）。管理Excel v1.4.8は今回変更していない。店舗の基本ID・掲載区分・座標を維持し、掲載除外No.119はHTMLデータから除外。",
   "listing_exclusions": {
-    "path": null,
-    "count": 9,
-    "reason": "ユーザー判断による掲載除外。閉店認定ではない。",
-    "relisting_policy": "最新情報の確認とユーザー判断を経るまで再掲載しない。古い資料のみを根拠に復帰させない。",
-    "storage": "private_archive",
-    "member": "data/bread/reviews/20261201-v1317/listing-exclusions.json"
-  },
-  "private_archive": {
-    "path": "https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal",
-    "library_file_id": "libfile_773bf1a6e1388191a951d56fcf5ca878",
-    "filename": "bread-management-private-archive-20261201.zip",
-    "includes": "旧正本・CSV・採否記録・座標監査・除外履歴・1月引き継ぎ・旧西宮Excel"
+    "count": 13,
+    "closed_history_count": 1,
+    "omitted_from_html": true
   },
   "privacy": {
-    "current_public_workbooks_removed": false,
-    "historical_git_objects_purged": false,
-    "note": "ユーザーの再公開指示により最新版Excel1.4.7のみ公開。旧版・同期CSV・内部監査資料は所有者限定のまま。過去Git参照の削除は未実施。",
-    "latest_approved_master_public": true
+    "latest_approved_master_public": false,
+    "note": "新版Excelは所有者限定。既存の旧公開Excel v1.4.8は履歴として維持し、最新版正本には使用しない。"
   },
-  "pending_candidate": {
-    "html": {
-      "version": "1.3.32",
-      "path": "../../v2/verification/map-content-audit/20261204/bread.html",
-      "status": "published_from_user_authorized_release"
-    },
-    "master": {
-      "version": "1.4.8",
-      "filename": "five-city-master-v1.4.8-20261202.xlsx",
-      "path": "masters/five-city-master-v1.4.8-20261202.xlsx",
-      "storage": "github_public",
-      "record_count": 266,
-      "public_count": 256,
-      "status": "published_from_user_authorized_release"
-    },
-    "policy": "吹き出し公式リンクはサイト優先・SNS次点。位置精度・入口特定の注意文を公開画面から除去。所在地と住所代表点は許容し、所在地不明・住所座標不一致は調査継続。店舗数・ID・掲載区分・座標は不変。"
-  }
+  "approved_master": "bread-master-v1.4.29-20261212.xlsx",
+  "retrieval_note": "所有者限定の正本を取得し、SHA-256を検証すること。"
 }
