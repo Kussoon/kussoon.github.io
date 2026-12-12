@@ -51,12 +51,12 @@ def previous_ids():
     return result
 
 
-assert release['adoption_status'] == 'approved' and release['version'] == '0.4.42'
-assert release['filename'] == record['approved_master'] == 'kussoon-sweets-common-master-v0.4.42-20261212.xlsx'
+assert release['adoption_status'] == 'approved' and release['version'] == '0.4.43'
+assert release['filename'] == record['approved_master'] == 'kussoon-sweets-common-master-v0.4.43-20261212.xlsx'
 assert release['sheets'] == 14 and release['storage'] == 'owner_private' and release['path'] is None
-assert release['sha256'] == 'b646b819fc9d84cf5599b4a0b40709e4841f8f4af1761d9d61b6f88ef4b06ef4'
+assert release['sha256'] == '62e80aa21957845abfeb576a53143223eed5de1c899c2a35a1d3d1768b279c3f'
 assert (folder / release['public_html']).resolve() == site and sha(site) == release['html_sha256']
-assert release['html_version'] == '1.0.17' and html.count('Ver. ' + release['html_version']) == 2
+assert release['html_version'] == '1.0.18' and html.count('Ver. ' + release['html_version']) == 2
 assert html.count('データ更新日：2026年12月12日') == 2
 assert all(token not in html for token in ['検証版', 'noindex', '1.0.218'])
 # The text sanitizer may contain literal exclusions. No data row may contain them.
@@ -93,6 +93,16 @@ projection = {i: {k: s.get(k) or None for k in fields} for i, s in stores.items(
 payload = json.dumps(projection, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
 assert hashlib.sha256(payload).hexdigest() == release['master_projection_sha256']
 
+cleanup = release['url_deduplication']
+assert cleanup['affected_records'] == len(cleanup['affected_store_ids']) == 50
+assert cleanup['removed_official_sns'] == 19 and cleanup['removed_instagram_links'] == 45
+assert cleanup['removed_urls'] == 64
+for i in cleanup['affected_store_ids']:
+    s = stores[i]
+    official = [u for u in (s.get('official_url'), s.get('official_sns')) if u]
+    assert len(official) == len(set(official)), i
+    assert not any(x['url'] in official for x in s.get('public_info_links', []) if 'instagram' in x['label'].lower()), i
+
 baseline = root / 'v2/verification/sweets-s2-coordinate-audit/20261112-final/browser-adopted-24.json'
 original = {s['store_id']: s['new_coordinates'] for s in json.loads(baseline.read_text())}
 updates = release['s2_coordinate_updates']
@@ -109,5 +119,5 @@ assert stores['KSS-28214-TK047']['address'] == '宝塚市山本中3-17-9'
 assert stores['KSS-28207-ITM-004']['official_url'] == 'http://lacroix.jp/'
 hankyu = [s for s in display if s['facility_name'] == '宝塚阪急']
 assert len(hankyu) == 21 and len({(s['latitude'], s['longitude']) for s in hankyu}) == 1
-print('PASS 1.0.17 / 0.4.42: 525 managed, 433 embedded, 390 visible, 43 suppressed, 92 master only.')
+print('PASS 1.0.18 / 0.4.43: 525 managed, 433 embedded, 390 visible, 43 suppressed, 92 master only.')
 print('PASS 24 shared fields, all IDs, 24 protected pins (17 updated), three addresses and shared pin.')
