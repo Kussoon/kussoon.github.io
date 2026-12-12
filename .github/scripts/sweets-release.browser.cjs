@@ -61,7 +61,11 @@ async function searchStore(page, store) {
   await page.waitForFunction(([lat, lng]) => window.releasePins.some(marker => {
     const point = marker.getLatLng();
     return marker.getElement()?.isConnected && point.lat === lat && point.lng === lng;
-  }), [store.latitude, store.longitude], { timeout: 6000 });
+  }), [store.latitude, store.longitude], { timeout: 6000 }).catch(async error => {
+    const pins = await page.locator('#map .leaflet-marker-icon').evaluateAll(elements =>
+      elements.map(el => el.title || el.innerText));
+    throw new Error(store.store_name + ' expected marker missing. Map shows ' + JSON.stringify(pins), { cause: error });
+  });
   return match;
 }
 
