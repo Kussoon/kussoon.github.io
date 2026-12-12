@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "approved_master": "kussoon-sweets-common-master-v0.4.43-20261212.xlsx",
+  "approved_master": "kussoon-sweets-common-master-v0.4.44-20261212.xlsx",
   "current_working_master": {
-    "version": "0.4.43",
+    "version": "0.4.44",
     "adoption_status": "approved",
     "approved_on": "2026-12-12",
     "storage": "owner_private",
-    "filename": "kussoon-sweets-common-master-v0.4.43-20261212.xlsx",
+    "filename": "kussoon-sweets-common-master-v0.4.44-20261212.xlsx",
     "path": null,
-    "sha256": "62e80aa21957845abfeb576a53143223eed5de1c899c2a35a1d3d1768b279c3f",
-    "record_count": 525,
+    "sha256": "0cc5f284eaa83427e0a3ef158769f299970e4a1c0856e7f7d5b847b3847b4c82",
+    "record_count": 523,
     "sheets": 14,
     "normal_records": 390,
     "reference_records": 0,
-    "hidden_records": 135,
+    "hidden_records": 133,
     "public_html_records": 433,
     "initial_display_records": 390,
     "html_hidden_records": 43,
-    "master_only_records": 92,
+    "master_only_records": 90,
     "counts_by_city": {
       "西宮市": 135,
       "芦屋市": 58,
@@ -223,7 +223,8 @@
         "KSS-28214-TK055",
         "KSS-28214-TK068"
       ]
-    }
+    },
+    "master_update_note": "利用者の指示により非表示の2店舗を管理Excelから削除。公開HTMLに変更なし。"
   },
   "previous_approved_master": {
     "version": "0.4.4",

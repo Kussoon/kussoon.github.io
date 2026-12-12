@@ -51,10 +51,10 @@ def previous_ids():
     return result
 
 
-assert release['adoption_status'] == 'approved' and release['version'] == '0.4.43'
-assert release['filename'] == record['approved_master'] == 'kussoon-sweets-common-master-v0.4.43-20261212.xlsx'
+assert release['adoption_status'] == 'approved' and release['version'] == '0.4.44'
+assert release['filename'] == record['approved_master'] == 'kussoon-sweets-common-master-v0.4.44-20261212.xlsx'
 assert release['sheets'] == 14 and release['storage'] == 'owner_private' and release['path'] is None
-assert release['sha256'] == '62e80aa21957845abfeb576a53143223eed5de1c899c2a35a1d3d1768b279c3f'
+assert release['sha256'] == '0cc5f284eaa83427e0a3ef158769f299970e4a1c0856e7f7d5b847b3847b4c82'
 assert (folder / release['public_html']).resolve() == site and sha(site) == release['html_sha256']
 assert release['html_version'] == '1.0.18' and html.count('Ver. ' + release['html_version']) == 2
 assert html.count('データ更新日：2026年12月12日') == 2
@@ -75,9 +75,9 @@ assert collections.Counter(s['map_display'] for s in rows) == {'normal': 390, 'h
 assert len(display) == release['initial_display_records'] == release['normal_records'] == 390
 assert release['reference_records'] == 0
 assert len(rows) - len(display) == release['html_hidden_records'] == 43
-assert release['master_only_records'] == 92
-assert release['hidden_records'] == release['master_only_records'] + release['html_hidden_records'] == 135
-assert len(rows) + release['master_only_records'] == release['record_count'] == 525
+assert release['master_only_records'] == 90
+assert release['hidden_records'] == release['master_only_records'] + release['html_hidden_records'] == 133
+assert len(rows) + release['master_only_records'] == release['record_count'] == 523
 assert collections.Counter(s['city'] for s in display) == release['counts_by_city'] == {
     '西宮市': 135, '芦屋市': 58, '尼崎市': 74, '宝塚市': 70, '伊丹市': 53}
 assert all(s['address'] and s['listing_class'] == 'A' and 34.6 < s['latitude'] < 35 and
@@ -119,5 +119,5 @@ assert stores['KSS-28214-TK047']['address'] == '宝塚市山本中3-17-9'
 assert stores['KSS-28207-ITM-004']['official_url'] == 'http://lacroix.jp/'
 hankyu = [s for s in display if s['facility_name'] == '宝塚阪急']
 assert len(hankyu) == 21 and len({(s['latitude'], s['longitude']) for s in hankyu}) == 1
-print('PASS 1.0.18 / 0.4.43: 525 managed, 433 embedded, 390 visible, 43 suppressed, 92 master only.')
+print('PASS 1.0.18 / 0.4.44: 523 managed, 433 embedded, 390 visible, 43 suppressed, 90 master only.')
 print('PASS 24 shared fields, all IDs, 24 protected pins (17 updated), three addresses and shared pin.')
