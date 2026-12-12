@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>サイトマップ｜Kussoon</title>
-<meta name="description" content="Kussoonのサイトマップです。学ぶ・遊ぶ、地域マップ、工夫・アイデア、運転・モビリティ、読み物などの公開ページをご案内します。">
+<meta name="description" content="Kussoonのサイトマップです。学ぶ・遊ぶ、地図、地域を調べる、工夫・アイデア、運転・モビリティ、読み物・雑学などの公開ページをご案内します。">
 <meta name="theme-color" content="#eaf7ff">
 <link rel="canonical" href="https://kussoon.com/sitemap/">
 <style>
@@ -24,7 +24,12 @@ header p{color:var(--sub);font-size:.94rem;max-width:600px;margin:0 auto}
 .links li{border-bottom:1px solid #edf2f6}
 .links a{display:block;padding:9px 0;color:#285978;text-underline-offset:3px}
 .links a:hover{color:#135d9b}
-a:focus-visible{outline:3px solid #e49a2f;outline-offset:3px;border-radius:3px}
+.links a{overflow-wrap:anywhere}
+details{margin-top:12px;border-radius:10px;background:#f3f8fb;padding:0 14px}
+summary{cursor:pointer;padding:11px 0;color:var(--blue);font-weight:700}
+details[open]{padding-bottom:12px}
+details .links{font-size:.92rem}
+a:focus-visible,summary:focus-visible{outline:3px solid #e49a2f;outline-offset:3px;border-radius:3px}
 .note{font-size:.84rem;color:var(--sub);background:#f3f8fb;border-radius:12px;padding:14px 16px;margin:20px 0}
 footer{text-align:center;color:#698093;font-size:.82rem;margin:25px auto 0}
 footer nav{display:flex;justify-content:center;gap:9px 16px;flex-wrap:wrap;margin-bottom:13px}
@@ -41,15 +46,178 @@ window.kussoonUmamiBeforeSend=function(type,payload){['url','referrer'].forEach(
 <main>
 <a class="back" href="/">← Kussoonトップへ</a>
 <header><h1>サイトマップ</h1><p>「ないものは、作ってみる。」Kussoonで公開している主なページを、テーマごとにまとめました。</p></header>
-<nav class="jump" aria-label="ページ内目次"><a href="#games">学ぶ・遊ぶ</a><a href="#local">地域を調べる</a><a href="#ideas">工夫・アイデア</a><a href="#driving">運転・モビリティ</a><a href="#reading">読み物・雑学</a><a href="#about">サイト案内</a></nav>
-<section class="section" id="games" aria-labelledby="heading-games"><h2 id="heading-games">学ぶ・遊ぶ</h2><ul class="links"><li><a href="/games/">学ぶ・遊ぶ トップ</a></li><li><a href="/games/ad-experience/">わずらわしい広告・紛らわしい広告 47種類の疑似体験</a></li><li><a href="/games/karuta/">歌あそび（百人一首）</a></li><li><a href="/games/sakana.html">さかなへん漢字ゲーム</a></li><li><a href="/games/todofuken.html">都道府県名記憶ゲーム</a></li><li><a href="/games/region-size/">世界の国・地域の大きさ比較</a></li><li><a href="/hyogo/">兵庫県 市町村記憶ゲーム</a></li><li><a href="/hyogo/meisan/">兵庫県 名産品</a></li><li><a href="/games/kazoekata/kazoekata.html">数え方クイズ</a></li><li><a href="/games/nandoku-name-quiz/">この名前、読めますか？（難読名前クイズ）</a></li><li><a href="/ideas/001/">時計・タイマー</a></li></ul></section>
-<section class="section" id="local" aria-labelledby="heading-local"><h2 id="heading-local">地域を調べる</h2><ul class="links"><li><a href="/local/">地域トップ</a></li><li><a href="/nishinomiya/">西宮市トップ・町名学習</a></li><li><a href="/takarazuka/">宝塚市トップ・町名学習</a></li><li><a href="/amagasaki/">尼崎市トップ・町名検索</a></li><li><a href="/itami/">伊丹市トップ・町名検索</a></li><li><a href="/ashiya/">芦屋市トップ・町名検索</a></li><li><a href="/maps/unified-bread-map.html">阪神間パン屋マップ</a></li><li><a href="/maps/unified-sweets-map.html">阪神間お菓子マップ</a></li><li><a href="/nishinomiya/nishinomiya-early-night-map.html">西宮 早朝パン屋と深夜カフェ</a></li><li><a href="/nishinomiya/jisha/">西宮市 神社・寺院マップ</a></li><li><a href="/nishinomiya/nishinomiya-intersections-map.html">西宮市 交差点名標識マップ</a></li><li><a href="/nishinomiya/okome-map.html">西宮市 おこめ券取扱マップ</a></li></ul></section>
-<section class="section" id="ideas" aria-labelledby="heading-ideas"><h2 id="heading-ideas">工夫・アイデア</h2><ul class="links"><li><a href="/ideas/">工夫・アイデア トップ</a></li><li><a href="/ideas/001/">001 時計・タイマーの工夫</a></li><li><a href="/ideas/002/">002 Ctrl＋Alt＋Deleteを片手で</a></li><li><a href="/ideas/003/">003 運転席のボールペン差し</a></li></ul></section>
-<section class="section" id="driving" aria-labelledby="heading-driving"><h2 id="heading-driving">運転・モビリティ</h2><ul class="links"><li><a href="/driving/">運転トップ</a></li><li><a href="/driving/vehicle-size/">車両サイズ 3D比較</a></li><li><a href="/driving/news/">自動運転・AIニュース</a></li><li><a href="/driving/news/guide/">自動運転入門</a></li><li><a href="/driving/news/japan-timeline/">日本の自動運転年表</a></li><li><a href="/driving/vehicleregistrationplates/region/index.html">ナンバープレートの地域名一覧</a></li><li><a href="/driving/vehicleregistrationplates/number10.html">ナンバープレートクイズ</a></li><li><a href="/driving/vehicleregistrationplates/hyogo-number-map.html">兵庫県ナンバーマップ</a></li></ul></section>
-<section class="section" id="reading" aria-labelledby="heading-reading"><h2 id="heading-reading">読み物・雑学</h2><ul class="links"><li><a href="/reading/">読み物トップ</a></li><li><a href="/reading/science/">科学・健康・環境</a></li><li><a href="/reading/pfas/">PFASを知る</a></li><li><a href="/reading/microplastics/">マイクロプラスチックを知る</a></li><li><a href="/reading/plasmacluster/">プラズマクラスターを知る</a></li><li><a href="/reading/ozone/">オゾンを知る</a></li><li><a href="/reading/hydrogen-water/">水素水を知る</a></li><li><a href="/reading/health-foods/">健康食品を知る</a></li><li><a href="/reading/artificial-sweeteners/">人工甘味料を知る</a></li><li><a href="/reading/flavorings/">香料を知る</a></li><li><a href="/reading/showa/">昭和の遺物</a></li><li><a href="/reading/showa/001akachin.html">赤チン</a></li><li><a href="/reading/aeon-supermarkets/">イオンなのに、なぜ名前が違う？</a></li><li><a href="/reading/aeon-supermarkets/history.html">スーパーの名前の歴史</a></li><li><a href="/reading/beer-tax/">金麦がビールになった日</a></li><li><a href="/reading/learning-by-doing/">速く上達するための近道</a></li></ul></section>
-<section class="section" id="about" aria-labelledby="heading-about"><h2 id="heading-about">サイト案内</h2><ul class="links"><li><a href="/about/">このサイトについて</a></li><li><a href="/contact/">お問い合わせ</a></li><li><a href="/advertising/">広告・アフィリエイトについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/sources/">データ出典</a></li><li><a href="/terms/">利用上の注意</a></li></ul></section>
-<p class="note">この一覧は主な公開ページへの案内です。個別のクイズや町名学習ページは、各カテゴリー・市町のトップページからお進みください。</p>
-<footer><nav aria-label="サイト共通案内"><a href="/privacy/">プライバシーポリシー</a><a href="/">Kussoonトップ</a><a href="/games/">学ぶ・遊ぶ</a><a href="/local/">地域を調べる</a><a href="/ideas/">工夫・アイデア</a><a href="/driving/">運転・モビリティ</a><a href="/reading/">読み物・雑学</a></nav><small>© 2026 Kussoon</small></footer>
+<nav class="jump" aria-label="ページ内目次"><a href="#games">学ぶ・遊ぶ</a><a href="#maps">地図</a><a href="#local">地域を調べる</a><a href="#ideas">工夫・アイデア</a><a href="#driving">運転・モビリティ</a><a href="#reading">読み物・雑学</a><a href="#about">サイト案内</a></nav>
+<section class="section" id="games" aria-labelledby="heading-games"><h2 id="heading-games">学ぶ・遊ぶ</h2><ul class="links">
+<li><a href="/games/">学ぶ・遊ぶ トップ</a></li>
+<li><a href="/games/sushi-order/">おすし注文タッチパネル（日本語・英語）</a></li>
+<li><a href="/games/coaster/">一筆書きコースター</a></li>
+<li><a href="/games/wani-tataki/">ワニたたき</a></li>
+<li><a href="/games/pokemon-type/">ポケモンの相性マスター</a></li>
+<li><a href="/games/ad-experience/">わずらわしい広告・紛らわしい広告 47種類の疑似体験</a></li>
+<li><a href="/games/karuta/">歌あそび（百人一首）</a></li>
+<li><a href="/games/sakana.html">さかなへん漢字ゲーム</a></li>
+<li><a href="/games/todofuken.html">都道府県名記憶ゲーム</a></li>
+<li><a href="/games/region-size/">世界の国・地域の大きさ比較</a></li>
+<li><a href="/hyogo/">兵庫県 市町村記憶ゲーム</a></li>
+<li><a href="/hyogo/meisan/">兵庫県 名産品</a></li>
+<li><a href="/games/kazoekata/kazoekata.html">数え方クイズ</a></li>
+<li><a href="/games/nandoku-name-quiz/">この名前、読めますか？（難読名前クイズ）</a></li>
+<li><a href="/ideas/001/">時計・タイマー</a></li>
+</ul>
+<details>
+<summary>クイズの一覧・上級編</summary>
+<ul class="links">
+<li><a href="/games/nandoku-name-quiz/names.html">難読名前クイズの名前一覧</a></li>
+<li><a href="/games/pokemon-type/advanced.html">ポケモンの相性マスター 上級・まなぶ</a></li>
+<li><a href="/games/pokemon-type/advanced-practice.html">ポケモンの相性マスター 上級・れんしゅう</a></li>
+<li><a href="/games/pokemon-type/advanced-quiz.html">ポケモンの相性マスター 上級・クイズ</a></li>
+</ul>
+</details>
+</section>
+<section class="section" id="maps" aria-labelledby="heading-maps"><h2 id="heading-maps">地図</h2>
+<ul class="links">
+<li><a href="/maps/">地図 トップ</a></li>
+<li><a href="/maps/national-municipalities.html">全国市区町村マップ 2026</a></li>
+<li><a href="/hyogo/">兵庫県の市区町村マップ</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/index.html">全国ナンバープレートマップ</a></li>
+<li><a href="/nishinomiya/all-area-labeled.html">西宮市・町名入り全域図</a></li>
+<li><a href="/nishinomiya/all-area-transport.html">西宮市・交通入り全域図</a></li>
+<li><a href="/maps/unified-bread-map.html">阪神間パン屋マップ</a></li>
+<li><a href="/maps/unified-sweets-map.html">阪神間お菓子マップ</a></li>
+</ul>
+</section>
+<section class="section" id="local" aria-labelledby="heading-local"><h2 id="heading-local">地域を調べる</h2><ul class="links">
+<li><a href="/local/">地域トップ</a></li>
+<li><a href="/nishinomiya/">西宮市トップ・町名学習</a></li>
+<li><a href="/nishinomiya/town-search.html">西宮市の町名検索</a></li>
+<li><a href="/takarazuka/">宝塚市トップ・町名学習</a></li>
+<li><a href="/amagasaki/">尼崎市トップ・町名検索</a></li>
+<li><a href="/itami/">伊丹市トップ・町名検索</a></li>
+<li><a href="/ashiya/">芦屋市トップ・町名検索</a></li>
+<li><a href="/maps/unified-bread-map.html">阪神間パン屋マップ</a></li>
+<li><a href="/maps/unified-sweets-map.html">阪神間お菓子マップ</a></li>
+<li><a href="/nishinomiya/nishinomiya-early-night-map.html">西宮 早朝パン屋と深夜カフェ</a></li>
+<li><a href="/nishinomiya/jisha/">西宮市 神社・寺院マップ</a></li>
+<li><a href="/nishinomiya/nishinomiya-intersections-map.html">西宮市 交差点名標識マップ</a></li>
+<li><a href="/nishinomiya/okome-map.html">西宮市 おこめ券取扱マップ</a></li>
+</ul></section>
+<section class="section" id="ideas" aria-labelledby="heading-ideas"><h2 id="heading-ideas">工夫・アイデア</h2><ul class="links">
+<li><a href="/ideas/">工夫・アイデア トップ</a></li>
+<li><a href="/ideas/001/">001 時計・タイマーの工夫</a></li>
+<li><a href="/ideas/002/">002 Ctrl＋Alt＋Deleteを片手で</a></li>
+<li><a href="/ideas/003/">003 運転席のボールペン差し</a></li>
+<li><a href="/ideas/001/clock1.html">時計・タイマー（クセなし版）</a></li>
+<li><a href="/ideas/001/clock2.html">時計・タイマー（多機能版）</a></li>
+</ul></section>
+<section class="section" id="driving" aria-labelledby="heading-driving"><h2 id="heading-driving">運転・モビリティ</h2><ul class="links">
+<li><a href="/driving/">運転トップ</a></li>
+<li><a href="/driving/vehicle-size/">車両サイズ 3D比較</a></li>
+<li><a href="/driving/news/">自動運転・AIニュース</a></li>
+<li><a href="/driving/news/guide/">自動運転入門</a></li>
+<li><a href="/driving/news/japan-timeline/">日本の自動運転年表</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/index.html">全国ナンバープレートマップ</a></li>
+<li><a href="/driving/vehicleregistrationplates/number10.html">ナンバー10ゲーム</a></li>
+<li><a href="/driving/vehicleregistrationplates/number-quiz.html">次のナンバーは？クイズ</a></li>
+<li><a href="/driving/vehicleregistrationplates/hyogo-number-map.html">兵庫県ナンバーマップ</a></li>
+</ul>
+<details>
+<summary>都道府県別ナンバープレートマップ（47都道府県）</summary>
+<ul class="links">
+<li><a href="/driving/vehicleregistrationplates/region/01hokkaido.html">北海道</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/02aomori.html">青森県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/03iwate.html">岩手県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/04miyagi.html">宮城県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/05akita.html">秋田県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/06yamagata.html">山形県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/07fukushima.html">福島県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/08ibaraki.html">茨城県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/09tochigi.html">栃木県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/10gunma.html">群馬県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/11saitama.html">埼玉県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/12chiba.html">千葉県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/13tokyo.html">東京都</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/14kanagawa.html">神奈川県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/15niigata.html">新潟県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/16toyama.html">富山県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/17ishikawa.html">石川県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/18fukui.html">福井県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/19yamanashi.html">山梨県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/20nagano.html">長野県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/21gifu.html">岐阜県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/22shizuoka.html">静岡県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/23aichi.html">愛知県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/24mie.html">三重県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/25shiga.html">滋賀県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/26kyoto.html">京都府</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/27osaka.html">大阪府</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/28hyogo.html">兵庫県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/29nara.html">奈良県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/30wakayama.html">和歌山県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/31tottori.html">鳥取県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/32shimane.html">島根県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/33okayama.html">岡山県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/34hiroshima.html">広島県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/35yamaguchi.html">山口県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/36tokushima.html">徳島県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/37kagawa.html">香川県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/38ehime.html">愛媛県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/39kochi.html">高知県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/40fukuoka.html">福岡県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/41saga.html">佐賀県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/42nagasaki.html">長崎県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/43kumamoto.html">熊本県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/44oita.html">大分県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/45miyazaki.html">宮崎県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/46kagoshima.html">鹿児島県</a></li>
+<li><a href="/driving/vehicleregistrationplates/region/47okinawa.html">沖縄県</a></li>
+</ul>
+</details>
+<details>
+<summary>自動運転・AIニュース（2026年）</summary>
+<ul class="links">
+<li><a href="/driving/news/20261130.html">第8号（11月30日の週）</a></li>
+<li><a href="/driving/news/20261123.html">第7号（11月23日の週）</a></li>
+<li><a href="/driving/news/20261116.html">第6号（11月16日の週）</a></li>
+<li><a href="/driving/news/20261109.html">第5号（11月9日の週）</a></li>
+<li><a href="/driving/news/20261102.html">第4号（11月2日の週）</a></li>
+<li><a href="/driving/news/20261026.html">第3号（10月26日の週）</a></li>
+<li><a href="/driving/news/20261019.html">第2号（10月19日の週）</a></li>
+<li><a href="/driving/news/20261012.html">第1号（10月12日の週）</a></li>
+<li><a href="/driving/news/20260727.html">第0号（創刊前アーカイブ）</a></li>
+</ul>
+</details>
+</section>
+<section class="section" id="reading" aria-labelledby="heading-reading"><h2 id="heading-reading">読み物・雑学</h2><ul class="links">
+<li><a href="/reading/">読み物トップ</a></li>
+<li><a href="/reading/life-regrets/">人生の先輩たちは、何を後悔しているのか？</a></li>
+<li><a href="/reading/science/">科学・健康・環境</a></li>
+<li><a href="/reading/pfas/">PFASを知る</a></li>
+<li><a href="/reading/microplastics/">マイクロプラスチックを知る</a></li>
+<li><a href="/reading/plasmacluster/">プラズマクラスターを知る</a></li>
+<li><a href="/reading/ozone/">オゾンを知る</a></li>
+<li><a href="/reading/hydrogen-water/">水素水を知る</a></li>
+<li><a href="/reading/health-foods/">健康食品を知る</a></li>
+<li><a href="/reading/artificial-sweeteners/">人工甘味料を知る</a></li>
+<li><a href="/reading/flavorings/">香料を知る</a></li>
+<li><a href="/reading/showa/">昭和の遺物</a></li>
+<li><a href="/reading/showa/001akachin.html">第1回 赤チン</a></li>
+<li><a href="/reading/showa/002channel-dial.html">第2回 テレビのチャンネルダイヤル</a></li>
+<li><a href="/reading/showa/003koshiarai.html">第3回 プールの腰洗い槽</a></li>
+<li><a href="/reading/aeon-supermarkets/">イオンなのに、なぜ名前が違う？</a></li>
+<li><a href="/reading/aeon-supermarkets/history.html">スーパーの名前の歴史</a></li>
+<li><a href="/reading/beer-tax/">金麦がビールになった日</a></li>
+<li><a href="/reading/learning-by-doing/">速く上達するための近道</a></li>
+</ul></section>
+<section class="section" id="about" aria-labelledby="heading-about"><h2 id="heading-about">サイト案内</h2><ul class="links">
+<li><a href="/about/">このサイトについて</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+<li><a href="/advertising/">広告・アフィリエイトについて</a></li>
+<li><a href="/privacy/">プライバシーポリシー</a></li>
+<li><a href="/sources/">データ出典</a></li>
+<li><a href="/terms/">利用上の注意</a></li>
+</ul></section>
+<p class="note">都道府県別のマップや週刊ニュースの各号は「運転・モビリティ」の一覧を開くと選べます。町名学習の各ページには、市のトップからお進みください。</p>
+<footer><nav aria-label="サイト共通案内"><a href="/privacy/">プライバシーポリシー</a><a href="/">Kussoonトップ</a><a href="/games/">学ぶ・遊ぶ</a><a href="/maps/">地図</a><a href="/local/">地域を調べる</a><a href="/ideas/">工夫・アイデア</a><a href="/driving/">運転・モビリティ</a><a href="/reading/">読み物・雑学</a></nav><small>© 2026 Kussoon</small></footer>
 </main>
 <script defer src="/common/footer-links.js"></script>
 </body>
