@@ -470,7 +470,8 @@ window.addEventListener('scroll',updateTopButton,{passive:true});
 topButton.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('sweets-back-to-top')});$('footerBackTop').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});event('sweets-footer-back-to-top')});window.addEventListener('resize',updateTopButton,{passive:true});
 updateTopButton();
 if(typeof L==='undefined'){document.getElementById('map').replaceChildren(safeText('p','地図ライブラリを読み込めません。ネット接続をご確認ください。','empty'));update(false);return;}
-map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([34.756,135.37],11);
+// Apply the next zoom or search immediately, including while the controls are tapped in succession.
+map=L.map('map',{scrollWheelZoom:true,zoomControl:false,zoomAnimation:false}).setView([34.756,135.37],11);
 // Height toggle is a Leaflet control, anchored to the map's upper-left corner.
 // Resize only the map viewport, never change its center or zoom level.
 const SweetsSizeControl=L.Control.extend({
