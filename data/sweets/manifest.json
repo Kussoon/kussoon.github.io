@@ -1,7 +1,163 @@
 {
-  "schema_version": 1,
-  "approved_master": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
+  "schema_version": 2,
+  "approved_master": "kussoon-sweets-common-master-v0.4.42-20261212.xlsx",
   "current_working_master": {
+    "version": "0.4.42",
+    "adoption_status": "approved",
+    "approved_on": "2026-12-12",
+    "storage": "owner_private",
+    "filename": "kussoon-sweets-common-master-v0.4.42-20261212.xlsx",
+    "path": null,
+    "sha256": "b646b819fc9d84cf5599b4a0b40709e4841f8f4af1761d9d61b6f88ef4b06ef4",
+    "record_count": 525,
+    "sheets": 14,
+    "normal_records": 390,
+    "reference_records": 0,
+    "hidden_records": 135,
+    "public_html_records": 433,
+    "initial_display_records": 390,
+    "html_hidden_records": 43,
+    "master_only_records": 92,
+    "counts_by_city": {
+      "西宮市": 135,
+      "芦屋市": 58,
+      "尼崎市": 74,
+      "宝塚市": 70,
+      "伊丹市": 53
+    },
+    "html_version": "1.0.17",
+    "public_html": "../../maps/unified-sweets-map.html",
+    "html_sha256": "090d512bbbff354766960ef6e7f78f71021a77f6e14449e275f49e13ced53d03",
+    "shared_fields": [
+      "address",
+      "area_name",
+      "brand_name",
+      "business_status",
+      "category",
+      "city",
+      "facility_name",
+      "floor_unit",
+      "former_names",
+      "latitude",
+      "listing_class",
+      "longitude",
+      "map_display",
+      "official_sns",
+      "official_url",
+      "public_business_note",
+      "public_info_links",
+      "public_products",
+      "public_sales_method_note",
+      "region_code",
+      "store_id",
+      "store_kana",
+      "store_name",
+      "subcategory"
+    ],
+    "master_projection_sha256": "5b8c6837a1a81343152387ef68a86a16508942f8f96b8fbba581929f8a08d397",
+    "added_html_ids": [
+      "KSS-28202-N20261210-002",
+      "KSS-28202-USER-20261209-001",
+      "KSS-28202-USER-20261209-002",
+      "KSS-28204-22",
+      "KSS-28204-97",
+      "KSS-28206-N20261210-001",
+      "KSS-28207-N20261209-002",
+      "KSS-28207-N20261210-001",
+      "KSS-28214-N20261209-001",
+      "KSS-28214-TK064",
+      "KSS-28214-TK073"
+    ],
+    "removed_html_ids": [
+      "KSS-28202-61",
+      "KSS-28202-63",
+      "KSS-28202-64",
+      "KSS-28202-70",
+      "KSS-28202-75",
+      "KSS-28204-141",
+      "KSS-28206-52",
+      "KSS-28207-ITM-071",
+      "KSS-28207-ITM-072",
+      "KSS-28207-ITM-082",
+      "KSS-28207-ITM-091",
+      "KSS-28214-TK069",
+      "KSS-28214-TK088"
+    ],
+    "s2_coordinate_updates": {
+      "KSS-28202-21": [
+        34.756746,
+        135.4317163
+      ],
+      "KSS-28214-TK027": [
+        34.8027592,
+        135.3469716
+      ],
+      "KSS-28214-TK028": [
+        34.7984084,
+        135.3570392
+      ],
+      "KSS-28214-TK031": [
+        34.7891606,
+        135.3531079
+      ],
+      "KSS-28214-TK037": [
+        34.8126864,
+        135.3523748
+      ],
+      "KSS-28214-TK038": [
+        34.8138476,
+        135.3517543
+      ],
+      "KSS-28214-TK040": [
+        34.8122503,
+        135.369653
+      ],
+      "KSS-28214-TK041": [
+        34.8144551,
+        135.3517674
+      ],
+      "KSS-28214-TK045": [
+        34.8207823,
+        135.3889058
+      ],
+      "KSS-28214-TK047": [
+        34.8185326,
+        135.3845463
+      ],
+      "KSS-28214-TK050": [
+        34.811539,
+        135.3760584
+      ],
+      "KSS-28214-TK051": [
+        34.808403,
+        135.350748
+      ],
+      "KSS-28214-TK060": [
+        34.8080859,
+        135.3411168
+      ],
+      "KSS-28207-ITM-002": [
+        34.7655799,
+        135.4055226
+      ],
+      "KSS-28207-ITM-011": [
+        34.8009916,
+        135.3868676
+      ],
+      "KSS-28207-ITM-041": [
+        34.7825885,
+        135.4018914
+      ],
+      "KSS-28207-ITM-043": [
+        34.7931336,
+        135.3870736
+      ]
+    },
+    "detail_position_display": false,
+    "release_pr": 857,
+    "next_monthly_audit": "2027-01-01"
+  },
+  "previous_approved_master": {
     "version": "0.4.4",
     "adoption_status": "approved",
     "approved_on": "2026-12-01",
@@ -9,56 +165,12 @@
     "filename": "kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
     "path": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
     "sha256": "7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d",
-    "source_version": "0.4.3",
     "record_count": 518,
     "public_html_records": 435,
     "initial_display_records": 392,
-    "normal_records": 364,
-    "reference_records": 71,
-    "reference_display_records": 28,
-    "reference_suppressed_records": 43,
-    "hidden_records": 83,
     "sheets": 10,
-    "applied_coordinate_stores": 24,
-    "address_sync_stores": 3,
-    "public_coordinate_unresolved_records": 84,
-    "all_coordinate_unresolved_records": 155,
-    "comparison_csv": {
-      "storage": "private_audit_package",
-      "library_file_id": "libfile_4c3607843e208191ba62a2feb497dced",
-      "member": "master-518.csv"
-    },
     "html_version": "1.0.16",
-    "public_html": "../../maps/unified-sweets-map.html",
-    "next_monthly_audit": "2027-01-01",
-    "html_sha256": "40d7d70ddbf650734f9d910b932b583f735cb4f05abe135301210f2ab66299e4",
-    "ui_release_pr": 833,
-    "data_unchanged_from_html_version": "1.0.14",
-    "ui_note": "詳細欄の位置項目を非表示とし、参考候補の案内文に残る位置精度・店舗入口の説明も削除。住所未確定の注意・掲載理由を維持。全店舗データ・座標・管理正本は変更なし。",
-    "previous_ui_release_pr": 830,
-    "release_method": "approved_direct_commit",
-    "detail_position_display": false,
-    "private_backup": {
-      "library_file_id": "libfile_77164d0d1f1c8191a988a34e0989f854",
-      "path": "https://chatgpt.com/library?file_id=libfile_77164d0d1f1c8191a988a34e0989f854&account_id=personal"
-    },
-    "public_url": "https://kussoon.com/data/sweets/masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx"
-  },
-  "evidence": "../../v2/verification/sweets-s2-coordinate-audit/20261112-final/",
-  "previous_approved_master": {
-    "version": "0.4.3",
-    "adoption_status": "approved",
-    "path": "masters/kussoon-sweets-common-master-v0.4.3-20261121.xlsx",
-    "sha256": "c556d58a6d4851a321e1b7a7e6d8dec85463264fe0577a8a8c0f6eb887026acd",
-    "source_version": "0.4.2-s2",
-    "record_count": 510,
-    "public_html_records": 429,
-    "sheets": 10,
-    "applied_coordinate_stores": 24,
-    "pending_evidence_stores": 1,
-    "held_stores": 81,
-    "address_sync_stores": 3,
-    "comparison_csv": "views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv"
+    "html_sha256": "40d7d70ddbf650734f9d910b932b583f735cb4f05abe135301210f2ab66299e4"
   },
   "s2_history": {
     "total": 106,
@@ -66,26 +178,5 @@
     "held": 81,
     "pending_evidence": 1
   },
-  "retrieval_note": "ユーザーの明示指示により最新版の承認済みExcel0.4.4を公開GitHubへ追加。原本とハッシュは同一。内部監査パッケージ・管理CSVの保管範囲は変更しない。",
-  "pending_candidate": {
-    "html": {
-      "version": "1.0.16",
-      "path": "../../v2/verification/map-content-audit/20261202/sweets.html",
-      "status": "published_from_user_authorized_release"
-    },
-    "master": {
-      "version": "0.4.5",
-      "filename": "kussoon-sweets-common-master-v0.4.5-candidate-20261202.xlsx",
-      "path": null,
-      "storage": "private_library_candidate",
-      "record_count": 518,
-      "public_html_records": 435,
-      "initial_display_records": 392,
-      "normal_records": 364,
-      "reference_records": 71,
-      "reference_suppressed_records": 43,
-      "sheets": 10
-    },
-    "policy": "吹き出し公式リンクはサイト優先・SNS次点。位置精度・入口特定の注意文を公開画面から除去。所在地と住所代表点は許容し、所在地不明・住所座標不一致は調査継続。店舗数・ID・掲載区分・座標は不変。"
-  }
+  "retrieval_note": "現行の管理正本は所有者限定で保管。公開済みの v0.4.4 は過去版。"
 }
