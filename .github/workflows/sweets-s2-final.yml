@@ -4,6 +4,8 @@ on:
     paths:
       - 'maps/unified-sweets-map.html'
       - 'data/sweets/**'
+      - '.github/scripts/verify-sweets-release.py'
+      - '.github/scripts/sweets-release.browser.cjs'
       - 'v2/verification/sweets-s2-coordinate-audit/**'
       - 'v2/tests/sweets-s2-final.browser.cjs'
       - 'v2/tests/verify-sweets-s2-final.py'
@@ -16,8 +18,26 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Verify preserved workbook and all records
-        run: python3 v2/tests/verify-sweets-s2-final.py
+      - name: Load the last published HTML and manifest used by the historical audit
+        uses: actions/checkout@v4
+        with:
+          ref: 505af359c1204cbeef97e31a457f994ec4ede57f
+          path: .sweets-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /maps/unified-sweets-map.html
+            /data/sweets/manifest.json
+      - name: Verify the preserved November workbook and December 1 release
+        run: |
+          mkdir -p .sweets-archive/v2/tests
+          cp v2/tests/verify-sweets-s2-final.py .sweets-archive/v2/tests/
+          ln -s "$GITHUB_WORKSPACE/v2/verification" .sweets-archive/v2/verification
+          ln -s "$GITHUB_WORKSPACE/data/sweets/masters" .sweets-archive/data/sweets/masters
+          ln -s "$GITHUB_WORKSPACE/data/sweets/views" .sweets-archive/data/sweets/views
+          python3 .sweets-archive/v2/tests/verify-sweets-s2-final.py
+      - name: Verify production IDs, approved workbook projection, pins and release metadata
+        run: python3 .github/scripts/verify-sweets-release.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -37,8 +57,9 @@ jobs:
           echo "1e4e1d22972a3926f48598e0caf14e3fe7049835d428a344fed4f9e3665b3508  $RUNNER_TEMP/sweets-fixtures/cluster.js" | sha256sum -c -
           curl -fsSL --retry 3 --max-time 40 https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css -o "$RUNNER_TEMP/sweets-fixtures/MarkerCluster.css"
           curl -fsSL --retry 3 --max-time 40 https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css -o "$RUNNER_TEMP/sweets-fixtures/MarkerCluster.Default.css"
-      - run: node v2/tests/sweets-s2-final.browser.cjs
+      - run: node .github/scripts/sweets-release.browser.cjs
         env:
+          NODE_PATH: ${{ github.workspace }}/v2/tests/browser/node_modules
           KUSSOON_SWEETS_FIXTURES: ${{ runner.temp }}/sweets-fixtures
           KUSSOON_BROWSER_ARTIFACTS: ${{ runner.temp }}/sweets-browser
       - name: Assemble final review package
