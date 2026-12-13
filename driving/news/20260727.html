@@ -146,6 +146,7 @@ const weeks=[
 ["10/9（金）","京都MKグループとPony.ai、自動運転で協力へ","MKグループとPony.aiは10月8日、日本での自動運転技術に関する情報・意見交換を目的とした覚書を締結しました。商用運行の開始決定ではありません。出典：https://prtimes.jp/main/html/rd/p/000000126.000051512.html"]]]
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const linkSources=text=>text.split(/(https?:\/\/[^\s\u3000<>"'「」]+)/g).map((part,index)=>index%2?'<a href="'+esc(part)+'" target="_blank" rel="noopener noreferrer">'+esc(part)+'</a>':esc(part)).join("");
 document.getElementById("toc").innerHTML=weeks.map((w,i)=>'<a href="#week-'+(i+1)+'">'+esc(w[0])+'</a>').join("");
-document.getElementById("articles").innerHTML=weeks.map((w,i)=>'<section class="week" id="week-'+(i+1)+'"><h2>'+esc(w[0])+'</h2>'+w[1].map(x=>'<article class="item"><div class="date">2026年'+esc(x[0])+(x[1]==='休刊'?'　休刊':'')+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></article>').join("")+'</section>').join("");
+document.getElementById("articles").innerHTML=weeks.map((w,i)=>'<section class="week" id="week-'+(i+1)+'"><h2>'+esc(w[0])+'</h2>'+w[1].map(x=>'<article class="item"><div class="date">2026年'+esc(x[0])+(x[1]==='休刊'?'　休刊':'')+'</div><h3>'+esc(x[1])+'</h3><p>'+linkSources(x[2])+'</p></article>').join("")+'</section>').join("");
 </script></body></html>
