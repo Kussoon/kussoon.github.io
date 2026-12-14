@@ -7,7 +7,16 @@
   <title>
    自動運転は、いまどこまで進んでいるのか？｜Kussoon
   </title>
-  <script data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" defer="" src="https://cloud.umami.is/script.js" data-exclude-search="true" data-exclude-hash="true">
+  <script>
+window.kussoonUmamiBeforeSend = function (type, payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  for (const key of ['url', 'referrer']) {
+    if (typeof payload[key] === 'string') payload[key] = payload[key].split(/[?#]/)[0];
+  }
+  return payload;
+};
+</script>
+<script data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" defer="" src="https://cloud.umami.is/script.js" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend">
   </script>
   <style>
    :root{color-scheme:light;--ink:#213448;--muted:#607386;--brand:#125c80;--brand-dark:#10364e;--line:#dce6ed;--surface:#fff;--tint:#eef6fa}
@@ -332,7 +341,7 @@ footer.ks-unified-footer .ksu-version { margin:7px 0 0; font-size:.76rem; color:
        </span>
        <div>
         <h3>
-         米国｜完全無人ロボタクシの営業運行
+         米国｜完全無人ロボタクシーの営業運行
         </h3>
         <p>
          Waymoは2020年、アリゾナ州フェニックスで完全無人の配車サービスを一般に開放しました。2026年には多数の都市に広がり、10月にはサンアントニオ、サンディエゴ、タンパでも一般向けに利用を拡大しました。とはいえ、各都市のすべての道路を走れるわけではなく、サービス地域には範囲があります。
