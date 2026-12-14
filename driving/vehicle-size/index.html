@@ -102,7 +102,7 @@
     <button type="button" class="btn" data-display="illustration" aria-pressed="true">イラスト型</button>
   </div>
   <div class="viewport">
-    <svg class="stage" role="img" aria-label="選択された2台の寸法を重ねた回転可能な3Dモデル"></svg>
+    <svg class="stage" tabindex="0" role="img" aria-describedby="stage-help" aria-label="選択された2台の寸法を重ねた回転可能な3Dモデル"></svg>
     <div class="zoom-rail">
       <button type="button" class="btn" data-zoom="plus" aria-label="拡大">＋</button>
       <label class="sr-only" for="zoom-slider-v3">拡大縮小</label>
@@ -120,7 +120,7 @@
   <div class="viz-row mode-row" aria-label="ドラッグの操作">
     <button type="button" class="btn" data-mode="rotate" aria-pressed="true">回転</button>
     <button type="button" class="btn" data-mode="pan" aria-pressed="false">移動</button>
-    <span class="text-muted text-small">車両をドラッグ</span>
+    <span id="stage-help" class="text-muted text-small">車両をドラッグするか、Tabキーで図に移動し、矢印キーで回転・移動します。Shift＋矢印キーで移動できます。</span>
   </div>
   <p class="caption text-small text-muted">前端・右側面・底面揃え。寸法はmm。イラスト型は車種の特徴を表した模式図です。正確な外形寸法は箱型で確認できます。戦車の線は砲身の前方への突出を示します。</p>
   <script>
@@ -598,6 +598,21 @@
         const x=(e.clientX-r.left-r.width/2)/radius,y=-(e.clientY-r.top-r.height/2)/radius;
         const d=x*x+y*y;return d<=1?[x,y,Math.sqrt(1-d)]:unit([x,y,0]);
       }
+      svg.addEventListener('keydown',e=>{
+        const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+        if(!delta)return;
+        e.preventDefault();
+        const [dx,dy]=delta;
+        if(mode==='pan'||e.shiftKey){
+          pan=[pan[0]+dx*12,pan[1]+dy*12];
+        }else{
+          const halfAngle=Math.PI/48;
+          const turn=[Math.cos(halfAngle),dy*Math.sin(halfAngle),dx*Math.sin(halfAngle),0];
+          q=unit(mul(turn,q));
+          viewButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+        }
+        paint();
+      });
       let pointer=null,lastPoint=null,lastBall=null;
       svg.addEventListener('pointerdown',e=>{
         if(pointer!==null)return;
