@@ -387,30 +387,45 @@ $("importButton").addEventListener("click",async()=>{
   await loadBank(uid,generation);if(!bankSyncOK)throw Error("教材を同期できません。通信状態を確認してください。");const fresh=bankQuestions.slice(),existing=fresh.filter(q=>getLang(q)===l),known=new Set(existing.map(key));
   if(existing.some(q=>!Number.isSafeInteger(Number(q.initialNumber))||Number(q.initialNumber)<1))throw Error("初回登録番号が未確定の教材があります。番号を確定してから登録してください。");
   let nextNumber=Math.max(0,...existing.map(x=>Number(x.initialNumber)||0)),nextOrder=Math.max(0,...existing.map(x=>Number(x.sortOrder)||0));
-  for(const [batchIndex,[q,answer,why="",situation=""]] of rows.entries()){
+  // Keep each transaction small enough for Firebase rules and retry it as a unit.
+  const groupSize=20;
+  for(let offset=0;offset<rows.length;offset+=groupSize){
    if(generation!==authGeneration||approvedUid!==uid||lang!==l)throw Error("ログイン状態が変わりました");
-   const item={q,answer,why,language:l},k=key(item),ref=doc(db,"users",uid,"expressions",l+"-draft-"+ids[batchIndex]);
-   if(!keepDuplicates&&known.has(k)){duplicates++;continue;}
-   const hash=await expressionId(item),keyRef=doc(db,"users",uid,"review","import-key-"+l+"-"+hash);
-   if(generation!==authGeneration||approvedUid!==uid||lang!==l)throw Error("ログイン状態が変わりました");
-   const created=await runTransaction(db,async tx=>{
-    await assertNoReset(uid,l,tx);const prior=await tx.get(ref);if(prior.exists())return false;
-    if(generation!==authGeneration||approvedUid!==uid||lang!==l)throw Error("ログイン状態が変わりました");
-    if(!keepDuplicates){
-     // 登録後に本文を編集・削除している場合もあるため、参照先の現在の内容を照合する。
-     const marker=(await tx.get(keyRef)).data();
-     const candidateId=marker?.expressionId||l+"-"+hash;
-     const saved=(await tx.get(doc(db,"users",uid,"expressions",candidateId))).data();
-     if(saved&&getLang(saved)===l&&typeof saved.q==="string"&&typeof saved.answer==="string"&&key(saved)===k)return false;
-    }
+   const candidates=await Promise.all(rows.slice(offset,offset+groupSize).map(async ([q,answer,why="",situation=""],index)=>{
+    const item={q,answer,why,language:l},k=key(item),batchIndex=offset+index;
+    const hash=await expressionId(item);
+    return {item,k,batchIndex,hash,ref:doc(db,"users",uid,"expressions",l+"-draft-"+ids[batchIndex]),keyRef:doc(db,"users",uid,"review","import-key-"+l+"-"+hash)};
+   }));
+   const result=await runTransaction(db,async tx=>{
+    await assertNoReset(uid,l,tx);
     const counter=await tx.get(counterRef),data=counter.data()||{};
-    const number=Math.max(nextNumber,Number(data.initialNumber)||0)+1,sort=Math.max(nextOrder,Number(data.sortOrder)||0)+1;
-    tx.set(keyRef,{expressionId:l+"-draft-"+ids[batchIndex]});
-    tx.set(counterRef,{initialNumber:number,sortOrder:sort},{merge:true});
-    tx.set(ref,{...item,situation:situation.trim(),batchId,batchIndex,syncUpdatedAt:serverTimestamp(),createdAt:serverTimestamp(),initialNumber:number,sortOrder:sort});return {number,sort};
+    const priors=await Promise.all(candidates.map(r=>tx.get(r.ref)));
+    const eligible=candidates.map((r,i)=>!priors[i].exists()&&(keepDuplicates||!known.has(r.k)));
+    const markers=keepDuplicates?[]:await Promise.all(candidates.map((r,i)=>eligible[i]?tx.get(r.keyRef):null));
+    const saved=keepDuplicates?[]:await Promise.all(candidates.map((r,i)=>{
+     if(!eligible[i])return null;
+     const candidateId=markers[i].data()?.expressionId||l+"-"+r.hash;
+     return tx.get(doc(db,"users",uid,"expressions",candidateId));
+    }));
+    if(generation!==authGeneration||approvedUid!==uid||lang!==l)throw Error("ログイン状態が変わりました");
+    let number=Math.max(nextNumber,Number(data.initialNumber)||0),sort=Math.max(nextOrder,Number(data.sortOrder)||0);
+    const addedKeys=new Set();let count=0;
+    for(const [i,row] of candidates.entries()){
+     if(!eligible[i]||(!keepDuplicates&&addedKeys.has(row.k)))continue;
+     const match=saved[i]?.data();
+     if(!keepDuplicates&&match&&getLang(match)===l&&typeof match.q==="string"&&typeof match.answer==="string"&&key(match)===row.k)continue;
+     number++;sort++;
+     if(!Number.isSafeInteger(number)||!Number.isSafeInteger(sort))throw Error("登録番号を確認してください");
+     tx.set(row.keyRef,{expressionId:l+"-draft-"+ids[row.batchIndex]});
+     tx.set(row.ref,{...row.item,situation:rows[row.batchIndex][3].trim(),batchId,batchIndex:row.batchIndex,syncUpdatedAt:serverTimestamp(),createdAt:serverTimestamp(),initialNumber:number,sortOrder:sort});
+     addedKeys.add(row.k);count++;
+    }
+    if(count)tx.set(counterRef,{initialNumber:number,sortOrder:sort},{merge:true});
+    return {number,sort,count,addedKeys:[...addedKeys]};
    });
-   if(created){added++;nextNumber=created.number;nextOrder=created.sort;known.add(k);}else duplicates++;
-   if(generation===authGeneration)$("importStatus").textContent=(batchIndex+1)+"/"+rows.length+"件処理済み";
+   added+=result.count;duplicates+=candidates.length-result.count;nextNumber=result.number;nextOrder=result.sort;
+   for(const k of result.addedKeys)known.add(k);
+   if(generation===authGeneration)$("importStatus").textContent=(offset+candidates.length)+"/"+rows.length+"件処理済み";
   }
   if(generation===authGeneration&&approvedUid===uid){
    $("importStatus").textContent=added+"件登録、"+duplicates+"件重複を省略しました。";
