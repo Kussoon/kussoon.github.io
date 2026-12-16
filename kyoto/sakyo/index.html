@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kussoon.com/kyoto/sakyo/">
+<meta name="description" content="京都市左京区の町名を全域図とクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
+<title>京都市左京区の町名マップ｜Kussoon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef8f2;color:#254335;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+main{max-width:42rem;margin:auto;padding:1rem 1rem 2rem}
+a{color:#165c3b}h1{font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
+p{line-height:1.65}
+section{margin:1rem 0;padding:1rem;border:1px solid #b9dac7;border-radius:1rem;background:white}
+h2{font-size:1.2rem;margin:0 0 .6rem}
+nav{display:flex;flex-wrap:wrap;gap:.6rem}
+nav a{display:inline-block;padding:.65rem .8rem;border-radius:.6rem;background:#246848;color:white;font-weight:700}
+label{display:block;margin:.7rem 0 .35rem;font-weight:700}
+input,select,button{width:100%;min-height:44px;padding:.5rem .65rem;font:inherit;color:inherit;background:#fbfefa;border:1px solid #739b85;border-radius:.5rem}
+button{margin-top:.8rem;background:#246848;color:white;font-weight:700;cursor:pointer}
+.result-postal{display:block;font-size:.9rem}
+ul{padding-left:1.4rem}li a{display:inline-block;padding:.25rem 0}
+footer{font-size:.875rem;line-height:1.6}
+</style>
+<script src="./search.js" defer></script>
+</head>
+<body><main>
+<a href="/kyoto/">京都市11区へ戻る</a>
+<h1>京都市左京区の町名マップ</h1>
+<p>京都市左京区の町名を地図で確認し、場所と名前をクイズで練習できます。</p>
+<section aria-labelledby="map-title">
+<h2 id="map-title">全域図とクイズ</h2>
+<nav aria-label="地図の表示単位">
+<a href="/kyoto/sakyo/map/">町名で見る（551名称）</a>
+<a href="/kyoto/sakyo/map/?mode=detail">町丁・字の詳細（551名称）</a>
+</nav>
+<p>町名表示では丁目をまとめています。同じ区内で町名が重なる場合は、国勢調査の学区名などを添えています。詳細版では丁目や学区も表示します。</p>
+</section>
+
+<section aria-labelledby="search-title">
+<h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
+<label for="mode">検索範囲</label>
+<select id="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
+<label for="query">町名、読み仮名または郵便番号</label>
+<input type="search" id="query" placeholder="例：秋築町、606-8371" autocomplete="off" maxlength="80">
+<p role="status" id="search-status"></p>
+<ul id="results"></ul>
+<noscript>町名検索にはJavaScriptが必要です。</noscript>
+</section>
+<footer>
+<p>郵便番号は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html">日本郵便の住所の郵便番号データ</a>を照合しています。通り名や番地によって異なる場合があります。</p>
+<p>この地図は学習用です。境界は<a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A">e-Stat「令和2年国勢調査 町丁・字等別境界データ」</a>（京都市左京区）を加工しています。現行の町界を証明するものではありません。</p>
+<p>読み仮名は日本郵便の町域データと<a href="https://dataset.address-br.digital.go.jp/">デジタル庁の町字マスター・位置参照情報</a>をもとにしています。学区名は読みの対象外です。ビルの階層別・事業所個別の郵便番号は対象外です。</p>
+</footer>
+</main></body>
+</html>
