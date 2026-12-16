@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://kussoon.com/higashinada/">
-<meta name="description" content="神戸市東灘区の町名を全域図と6地区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
+<meta name="description" content="神戸市東灘区の町名を全域図と14小学校区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
 <title>神戸市東灘区の町名マップ｜Kussoon</title>
 <style>
 *{box-sizing:border-box}
@@ -38,17 +38,17 @@ footer{font-size:.875rem;line-height:1.6}
 <p>水面を除き、町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
 </section>
 <section aria-labelledby="district-title">
-<h2 id="district-title">地区別の地図とクイズ</h2>
+<h2 id="district-title">小学校区別の地図とクイズ</h2>
 <form action="/higashinada/map/" method="get">
-<label for="district">学習する地区</label>
+<label for="district">学習する小学校区</label>
 <select id="district" name="region">
-<option>御影</option><option>住吉</option><option>魚崎</option><option>本山</option><option>本庄</option><option>六甲アイランド</option>
+<option>東灘</option><option>本庄</option><option>本山第三</option><option>本山第一</option><option>本山第二</option><option>本山南</option><option>福池</option><option>魚崎</option><option>住吉</option><option>渦が森</option><option>御影北</option><option>御影</option><option>六甲アイランド</option><option>向洋</option>
 </select>
 <label for="district-mode">地図の表示単位</label>
 <select id="district-mode" name="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
-<button type="submit">地区の地図とクイズを開く</button>
+<button type="submit">校区の地図とクイズを開く</button>
 </form>
-<p>町名と位置をもとにした学習用の6地区です。青木・北青木は本庄、森北町・森南町は本山に含めています。行政区や通学区域を示すものではありません。</p>
+<p>神戸市の小学校区をもとにした学習用の区分です。複数校区にまたがる町・丁目は、該当する各校区に区域全体を表示します。 通学先は<a href="https://www.city.kobe.lg.jp/child/school/area/kouku/itiran/w01.html">神戸市の校区一覧</a>で確認してください。</p>
 </section>
 <section aria-labelledby="search-title">
 <h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
@@ -62,7 +62,7 @@ footer{font-size:.875rem;line-height:1.6}
 </section>
 <footer>
 <p>郵便番号は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html">日本郵便の住所の郵便番号データ</a>を照合しています。</p>
-<p>この地図は学習用です。境界は<a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A">e-Stat「令和2年国勢調査 町丁・字等別境界データ」</a>（神戸市東灘区）を加工しています。現行の町界を証明するものではありません。</p>
+<p>この地図は学習用です。境界は<a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A">e-Stat「令和2年国勢調査 町丁・字等別境界データ」</a>（神戸市東灘区）を加工しています。現行の町界を証明するものではありません。通学先は<a href="https://www.city.kobe.lg.jp/child/school/area/kouku/itiran/w01.html">神戸市の校区一覧</a>で確認してください。</p>
 <p>読み仮名は<a href="https://catalog.registries.digital.go.jp/">デジタル庁のアドレス・ベース・レジストリ</a>の町字マスターを用い、丁目の読みを補っています。</p>
 </footer>
 </main></body>
