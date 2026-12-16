@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kussoon.com/kawanishi/">
+<meta name="description" content="川西市の町名を全域図や7地区のクイズで学べます。丁目・字の詳細表示と町名・郵便番号検索も使えます。">
+<title>川西市の町名マップ｜Kussoon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef8f2;color:#254335;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+main{max-width:42rem;margin:auto;padding:1rem 1rem 2rem}
+a{color:#165c3b}h1{font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
+p{line-height:1.65}
+section{margin:1rem 0;padding:1rem;border:1px solid #b9dac7;border-radius:1rem;background:white}
+h2{font-size:1.2rem;margin:0 0 .6rem}
+nav{display:flex;flex-wrap:wrap;gap:.6rem}
+nav a{display:inline-block;padding:.65rem .8rem;border-radius:.6rem;background:#246848;color:white;font-weight:700}
+label{display:block;margin:.7rem 0 .35rem;font-weight:700}
+input,select,button{width:100%;min-height:44px;padding:.5rem .65rem;font:inherit;color:inherit;background:#fbfefa;border:1px solid #739b85;border-radius:.5rem}
+button{margin-top:.8rem;background:#246848;color:white;font-weight:700;cursor:pointer}
+.result-postal{display:block;font-size:.9rem}
+ul{padding-left:1.4rem}li a{display:inline-block;padding:.25rem 0}
+footer{font-size:.875rem;line-height:1.6}
+</style>
+<script src="./search.js" defer></script>
+</head>
+<body><main>
+<a href="/local/">地域トップへ戻る</a>
+<h1>川西市の町名マップ</h1>
+<p>川西市の町名を地図で確認し、場所と名前をクイズで練習できます。</p>
+<section aria-labelledby="map-title">
+<h2 id="map-title">全域図とクイズ</h2>
+<nav aria-label="地図の表示単位">
+<a href="/kawanishi/map/">町名で見る（87名称）</a>
+<a href="/kawanishi/map/?mode=detail">町丁・字の詳細（182名称）</a>
+</nav>
+<p>町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
+</section>
+<section aria-labelledby="district-title">
+<h2 id="district-title">地区別の地図とクイズ</h2>
+<form action="/kawanishi/map/" method="get">
+<label for="district">学習する地区</label>
+<select id="district" name="region">
+<option>川西南</option><option>川西</option><option>明峰</option><option>多田</option>
+<option>緑台</option><option>清和台</option><option>東谷</option>
+</select>
+<label for="district-mode">地図の表示単位</label>
+<select id="district-mode" name="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
+<button type="submit">地区の地図とクイズを開く</button>
+</form>
+<p>川西市の中学校区をもとにした学習用の区分です。複数の地区に属する町域は、両地区で町域全体を表示します。通学先は<a href="https://www.city.kawanishi.hyogo.jp/kurashi/1017448/1000803/kouku_ichiran.html">川西市の校区一覧</a>で確認してください。</p>
+</section>
+<section aria-labelledby="search-title">
+<h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
+<label for="mode">検索範囲</label>
+<select id="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
+<label for="query">町名、読み仮名または郵便番号</label>
+<input type="search" id="query" placeholder="例：けやき坂、666-0145" autocomplete="off" maxlength="80">
+<p role="status" id="search-status"></p>
+<ul id="results"></ul>
+<noscript>町名検索にはJavaScriptが必要です。</noscript>
+</section>
+<footer>
+<p>郵便番号は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html">日本郵便の住所の郵便番号データ</a>（2026年11月30日更新）を照合しています。</p>
+<p>この地図は学習用です。境界は、CODH「国勢調査町丁・字等別境界データセット」（原資料 e-Stat・令和2年国勢調査）の川西市分を加工したものです。現行の町界・住所を証明するものではありません。
+<a href="https://geoshape.ex.nii.ac.jp/ka/resource/28217.html">出典</a>・<a href="https://doi.org/10.20676/00000450">DOI</a>・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>読み仮名はデジタル庁の<a href="https://www.digital.go.jp/policies/base_registry_address">アドレス・ベース・レジストリ</a>の町字データと照合したものです。</p>
+</footer>
+</main></body>
+</html>
