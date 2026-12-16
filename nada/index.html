@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://kussoon.com/nada/">
-<meta name="description" content="神戸市灘区の町名を全域図と14小学校区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
+<meta name="description" content="神戸市灘区の町名を全域図と15地区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
 <title>神戸市灘区の町名マップ｜Kussoon</title>
 <style>
 *{box-sizing:border-box}
@@ -38,17 +38,17 @@ footer{font-size:.875rem;line-height:1.6}
 <p>水面を除き、町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
 </section>
 <section aria-labelledby="district-title">
-<h2 id="district-title">小学校区別の地図とクイズ</h2>
+<h2 id="district-title">地区別の地図とクイズ</h2>
 <form action="/nada/map/" method="get">
-<label for="district">学習する小学校区</label>
+<label for="district">学習する地区</label>
 <select id="district" name="region">
-<option>六甲山</option><option>鶴甲</option><option>高羽</option><option>六甲</option><option>成徳</option><option>灘</option><option>西郷</option><option>美野丘</option><option>摩耶</option><option>稗田</option><option>西灘</option><option>福住</option><option>灘の浜</option><option>上筒井</option>
+<option>六甲山</option><option>摩耶山</option><option>鶴甲</option><option>高羽</option><option>上野</option><option>篠原</option><option>六甲</option><option>王子</option><option>水道筋</option><option>六甲道</option><option>岩屋</option><option>西灘</option><option>大石</option><option>新在家</option><option>摩耶海岸</option>
 </select>
 <label for="district-mode">地図の表示単位</label>
 <select id="district-mode" name="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
-<button type="submit">校区の地図とクイズを開く</button>
+<button type="submit">地区の地図とクイズを開く</button>
 </form>
-<p>神戸市の小学校区をもとにした学習用の区分です。複数校区にまたがる町・丁目は、該当する各校区に区域全体を表示します。上筒井は灘区内のみ表示します。 通学先は<a href="https://www.city.kobe.lg.jp/child/school/area/kouku/itiran/w02.html">神戸市の校区一覧</a>で確認してください。</p>
+<p>町名を覚えるための学習用の地区です。同じ町名の丁目や飛び地は一つの地区にまとめています。行政上の区域や通学区域とは異なる場合があります。</p>
 </section>
 <section aria-labelledby="search-title">
 <h2 id="search-title">町名・読み仮名・郵便番号検索</h2>

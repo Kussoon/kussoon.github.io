@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://kussoon.com/higashinada/">
-<meta name="description" content="神戸市東灘区の町名を全域図と14小学校区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
+<meta name="description" content="神戸市東灘区の町名を全域図と6地区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
 <title>神戸市東灘区の町名マップ｜Kussoon</title>
 <style>
 *{box-sizing:border-box}
@@ -38,17 +38,17 @@ footer{font-size:.875rem;line-height:1.6}
 <p>水面を除き、町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
 </section>
 <section aria-labelledby="district-title">
-<h2 id="district-title">小学校区別の地図とクイズ</h2>
+<h2 id="district-title">地区別の地図とクイズ</h2>
 <form action="/higashinada/map/" method="get">
-<label for="district">学習する小学校区</label>
+<label for="district">学習する地区</label>
 <select id="district" name="region">
-<option>東灘</option><option>本庄</option><option>本山第三</option><option>本山第一</option><option>本山第二</option><option>本山南</option><option>福池</option><option>魚崎</option><option>住吉</option><option>渦が森</option><option>御影北</option><option>御影</option><option>六甲アイランド</option><option>向洋</option>
+<option>御影</option><option>住吉</option><option>魚崎</option><option>本山</option><option>本庄</option><option>六甲アイランド</option>
 </select>
 <label for="district-mode">地図の表示単位</label>
 <select id="district-mode" name="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
-<button type="submit">校区の地図とクイズを開く</button>
+<button type="submit">地区の地図とクイズを開く</button>
 </form>
-<p>神戸市の小学校区をもとにした学習用の区分です。複数校区にまたがる町・丁目は、該当する各校区に区域全体を表示します。 通学先は<a href="https://www.city.kobe.lg.jp/child/school/area/kouku/itiran/w01.html">神戸市の校区一覧</a>で確認してください。</p>
+<p>町名を覚えるための学習用の地区です。同じ町名の丁目や飛び地は一つの地区にまとめています。行政上の区域や通学区域とは異なる場合があります。</p>
 </section>
 <section aria-labelledby="search-title">
 <h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
