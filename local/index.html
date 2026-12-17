@@ -6,14 +6,14 @@
 <link rel="canonical" href="https://kussoon.com/local/">
 <meta name="description" content="地域情報への入口です。西宮市・芦屋市・尼崎市・宝塚市・伊丹市・川西市・猪名川町・三田市・神戸市東灘区・灘区・中央区・兵庫区・長田区・須磨区・垂水区・西区・北区・明石市・姫路市、大阪市24区・京都市11区の町名や地域マップへ、地域ごとにアクセスできます。">
 <meta name="theme-color" content="#eaf8ef">
-<title>地域マップ</title>
+<title>町名マップ・地域ガイド</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
 .toplink{display:inline-block;margin-bottom:8px;color:#3b7153;text-decoration:none;font-size:12px;font-weight:850}
 body{background:linear-gradient(180deg,#eaf8ef,#fff);color:#244335}
 main{max-width:680px;margin:auto;min-height:100dvh;padding:14px 12px 28px}
-h1{margin:2px 0;text-align:center;font-size:34px;color:#28764a}
+h1{margin:2px 0;text-align:center;font-size:clamp(21px,6vw,32px);color:#28764a}
 .sub{text-align:center;font-weight:800;color:#527563;margin-bottom:12px}
 
 
@@ -95,6 +95,7 @@ body:has(#frame.full){overflow:hidden}
 #names{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #names span{position:absolute;text-align:center;white-space:pre;background:#ffffffdd;color:#17385e;border-radius:.38em;padding:.07em .22em;box-shadow:0 .08em .23em #17385e44;font-weight:800;line-height:1.25;transform:translate(-50%,-50%)}
 .atlas{grid-column:1/-1;min-width:0;margin:0}
+.atlas{margin-bottom:16px}
 </style>
 <!-- Kussoon: Umami analytics (query values are not collected) -->
 <script>
@@ -117,45 +118,9 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
 <main>
 <a class="toplink" href="/">← Kussoon トップへ戻る</a>
 
-<h1>地域マップ</h1>
+<h1>町名マップ・地域ガイド</h1>
 <p class="sub">京都府・大阪府・兵庫県の町名マップ</p>
-<section class="quick-searches" aria-label="町名検索">
-  <form class="search-card" id="local-town-search" action="/nishinomiya/town-search.html" method="get" data-kussoon-search-event="nishinomiya-town-search-submit">
-    <h2>🔍 西宮市・宝塚市の町名検索</h2>
-    <p>市を選び、町名・読み仮名・郵便番号から探す</p>
-    <div class="search-row">
-      <select id="town-search-city" aria-label="検索する市を選択">
-        <option value="nishinomiya" selected>西宮市</option>
-        <option value="takarazuka">宝塚市</option>
-      </select>
-      <input type="search" name="q" required inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="町名・郵便番号" aria-label="町名・読み仮名・郵便番号">
-      <button type="submit">検索する</button>
-    </div>
-  </form>
-</section>
-
-<section class="grid">
-  <article class="card featured">
-    <h2><a href="/maps/national-municipalities.html" data-umami-event="local-national-2026-heading-click">全国市区町村マップ 2026</a></h2>
-    <p>全国47都道府県・1,905区域を、県別の色分けと拡大表示で学べます。市区町村名の検索や役所・役場情報も調べられます。</p>
-    <div class="links">
-      <a href="/maps/national-municipalities.html" data-umami-event="local-national-2026-map-click">全国市区町村マップを開く</a>
-    </div>
-  </article>
-  <article class="card featured">
-    <div class="featured-title-row">
-      <span class="featured-bread" aria-hidden="true">🍞</span>
-      <h2>阪神間 お菓子・パン屋マップ</h2>
-      <span class="featured-bread" aria-hidden="true">🍞</span>
-    </div>
-    <p>西宮・芦屋・尼崎・宝塚・伊丹のパン屋とお菓子のお店を、それぞれの地図から探せます。</p>
-    <div class="links">
-      <a href="/maps/unified-sweets-map.html" data-umami-event="local-hanshinkan-sweets-map-click">阪神間 お菓子マップ</a>
-      <a href="/maps/unified-bread-map.html" data-umami-event="local-hanshinkan-bread-map-click">阪神間 パン屋マップ</a>
-    </div>
-  </article>
-
-  <section class="atlas" id="town-map" aria-labelledby="town-map-title">
+<section class="atlas" id="town-map" aria-labelledby="town-map-title">
 <h2 id="town-map-title">地図から町名マップを探す</h2>
 <p class="guide">京都府・大阪府・兵庫県の緑色の地域をタップすると、その地域のページが開きます。小さな区は、地図の「＋」で拡大して選べます。</p>
 <div class="views"><button data-box="85 90 780 850" aria-pressed="true">全域</button><button data-box="619 324 180 254" aria-pressed="false">京都市</button><button data-box="551 610 111 106" aria-pressed="false">大阪市</button><button data-box="437 475 180 200" aria-pressed="false">阪神間</button><button data-box="361 540 185 160" aria-pressed="false">神戸市</button><button data-box="150 425 290 310" aria-pressed="false">姫路・明石</button></div>
@@ -363,14 +328,30 @@ atlas.addEventListener('wheel',e=>{
 fit(home);
 </script>
 
+<section class="quick-searches" id="town-search" aria-label="町名検索">
+  <form class="search-card" id="local-town-search" action="/nishinomiya/town-search.html" method="get" data-kussoon-search-event="nishinomiya-town-search-submit">
+    <h2>🔍 西宮市・宝塚市の町名検索</h2>
+    <p>市を選び、町名・読み仮名・郵便番号から探す</p>
+    <div class="search-row">
+      <select id="town-search-city" aria-label="検索する市を選択">
+        <option value="nishinomiya" selected>西宮市</option>
+        <option value="takarazuka">宝塚市</option>
+      </select>
+      <input type="search" name="q" required inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="町名・郵便番号" aria-label="町名・読み仮名・郵便番号">
+      <button type="submit">検索する</button>
+    </div>
+  </form>
+</section>
+
+<section class="grid" id="hyogo-guides">
+<h2 style="grid-column:1/-1;margin:6px 0">兵庫県の町名マップ</h2>
 <article class="card">
     <h2><a href="/nishinomiya/" data-umami-event="local-nishinomiya-heading-click" aria-label="西宮市を開く">西宮市</a></h2>
-    <p>町名を中心に、パン屋、和菓子・洋菓子店、交差点看板など、現在もっとも多くの地域情報を公開しています。</p>
+    <p>町名入りの全域図や、道路・鉄道と町名を一緒に見られる交通入り全域図があります。</p>
     <div class="links">
       <a href="/nishinomiya/" data-umami-event="local-nishinomiya-click">西宮市トップ</a>
-      <a href="/nishinomiya/nishinomiya-early-night-map.html" data-umami-event="local-nishinomiya-early-night-map-click">早朝パン屋・夜カフェマップ</a>
-      <a href="/nishinomiya/jisha/">神社・寺院マップ</a>
-      <a href="/nishinomiya/nishinomiya-intersections-map.html">交差点看板マップ</a>
+      <a href="/nishinomiya/all-area-labeled.html">町名入り全域図</a>
+      <a href="/nishinomiya/all-area-transport.html">交通入り全域図</a>
     </div>
   </article>
 
@@ -549,8 +530,8 @@ fit(home);
     </div>
   </article>
 
-  <article class="card">
-    <h2><a href="/osaka/">大阪市24区</a></h2>
+  <h2 style="grid-column:1/-1;margin:12px 0 0">大阪府・京都府の町名マップ</h2>
+  <article class="card"><h2><a href="/osaka/">大阪市24区</a></h2>
     <p>24区の名前と位置を覚えて、各区の町名マップやクイズに進めます。</p>
     <div class="links"><a href="/osaka/">大阪市トップ</a><a href="/osaka/map/">区名・場所当てクイズ</a><a href="/osaka/#wards">区別の町名マップ</a></div>
   </article>
@@ -562,9 +543,7 @@ fit(home);
   </article>
 </section>
 
-<div class="note">
-  町名やお店、道路など、知りたい地域の情報を地図で探せます。今後は川と橋、公園、学校などの情報も追加する予定です。各ページの出典や掲載時点もあわせてご確認ください。
-</div>
+<p class="search-card"><a href="/maps/" style="color:#176442;font-weight:bold">テーマ別マップを見る</a><br>全国の市区町村やナンバープレート、阪神間のお菓子・パン屋などを探せます。</p>
 
 <nav class="site-links" aria-label="サイト共通案内">
   <a href="/games/">学ぶ・遊ぶ</a>
@@ -575,7 +554,7 @@ fit(home);
       <a href="/sitemap/">サイトマップ</a>
 </nav>
 
-<footer>Version 1.3.1<br>© 2026 Kussoon. All rights reserved.</footer>
+<footer>Version 1.4.0<br>© 2026 Kussoon. All rights reserved.</footer>
 </main>
 <script>
 // Choose the existing town-search page; retain the keyword across city changes.
