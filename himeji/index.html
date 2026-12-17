@@ -6,39 +6,19 @@
 <link rel="canonical" href="https://kussoon.com/himeji/">
 <meta name="description" content="姫路市の町名を全域図と35地区のクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
 <title>姫路市の町名マップ｜Kussoon</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef8f2;color:#254335;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
-main{max-width:42rem;margin:auto;padding:1rem 1rem 2rem}
-a{color:#165c3b}h1{font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
-p{line-height:1.65}
-section{margin:1rem 0;padding:1rem;border:1px solid #b9dac7;border-radius:1rem;background:white}
-h2{font-size:1.2rem;margin:0 0 .6rem}
-nav{display:flex;flex-wrap:wrap;gap:.6rem}
-nav a{display:inline-block;padding:.65rem .8rem;border-radius:.6rem;background:#246848;color:white;font-weight:700}
-label{display:block;margin:.7rem 0 .35rem;font-weight:700}
-input,select,button{width:100%;min-height:44px;padding:.5rem .65rem;font:inherit;color:inherit;background:#fbfefa;border:1px solid #739b85;border-radius:.5rem}
-button{margin-top:.8rem;background:#246848;color:white;font-weight:700;cursor:pointer}
-.result-postal{display:block;font-size:.9rem}
-ul{padding-left:1.4rem}li a{display:inline-block;padding:.25rem 0}
-footer{font-size:.875rem;line-height:1.6}
-</style>
+<style>label{font-weight:700}button{cursor:pointer}.result-postal{display:block}#results a{display:block;padding:8px 0}</style>
 <script src="./search.js" defer></script>
-</head>
-<body><main>
-<a href="/local/">地域トップへ戻る</a>
-<h1>姫路市の町名マップ</h1>
-<p>姫路市の町名を地図で確認し、場所と名前をクイズで練習できます。</p>
-<section aria-labelledby="map-title">
-<h2 id="map-title">全域図とクイズ</h2>
-<nav aria-label="地図の表示単位">
-<a href="/himeji/map/">町名で見る（520名称）</a>
-<a href="/himeji/map/?mode=detail">町丁・字の詳細（857名称）</a>
-</nav>
-<p>町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
-</section>
-<section aria-labelledby="district-title">
-<h2 id="district-title">地区別の地図とクイズ</h2>
+<link rel="stylesheet" href="/common/town-home.css"></head>
+<body><main class="wrap"><header><nav class="kussoon-category-nav" aria-label="カテゴリ案内"><a href="/">← Kussoonトップへ</a><a href="/games/">学ぶ・遊ぶ</a><a href="/local/">地域を調べる</a></nav><div class="city-hero"><svg viewBox="0 0 600 250" role="img" aria-label="姫路市の形と木や花のイラスト"><g transform="translate(108 147) scale(1.55)"><path d="M0 35V-15M0 14L-20-5M0 4L20-13" stroke="#866245" stroke-width="6"/><circle cx="-22" cy="-12" r="21" fill="#568359"/><circle cx="19" cy="-15" r="21" fill="#619451"/><circle cx="0" cy="-34" r="21" fill="#9db858"/><circle cx="0" cy="-9" r="21" fill="#387853"/><circle cx="-18" cy="-30" r="21" fill="#799e53"/><circle cx="18" cy="-35" r="21" fill="#54884d"/></g><g transform="translate(494 133) scale(1.48)"><path d="M-42 28Q-12-10 35-35M-7-6L-24-37M12-18L44 5" stroke="#855839" stroke-width="4" fill="none"/><g transform="translate(-22 -33)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g><g transform="translate(32 -31)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#eaa198"/><circle r="4" fill="#d19844"/></g><g transform="translate(36 0)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g><g transform="translate(-14 5)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#eaa198"/><circle r="4" fill="#d19844"/></g><g transform="translate(5 -16)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g></g><svg x="190" y="14" width="220" height="222" viewBox="173 453 161 250"><path fill="#1c553f" fill-rule="evenodd" d="M211,676 211,676ZM211,676 211,676ZM217,683 217,683ZM213,678 212,678 213,678ZM212,677 213,676 212,677ZM213,673 213,673ZM178,676 181,676 181,673 178,676ZM198,680 197,680 198,680ZM199,676 199,676ZM199,676 199,676ZM188,671 188,671ZM217,683 218,683 217,683ZM218,679 218,679ZM218,679 218,679ZM218,679 218,679ZM218,679 219,677 217,677 218,679ZM236,675 236,675ZM221,658 222,658 221,658ZM223,658 224,659 223,658ZM243,615 245,620 249,617 248,614 243,615ZM265,617 266,619 265,617 265,617ZM270,618 274,615 271,614 270,618ZM279,621 277,620 280,622 279,621ZM282,621 286,620 288,615 284,616 282,621ZM288,614 289,614 288,614ZM205,683 203,685 205,685 205,683ZM180,676 181,676 180,676ZM180,676 180,676ZM205,678 203,670 203,666 200,665 199,669 194,670 190,668 189,677 192,680 197,675 205,678ZM205,682 205,682ZM209,673 209,673ZM208,680 213,679 210,677 211,673 206,675 205,678 208,680ZM216,667 220,671 224,669 223,665 224,660 216,661 220,658 217,657 208,661 212,666 216,667ZM212,671 212,671ZM231,667 234,674 240,672 242,666 236,662 231,667ZM223,670 223,670ZM223,670 223,670ZM220,660 221,660 220,660ZM222,660 221,660 222,660ZM229,595 234,602 235,610 234,621 234,621 240,619 240,616 250,613 251,616 258,611 255,608 263,608 259,611 260,616 265,616 265,610 268,609 268,615 271,608 275,610 270,613 274,615 276,612 282,614 288,614 292,612 301,615 306,616 312,619 312,619 315,609 311,606 308,610 305,601 309,602 313,602 319,592 319,592 318,588 315,589 313,585 317,585 319,580 322,582 328,580 329,572 326,567 330,569 334,566 334,566 330,563 324,559 322,556 326,552 327,547 325,541 325,541 322,541 315,538 315,532 299,531 297,526 293,521 294,519 292,514 290,513 292,503 287,499 285,494 289,490 289,490 291,484 295,482 295,473 295,473 291,473 288,471 287,462 281,459 281,454 275,453 275,453 272,455 271,459 266,456 261,456 256,459 253,457 248,465 249,471 246,471 242,478 244,489 239,497 240,500 237,506 234,507 231,514 235,516 234,523 234,523 235,532 233,535 234,544 231,548 236,552 243,551 245,554 245,560 240,568 240,570 240,570 248,575 253,573 252,577 259,581 257,589 254,591 247,590 248,587 244,586 238,589 241,590 233,597 229,595ZM217,672 217,672ZM197,680 197,680ZM197,680 197,680ZM204,680 204,680ZM217,680 217,680ZM218,679 217,680 218,680 218,679ZM218,679 218,679ZM218,679 218,679ZM218,679 218,679ZM218,672 218,672ZM205,685 205,685ZM197,703 197,700 195,703 197,703ZM217,672 217,672ZM216,672 217,672 217,671 216,672ZM235,659 236,660 235,659ZM235,659 234,659 235,659ZM235,659 235,659ZM260,657 260,657ZM262,658 262,658ZM263,658 263,658ZM262,658 263,657 262,656 262,658ZM292,656 292,656ZM293,656 293,657 293,656ZM292,656 292,656ZM292,656 292,656ZM249,662 249,662ZM249,662 249,662ZM249,662 249,662ZM249,661 250,662 249,661ZM244,668 244,668ZM249,666 249,666ZM249,666 249,666ZM249,666 249,666ZM251,661 251,662 251,661 251,661ZM215,674 215,674ZM215,673 215,674 215,673 215,673ZM219,678 219,679 219,678ZM240,681 240,681ZM241,678 241,678ZM241,678 241,678ZM239,678 240,680 240,678 239,678ZM241,678 241,678ZM173,689 173,689ZM174,689 173,689 174,689ZM174,688 174,688ZM174,688 174,688ZM175,686 174,686 175,686ZM178,684 177,684 178,684 178,684ZM178,683 178,683ZM179,679 179,680 179,679ZM189,702 189,703 190,703 189,702ZM191,702 191,703 192,701 191,702ZM191,699 192,699 191,698 191,699ZM191,697 192,697 191,697ZM193,696 193,696ZM195,695 194,694 193,695 195,695ZM240,672 240,672ZM240,672 240,672ZM215,667 215,668 215,667ZM215,667 215,667ZM208,681 208,681ZM207,674 207,674ZM207,674 207,674ZM209,674 209,674ZM209,673 209,673ZM209,673 210,673 209,673ZM198,664 198,664ZM198,664 198,664ZM197,703 197,703ZM197,703 197,703ZM197,703 197,703Z"/></svg></svg></div><h1 class="city-title">姫路市</h1><p class="tagline">町を知る。地図で探す。</p><p class="hero-intro">姫路市の地図とクイズで、地名と場所を覚えよう。</p><img class="town-strip" width="600" height="70" alt="" src="/common/town-scenery.svg"></header><div class="menu"><section class="section"><h2 id="map-title" class="section-head"><span class="badge">おすすめ</span>まずは地図で確認</h2><a class="card recommended" href="/himeji/map/"><span class="icon">🗺️</span><span class="text"><strong>全域図とクイズ</strong><small>町名で見る（520名称）</small></span><span class="arrow">›</span></a></section><section class="section"><h2 class="section-head" id="search-title">町名をすぐ検索</h2><div class="town-box">
+<label for="mode">検索範囲</label>
+<select id="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
+<label for="query">町名、読み仮名または郵便番号</label>
+<input type="search" id="query" placeholder="例：本町、670-0012" autocomplete="off" maxlength="80">
+<p>豆腐町は検索のみ対応しています。刀出栄立町の郵便番号は未確認です。読みが町字マスターと日本郵便で異なる場合は、どちらでも検索できます。</p><p role="status" id="search-status"></p>
+<ul id="results"></ul>
+<noscript>町名検索にはJavaScriptが必要です。</noscript>
+</div></section><section class="section">
+<h2 class="section-head" id="district-title">地区別の地図とクイズ</h2>
 <form action="/himeji/map/" method="get">
 <label for="district">学習する地区</label>
 <select id="district" name="region">
@@ -48,22 +28,13 @@ footer{font-size:.875rem;line-height:1.6}
 <select id="district-mode" name="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
 <button type="submit">地区の地図とクイズを開く</button>
 </form>
-<p>町名を覚えるための学習用の地区です。同じ町名の丁目や飛び地は一つの地区にまとめています。行政上の区域や通学区域とは異なる場合があります。</p>
-</section>
-<section aria-labelledby="search-title">
-<h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
-<label for="mode">検索範囲</label>
-<select id="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
-<label for="query">町名、読み仮名または郵便番号</label>
-<input type="search" id="query" placeholder="例：本町、670-0012" autocomplete="off" maxlength="80">
-<p>豆腐町は検索のみ対応しています。刀出栄立町の郵便番号は未確認です。読みが町字マスターと日本郵便で異なる場合は、どちらでも検索できます。</p><p role="status" id="search-status"></p>
-<ul id="results"></ul>
-<noscript>町名検索にはJavaScriptが必要です。</noscript>
-</section>
-<footer>
+<p class="note">町名を覚えるための学習用の地区です。同じ町名の丁目や飛び地は一つの地区にまとめています。行政上の区域や通学区域とは異なる場合があります。</p>
+</section><section class="section"><h2 class="section-head">もっと詳しく</h2><a class="card recommended" href="/himeji/map/?mode=detail"><span class="icon">🔥</span><span class="text"><strong>詳細な地図とクイズ</strong><small>町丁・字の詳細（857名称）</small></span><span class="arrow">›</span></a>
+<p class="note">町名表示では丁目をまとめています。詳細表示では2020年の統計区分を使い、同名の区域は一つの名称として扱います。</p>
+</section></div><details><summary>表紙イラスト・区域の出典</summary>区域は国土交通省「国土数値情報（行政区域データ）」を加工した<a href="/local/">地域選択図</a>をもとにした概略です。木・花・街並みはイメージです。</details><footer>
 <p>郵便番号は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html">日本郵便の住所の郵便番号データ</a>を照合しています。</p>
 <p>この地図は学習用です。境界は<a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A">e-Stat「令和2年国勢調査 町丁・字等別境界データ」</a>（姫路市）を加工しています。現行の町界を証明するものではありません。</p>
 <p>読み仮名は<a href="https://catalog.registries.digital.go.jp/">デジタル庁のアドレス・ベース・レジストリ</a>の町字マスターを用い、丁目の読みを補っています。</p>
 </footer>
-</main></body>
+</main><script defer src="/common/site-footer.js"></script></body>
 </html>
