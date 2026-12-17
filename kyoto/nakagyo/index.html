@@ -6,40 +6,10 @@
 <link rel="canonical" href="https://kussoon.com/kyoto/nakagyo/">
 <meta name="description" content="京都市中京区の町名を全域図とクイズで学べます。町丁・字の詳細表示と町名・郵便番号検索も利用できます。">
 <title>京都市中京区の町名マップ｜Kussoon</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef8f2;color:#254335;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
-main{max-width:42rem;margin:auto;padding:1rem 1rem 2rem}
-a{color:#165c3b}h1{font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
-p{line-height:1.65}
-section{margin:1rem 0;padding:1rem;border:1px solid #b9dac7;border-radius:1rem;background:white}
-h2{font-size:1.2rem;margin:0 0 .6rem}
-nav{display:flex;flex-wrap:wrap;gap:.6rem}
-nav a{display:inline-block;padding:.65rem .8rem;border-radius:.6rem;background:#246848;color:white;font-weight:700}
-label{display:block;margin:.7rem 0 .35rem;font-weight:700}
-input,select,button{width:100%;min-height:44px;padding:.5rem .65rem;font:inherit;color:inherit;background:#fbfefa;border:1px solid #739b85;border-radius:.5rem}
-button{margin-top:.8rem;background:#246848;color:white;font-weight:700;cursor:pointer}
-.result-postal{display:block;font-size:.9rem}
-ul{padding-left:1.4rem}li a{display:inline-block;padding:.25rem 0}
-footer{font-size:.875rem;line-height:1.6}
-</style>
+<style>label{font-weight:700}button{cursor:pointer}.result-postal{display:block}#results a{display:block;padding:8px 0}</style>
 <script src="./search.js" defer></script>
-</head>
-<body><main>
-<a href="/kyoto/">京都市11区へ戻る</a>
-<h1>京都市中京区の町名マップ</h1>
-<p>京都市中京区の町名を地図で確認し、場所と名前をクイズで練習できます。</p>
-<section aria-labelledby="map-title">
-<h2 id="map-title">全域図とクイズ</h2>
-<nav aria-label="地図の表示単位">
-<a href="/kyoto/nakagyo/map/">町名で見る（506名称）</a>
-<a href="/kyoto/nakagyo/map/?mode=detail">町丁・字の詳細（506名称）</a>
-</nav>
-<p>町名表示では丁目をまとめています。同じ区内で町名が重なる場合は、国勢調査の学区名などを添えています。詳細版では丁目や学区も表示します。</p>
-</section>
-
-<section aria-labelledby="search-title">
-<h2 id="search-title">町名・読み仮名・郵便番号検索</h2>
+<link rel="stylesheet" href="/common/town-home.css"></head>
+<body><main class="wrap"><header><nav class="kussoon-category-nav" aria-label="カテゴリ案内"><a href="/">← Kussoonトップへ</a><a href="/games/">学ぶ・遊ぶ</a><a href="/local/">地域を調べる</a><a href="/kyoto/">京都市に戻る</a></nav><div class="city-hero"><svg viewBox="0 0 600 250" role="img" aria-label="京都市中京区の形と木や花のイラスト"><g transform="translate(108 147) scale(1.55)"><path d="M0 35V-15M0 14L-20-5M0 4L20-13" stroke="#866245" stroke-width="6"/><circle cx="-22" cy="-12" r="21" fill="#568359"/><circle cx="19" cy="-15" r="21" fill="#619451"/><circle cx="0" cy="-34" r="21" fill="#9db858"/><circle cx="0" cy="-9" r="21" fill="#387853"/><circle cx="-18" cy="-30" r="21" fill="#799e53"/><circle cx="18" cy="-35" r="21" fill="#54884d"/></g><g transform="translate(494 133) scale(1.48)"><path d="M-42 28Q-12-10 35-35M-7-6L-24-37M12-18L44 5" stroke="#855839" stroke-width="4" fill="none"/><g transform="translate(-22 -33)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g><g transform="translate(32 -31)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#eaa198"/><circle r="4" fill="#d19844"/></g><g transform="translate(36 0)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g><g transform="translate(-14 5)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#eaa198"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#eaa198"/><circle r="4" fill="#d19844"/></g><g transform="translate(5 -16)"><ellipse cy="-9" rx="7" ry="10" transform="rotate(0)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)" fill="#f1bcbc"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)" fill="#f1bcbc"/><circle r="4" fill="#d19844"/></g></g><svg x="190" y="14" width="220" height="222" viewBox="204.9 308.2 45.599999999999994 30.600000000000023"><path fill="#1c553f" fill-rule="evenodd" d="M216.6,338.8 213.5,338.8 213.4,336.9 213.5,335.7 213.3,335.7 213.3,334.9 213.4,334.5 213.5,334.5 213.4,333.7 213.5,333.7 213.6,332.8 213.3,329.9 213.4,329.9 213.3,329.3 213.3,324.8 213.1,324.8 213.1,324.6 205.0,324.7 204.9,323.2 205.0,322.5 205.1,322.5 205.1,321.0 205.0,319.2 205.1,318.8 205.1,316.9 205.0,316.9 205.1,315.9 206.3,315.9 206.4,309.9 207.7,309.8 207.7,308.4 212.2,308.2 212.2,308.3 212.6,308.3 212.6,308.5 212.8,308.5 212.9,308.4 213.4,308.4 213.2,310.2 213.4,310.6 213.5,312.0 213.5,311.5 215.9,311.7 215.9,312.7 217.1,312.8 217.1,311.4 218.9,311.4 219.5,311.4 219.5,311.2 221.3,311.3 221.3,312.0 222.2,312.2 222.2,312.6 222.4,312.6 222.4,312.9 222.7,312.9 222.6,316.1 222.4,316.1 222.4,316.3 222.1,316.4 222.1,316.6 222.6,316.5 222.6,317.0 223.2,317.0 223.2,317.1 225.3,317.3 225.4,315.7 231.6,316.1 231.6,315.7 231.8,315.7 231.6,315.7 231.6,313.7 232.5,313.6 232.7,314.2 233.3,314.2 233.3,313.8 233.4,313.8 233.6,313.8 233.6,314.0 233.9,314.0 234.1,313.8 234.3,314.2 234.5,314.2 234.5,313.9 235.1,313.9 235.1,313.2 235.6,313.2 235.6,313.5 235.9,313.5 235.9,314.2 236.2,314.2 236.2,313.9 236.4,313.9 236.4,314.2 237.7,314.2 237.8,313.8 238.4,313.8 238.4,314.2 246.2,314.1 246.2,313.8 246.4,313.8 246.6,314.6 246.9,314.6 247.0,314.1 247.2,314.1 247.1,315.1 248.7,315.2 248.7,315.0 250.3,315.0 250.5,326.6 250.4,328.4 249.8,328.4 250.4,328.4 250.3,330.0 249.7,330.0 249.6,329.7 249.3,329.7 249.2,329.3 248.8,329.3 248.8,328.8 248.5,328.8 248.8,328.8 248.7,329.7 248.0,329.8 248.0,329.7 247.9,329.9 247.8,329.6 247.6,329.6 246.7,329.7 246.6,329.9 246.1,329.8 245.8,330.0 245.8,328.6 245.8,330.0 245.8,330.1 245.7,330.1 245.6,329.7 245.1,329.7 245.1,329.5 242.3,329.6 242.3,329.4 242.1,329.4 242.0,329.7 241.7,329.7 241.7,329.5 240.7,329.5 240.3,329.6 240.3,329.8 240.1,329.8 240.0,329.5 239.6,329.5 239.6,329.3 238.2,329.3 238.2,329.2 238.1,329.2 238.0,329.7 237.7,329.7 237.6,329.8 237.4,329.8 237.4,329.7 236.8,329.7 236.6,329.5 236.6,329.6 236.2,329.6 236.1,330.0 235.9,330.0 235.6,329.7 234.9,329.7 234.9,329.8 234.7,329.8 234.7,330.1 234.2,329.9 234.2,329.6 233.9,329.6 233.9,329.2 233.6,329.2 233.5,329.9 232.8,329.9 232.8,329.6 232.7,329.6 232.5,329.8 232.1,329.8 232.2,329.4 232.0,329.4 231.9,330.3 231.5,330.3 231.4,329.7 230.7,329.7 230.6,329.9 230.7,329.7 230.4,329.7 230.1,329.9 229.7,329.7 229.1,329.7 229.1,330.2 227.6,330.2 227.7,330.9 227.4,330.9 227.4,331.6 226.3,331.6 226.4,331.9 226.3,332.3 226.1,332.4 226.3,332.4 226.3,333.0 225.4,333.0 225.4,333.3 227.3,333.2 227.3,334.3 228.0,334.3 228.0,335.8 220.9,335.9 220.9,336.7 219.7,336.7 219.7,335.9 216.7,335.9 216.4,337.1 216.6,337.6 216.6,338.8Z"/></svg></svg></div><h1 class="city-title">京都市中京区</h1><p class="tagline">町を知る。地図で探す。</p><p class="hero-intro">京都市中京区の地図とクイズで、地名と場所を覚えよう。</p><img class="town-strip" width="600" height="70" alt="" src="/common/town-scenery.svg"></header><div class="menu"><section class="section"><h2 id="map-title" class="section-head"><span class="badge">おすすめ</span>まずは地図で確認</h2><a class="card recommended" href="/kyoto/nakagyo/map/"><span class="icon">🗺️</span><span class="text"><strong>全域図とクイズ</strong><small>町名で見る（506名称）</small></span><span class="arrow">›</span></a></section><section class="section"><h2 class="section-head" id="search-title">町名をすぐ検索</h2><div class="town-box">
 <label for="mode">検索範囲</label>
 <select id="mode"><option value="">町名</option><option value="detail">町丁・字の詳細</option></select>
 <label for="query">町名、読み仮名または郵便番号</label>
@@ -47,11 +17,12 @@ footer{font-size:.875rem;line-height:1.6}
 <p role="status" id="search-status"></p>
 <ul id="results"></ul>
 <noscript>町名検索にはJavaScriptが必要です。</noscript>
-</section>
-<footer>
+</div></section><section class="section"><h2 class="section-head">もっと詳しく</h2><a class="card recommended" href="/kyoto/nakagyo/map/?mode=detail"><span class="icon">🔥</span><span class="text"><strong>詳細な地図とクイズ</strong><small>町丁・字の詳細（506名称）</small></span><span class="arrow">›</span></a>
+<p class="note">町名表示では丁目をまとめています。同じ区内で町名が重なる場合は、国勢調査の学区名などを添えています。詳細版では丁目や学区も表示します。</p>
+</section></div><details><summary>表紙イラスト・区域の出典</summary>区域は各市の区別地図（e-Stat「令和2年国勢調査」の境界を加工）をもとにした概略です。木・花・街並みはイメージです。</details><footer>
 <p>郵便番号は<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html">日本郵便の住所の郵便番号データ</a>を照合しています。通り名や番地によって異なる場合があります。</p>
 <p>この地図は学習用です。境界は<a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A">e-Stat「令和2年国勢調査 町丁・字等別境界データ」</a>（京都市中京区）を加工しています。現行の町界を証明するものではありません。</p>
 <p>読み仮名は日本郵便の町域データと<a href="https://dataset.address-br.digital.go.jp/">デジタル庁の町字マスター・位置参照情報</a>をもとにしています。学区名は読みの対象外です。ビルの階層別・事業所個別の郵便番号は対象外です。</p>
 </footer>
-</main></body>
+</main><script defer src="/common/site-footer.js"></script></body>
 </html>
