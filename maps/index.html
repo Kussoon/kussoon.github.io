@@ -8,40 +8,83 @@
 <title>テーマ別マップ｜Kussoon</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(#eaf6fa,#fff);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;color:#163c56}
-main{width:min(960px,100%);margin:auto;padding:20px 14px 40px}
-h1{margin:12px 0 4px;font-size:clamp(26px,4vw,36px)}
-p{margin:5px 0 14px;color:#4d6c7b}
-a{color:#14608c}a:focus-visible{outline:3px solid #e9a33d;outline-offset:3px}
-.top{font-size:14px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px;margin:16px 0}
-.card{border:1px solid #b9d1e0;background:#fff;border-radius:14px;padding:17px;box-shadow:0 3px 8px #134f6d13}
-.card h2{font-size:19px;margin:0 0 7px}
-.card p{font-size:14px;margin:0 0 12px}
-.card a{display:inline-block;min-height:36px;font-weight:750}
-.main-card{border:2px solid #358f9b;background:#f6fffd}
-.more{padding:12px;border-radius:10px;background:#eef6f9;font-size:13px}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+body{background:linear-gradient(180deg,#eaf7ff,#fff);color:#17324a}
+main{max-width:430px;margin:auto;min-height:100dvh;padding:14px 12px 24px}
+.top-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;text-decoration:none;color:#365f8d;background:#fff;border:1px solid #bfdeec;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850;box-shadow:0 2px 7px #1f557315}
+h1{margin:4px 0 2px;text-align:center;font-size:34px;color:#17538e}
+.sub{text-align:center;font-weight:700;color:#557286;margin-bottom:12px}
+a.map{display:block;text-decoration:none;color:#fff;border-radius:16px;padding:17px 16px;font-size:19px;font-weight:900;box-shadow:0 4px 10px #0002}
+a.map small{display:block;font-size:12px;margin-top:4px;font-weight:650}
+
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.maps h2{grid-column:1/-1;font-size:15px;color:#365b73;font-weight:850;margin:8px 2px 0;padding-bottom:5px;border-bottom:1px solid #cfdeeb}
+a.map{background:var(--color);line-height:1.4;text-wrap:balance}
+a.map small{line-height:1.55;text-wrap:pretty}
+a.map:hover{filter:brightness(1.08)}
+a:focus-visible{outline:3px solid #17324a;outline-offset:3px}
+.note{font-size:13px;line-height:1.65;color:#45667b}
+.note a{color:#17538e}
+@media(min-width:700px){main{max-width:960px;padding:20px 20px 32px}}
+@media(max-width:699px){
+ main{max-width:540px}
+ .maps{gap:10px}
+ a.map{font-size:16px;padding:13px 11px}
+}
 </style>
 </head>
 <body>
 <main>
-<a class="top" href="/">← Kussoonトップへ</a>
-<h1>🗺️ テーマ別マップ</h1>
-<p>全国の市区町村から阪神間のお店まで、気になるテーマを選んでください。</p>
-<section class="grid" aria-label="地図一覧">
-<article class="card main-card"><h2>全国市区町村マップ 2026</h2><p>47都道府県・1,905区域。県別色分け、地名検索、役所・役場の情報、選択区域の明滅表示。</p><a href="/maps/national-municipalities.html">全国市区町村マップを開く</a></article>
-<article class="card"><h2>全国ナンバープレートマップ</h2><p>自動車ナンバーの地域名を全国地図で調べられます。</p><a href="/driving/vehicleregistrationplates/region/index.html">ナンバープレートマップを開く</a></article>
-<article class="card"><h2>兵庫県の市区町村</h2><p>兵庫県内の市町村・神戸市の区を学ぶための地図とクイズです。</p><a href="/hyogo/">兵庫県マップを開く</a></article>
-<article class="card"><h2>【非公式】はばタンPay+ 第6弾<br>使える？店舗マップ（兵庫県）</h2><p>兵庫県内の参加店舗を店名・住所で検索し、市区町や業種で絞り込めます。</p><a href="/maps/habatanpay-6.html">店舗マップを開く</a></article>
-<article class="card"><h2>阪神間 お菓子マップ</h2><p>西宮・芦屋・尼崎・宝塚・伊丹のお菓子のお店を地図から探せます。</p><a href="/maps/unified-sweets-map.html">お菓子マップを開く</a></article>
-<article class="card"><h2>阪神間 パン屋マップ</h2><p>阪神間のパン屋を一覧と地図で探せます。</p><a href="/maps/unified-bread-map.html">パン屋マップを開く</a></article>
-<article class="card"><h2>西宮市の早朝パン屋・夜カフェ</h2><p>朝早くから開くパン屋や夜に立ち寄れるカフェを探せます。</p><a href="/nishinomiya/nishinomiya-early-night-map.html">お店を探す</a></article>
-<article class="card"><h2>西宮市の神社・寺院</h2><p>市内の神社やお寺の場所を調べられます。</p><a href="/nishinomiya/jisha/">神社・寺院マップを開く</a></article>
-<article class="card"><h2>西宮市の交差点看板</h2><p>交差点の名前と位置を地図で確認できます。</p><a href="/nishinomiya/nishinomiya-intersections-map.html">交差点看板マップを開く</a></article>
-<article class="card"><h2><a href="/nishinomiya/okome-map.html">【終了】西宮市おこめ券取扱店舗の記録</a></h2><p>2026年9月30日に利用期限を迎えた西宮市のおこめ券の取扱店舗を地図で振り返れます。</p></article>
+<a class="top-back" href="/">← Kussoonトップページへ戻る</a>
+<h1>Kussoon</h1>
+<div class="sub">テーマ別マップ</div>
+<section class="maps" aria-label="地図一覧">
+  <h2>全国・兵庫県</h2>
+  <a class="map" style="--color:#1f70b8" href="/maps/national-municipalities.html">
+    <span aria-hidden="true">🗾</span> 全国市区町村マップ 2026
+    <small>47都道府県・1,905区域。県別色分け、地名検索、役所・役場の情報、選択区域の明滅表示。</small>
+  </a>
+  <a class="map" style="--color:#237a88" href="/driving/vehicleregistrationplates/region/index.html">
+    <span aria-hidden="true">🚗</span> 全国ナンバープレートマップ
+    <small>自動車ナンバーの地域名を全国地図で調べられます。</small>
+  </a>
+  <a class="map" style="--color:#6f5aa8" href="/hyogo/">
+    <span aria-hidden="true">🏯</span> 兵庫県の市区町村
+    <small>兵庫県内の市町村・神戸市の区を学ぶための地図とクイズです。</small>
+  </a>
+  <a class="map" style="--color:#b64430" href="/maps/habatanpay-6.html">
+    <span aria-hidden="true">🛍️</span> はばタンPay+ 第6弾 参加店舗（非公式）
+    <small>兵庫県内の参加店舗を店名・住所で検索し、市区町や業種で絞り込めます。</small>
+  </a>
+  <h2>阪神間のお店</h2>
+  <a class="map" style="--color:#aa4e67" href="/maps/unified-sweets-map.html">
+    <span aria-hidden="true">🍰</span> 阪神間のお菓子マップ
+    <small>西宮・芦屋・尼崎・宝塚・伊丹のお菓子のお店を地図から探せます。</small>
+  </a>
+  <a class="map" style="--color:#945424" href="/maps/unified-bread-map.html">
+    <span aria-hidden="true">🍞</span> 阪神間のパン屋マップ
+    <small>阪神間のパン屋を一覧と地図で探せます。</small>
+  </a>
+  <h2>西宮市</h2>
+  <a class="map" style="--color:#315a45" href="/nishinomiya/nishinomiya-early-night-map.html">
+    <span aria-hidden="true">☕</span> 西宮市の早朝パン屋・夜カフェ
+    <small>朝早くから開くパン屋や夜に立ち寄れるカフェを探せます。</small>
+  </a>
+  <a class="map" style="--color:#7353a2" href="/nishinomiya/jisha/">
+    <span aria-hidden="true">⛩️</span> 西宮市の神社・寺院
+    <small>市内の神社やお寺の場所を調べられます。</small>
+  </a>
+  <a class="map" style="--color:#355b87" href="/nishinomiya/nishinomiya-intersections-map.html">
+    <span aria-hidden="true">🚦</span> 西宮市の交差点看板
+    <small>交差点の名前と位置を地図で確認できます。</small>
+  </a>
+  <a class="map" style="--color:#526875" href="/nishinomiya/okome-map.html">
+    <span aria-hidden="true">🍚</span> 【終了】西宮市おこめ券取扱店舗の記録
+    <small>2026年9月30日に利用期限を迎えた西宮市のおこめ券の取扱店舗を地図で振り返れます。</small>
+  </a>
 </section>
-<p>京都・大阪・兵庫の町名やクイズは<a href="/local/">町名マップ・地域ガイド</a>から探せます。</p>
-<p class="more">全国市区町村マップは広域のデータを読み込むため、表示に時間がかかる場合があります。</p>
+<p class="note">京都・大阪・兵庫の町名やクイズは<a href="/local/">町名マップ・地域ガイド</a>から探せます。</p>
+<p class="note">全国市区町村マップは広域のデータを読み込むため、表示に時間がかかる場合があります。</p>
 </main>
 <script defer src="/common/site-footer.js"></script>
 </body>
