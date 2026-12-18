@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-atlas = (root / 'local/index.html').read_text().split('<div id="frame">')[1].split('</svg>')[0]
+atlas = (root / 'local/index.html').read_text().split('<div id="frame"')[1].split('</svg>')[0]
 links = re.findall(r'<a [^>]*href="(/[^"]+)" aria-label="([^"]+区)">', atlas)
 assert len(links) == 44
 destinations = {name: url for url, name in links}
