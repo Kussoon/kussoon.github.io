@@ -5,7 +5,12 @@ const choices = document.querySelectorAll('#atlas a, .ward-list a');
 function showWard(event) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  const exit = document.querySelector(".map-stage.fullscreen #fullscreen");
+  if (exit) exit.click();
   const url = event.currentTarget.getAttribute('href');
+  const address = new URL(location.href);
+  address.searchParams.set('ward',url.split('/').filter(Boolean).pop());
+  if (address.href !== location.href) history.replaceState(history.state,'',address);
   const area = document.querySelector('#atlas a[aria-label][href="' + url + '"]');
   const name = area.getAttribute('aria-label');
   for (const link of choices) {
@@ -59,3 +64,11 @@ function showWard(event) {
 }
 
 for (const choice of choices) choice.addEventListener('click', showWard);
+
+const requestedWard = new URLSearchParams(location.search).get('ward');
+if (requestedWard) {
+  const match = Array.from(choices).find(link =>
+    link.getAttribute('href').split('/').filter(Boolean).pop() === requestedWard
+  );
+  match?.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
+}

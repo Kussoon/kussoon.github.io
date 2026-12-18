@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 atlas = (root / 'local/index.html').read_text().split('<div id="frame">')[1].split('</svg>')[0]
-links = re.findall(r'<a [^>]*href="(/[^"]+/)" aria-label="([^"]+区)">', atlas)
+links = re.findall(r'<a [^>]*href="(/[^"]+)" aria-label="([^"]+区)">', atlas)
 assert len(links) == 44
 destinations = {name: url for url, name in links}
 links = []
@@ -14,7 +14,7 @@ for city, slug, count in [('神戸市', 'kobe', 9), ('大阪市', 'osaka', 24), 
     wards = re.findall(r'<a href="([^"]+)" aria-label="([^"]+区)">', chart)
     assert len(wards) == count
     for url, ward in wards:
-        assert destinations[city + ward] == f'/{slug}/'
+        assert destinations[city + ward] == f"/{slug}/?ward={url.strip('/').split('/')[-1]}"
         links.append((url, city + ward))
 assert len(dict(links)) == 44
 for url, name in links:
