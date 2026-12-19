@@ -733,6 +733,7 @@ h1{font-size:clamp(16px,5.7vw,32px);line-height:1.38;text-wrap:nowrap}
 </style><body>
 <header><h1>【非公式】はばタンPay+ 第6弾<br>使える？店舗マップ（兵庫県）</h1>
 <div class=release><span>Ver. 1.4.2</span><span>最終更新日　2026年12月18日</span><span>掲載店舗数　16,713件</span></div>
+<p class="release">利用期間：2026年12月23日（水）〜2027年2月28日（日）</p>
 <section class=notice><h2>注意事項（公式より）</h2><p>店舗の状況により、一部の店舗ではご利用いただけない場合がございます。 ご不便をおかけいたしますが、詳細につきましては、各店舗へ直接お問い合わせくださいますようお願い申し上げます。</p>
 <div class="official"><a href="https://habatanpay-plus-hyogo.com" target="_blank" rel="noopener noreferrer">はばタンPay+【公式】</a><a href="https://habatanpay-plus-hyogo.com/store-search/" target="_blank" rel="noopener noreferrer">使える店舗検索【公式】</a></div></section>
 <section class="notice local"><p class="warning">ピンの位置は目安です。実際の店舗所在地と異なる場合があります。</p>
@@ -824,8 +825,10 @@ $('city').onclick=()=>{
 $('closecity').onclick=()=>$('regions').close()
 $('regions').onclick=e=>{if(e.target===$('regions')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('regions').close()}}
 for(const button of areaButtons)button.onclick=()=>{chooseArea(button.dataset.area);$('regions').close();update()}
-function links(r){return (r[10]&&!r[8]?'<a target="_blank" rel="noopener noreferrer" href="'+encodeURI(r[10])+'">参照元 ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+' '+r[2].replace(/^[0-9-]+ /,''))+'">Google マップで確認 ↗</a>'+(r[8]?'<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+(r[8][0]=='n'?'node':'way')+'/'+r[8].slice(1)+'">OSM ↗</a>':'')}
-function info(r){return '<small>'+esc(r[5]+' ／ '+r[1])+'</small><b>'+esc(r[0])+'</b><small>'+esc(r[2])+'</small>'+(r[11]?'<small style="color:#993d00">'+esc(r[11])+'</small>':'')+(r[12]?'<small>元住所　'+esc(r[12])+'</small>':'')}
+// The official umie floor differs from the source address. Keep the source row unchanged.
+function displayAddress(r){return r[0]==='Seria　神戸ハーバーランドｕｍｉｅ店' && r[5]==='神戸市中央区' ? r[2].replace(/サウスモール１F$/,'サウスモールB1F') : r[2]}
+function links(r){return (r[10]&&!r[8]?'<a target="_blank" rel="noopener noreferrer" href="'+encodeURI(r[10])+'">参照元 ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+' '+displayAddress(r).replace(/^[0-9-]+ /,''))+'">Google マップで確認 ↗</a>'+(r[8]?'<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+(r[8][0]=='n'?'node':'way')+'/'+r[8].slice(1)+'">OSM ↗</a>':'')}
+function info(r){return '<small>'+esc(r[5]+' ／ '+r[1])+'</small><b>'+esc(r[0])+'</b><small>'+esc(displayAddress(r))+'</small>'+(r[11]?'<small style="color:#993d00">'+esc(r[11])+'</small>':'')+(r[12]?'<small>元住所　'+esc(r[12])+'</small>':'')}
 let found,scope
 function closeList(){
  $('results').hidden=true
