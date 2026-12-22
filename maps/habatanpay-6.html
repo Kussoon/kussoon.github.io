@@ -825,8 +825,11 @@ $('city').onclick=()=>{
 $('closecity').onclick=()=>$('regions').close()
 $('regions').onclick=e=>{if(e.target===$('regions')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('regions').close()}}
 for(const button of areaButtons)button.onclick=()=>{chooseArea(button.dataset.area);$('regions').close();update()}
-// The official umie floor differs from the source address. Keep the source row unchanged.
-function displayAddress(r){return r[0]==='Seria　神戸ハーバーランドｕｍｉｅ店' && r[5]==='神戸市中央区' ? r[2].replace(/サウスモール１F$/,'サウスモールB1F') : r[2]}
+// Official floor corrections are display-only; keep the source rows unchanged.
+function displayAddress(r){
+ if(r[0]==='エディオン　イオンモール神戸北店' && r[5]==='神戸市北区')return r[2].replace(/イオンモール神戸北1階$/,'イオンモール神戸北3階')
+ return r[0]==='Seria　神戸ハーバーランドｕｍｉｅ店' && r[5]==='神戸市中央区' ? r[2].replace(/サウスモール１F$/,'サウスモールB1F') : r[2]
+}
 function links(r){return (r[10]&&!r[8]?'<a target="_blank" rel="noopener noreferrer" href="'+encodeURI(r[10])+'">参照元 ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+' '+displayAddress(r).replace(/^[0-9-]+ /,''))+'">Google マップで確認 ↗</a>'+(r[8]?'<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+(r[8][0]=='n'?'node':'way')+'/'+r[8].slice(1)+'">OSM ↗</a>':'')}
 function info(r){return '<small>'+esc(r[5]+' ／ '+r[1])+'</small><b>'+esc(r[0])+'</b><small>'+esc(displayAddress(r))+'</small>'+(r[11]?'<small style="color:#993d00">'+esc(r[11])+'</small>':'')+(r[12]?'<small>元住所　'+esc(r[12])+'</small>':'')}
 let found,scope
