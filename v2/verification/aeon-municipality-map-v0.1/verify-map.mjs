@@ -68,18 +68,23 @@ for (const level of ["city", "ward"]) {
 }
 assert.deepEqual([0,1,2,3,5,6,9,10,19,20,49,50,99,100,4613].map(band), [0,1,2,3,3,4,4,5,5,6,6,7,7,8,8]);
 
-const geometry = read("./data/geometry/overview.json");
-const geomTest = read("./data/geometry/validation.json");
+const geometry = read("./data/estat2020/overview.json");
+const geomTest = read("./data/estat2020/validation.json");
+assert.deepEqual(Object.keys(geometry).sort(), Object.keys(index.prefectures).sort());
+for (const [code, area] of Object.entries(index.areas)) {
+  const layer = area.kind === "designatedCity" ? "city" : "ward";
+  assert.equal(Object.hasOwn(geometry[area.pref][layer], code), area.status === "eligible", code);
+}
 for (const mode of ["ward", "city"]) {
   for (const [pref, g] of Object.entries(geometry)) {
-    const detail = read("./data/geometry/" + pref + ".json");
+    const detail = read("./data/estat2020/" + pref + ".json");
     assert.deepEqual(Object.keys(detail[mode]), Object.keys(g[mode]));
     for (const feature of Object.values(detail[mode])) assert(/^M.*Z$/.test(feature[0]));
     assert(geomTest.prefectures[pref].detail.mergeFallback.length === 0);
     if (Object.keys(g.city).length) assert(g.cityBorders.length < g.wardBorders.length);
   }
 }
-assert.equal(Object.values(geometry).reduce((sum,g) => sum + Object.keys(g.ward).length,0), 1905);
+assert.equal(Object.values(geometry).reduce((sum,g) => sum + Object.keys(g.ward).length,0), 1892);
 assert.equal(Object.values(geometry).reduce((sum,g) => sum + Object.keys(g.city).length,0), 20);
 assert(geometry["27"].ward["27362"][2] >= 2, "Tajiri enclave");
 assert(geometry["13"].ward["13364"][2] >= 1, "Kozushima");

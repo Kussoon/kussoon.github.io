@@ -159,7 +159,7 @@ async function enhance(pref) {
   if (!pref || renderedDetail === pref) return;
   $("map-status").textContent = index.prefectures[pref] + "の詳細を読み込み中";
   try {
-    const g = await cacheRead(geometryCache, pref, `geometry/${pref}.json`);
+    const g = await cacheRead(geometryCache, pref, `estat2020/${pref}.json`);
     if (ticket !== geometryTicket) return;
     renderedDetail = pref;
     selectedGeometry = g;
@@ -190,7 +190,7 @@ function findArea(code, {focus = false, scope = false, scroll = false} = {}) {
   if (focus) {
     const g = renderedDetail === area.pref ? selectedGeometry : overview[area.pref];
     const record = pathRecord(g, code);
-    if (record) fitBox(record[1], true);
+    if (record) fitBox(record[1], true); else fitPrefecture(area.pref);
   }
   void enhance(area.pref);
   if (scroll) $("map-heading").scrollIntoView({block: "start"});
@@ -332,7 +332,7 @@ function renderDetail() {
   }
   const area = index.areas[state.area];
   const count = statistics.filtered.get(state.area) || 0;
-  const reason = area.status === "eligible" ? "" : (area.status === "unconfirmed" ? "未確認 · " : "対象外 · ") + area.reason;
+  const reason = area.status === "eligible" ? "" : (area.status === "unconfirmed" ? "未確認 · " : "対象外 · ") + "対応する境界なし（集計外）";
   $("detail-title").textContent = area.name;
   $("detail-pref").textContent = index.prefectures[area.pref] + "　" + state.area;
   const status = $("detail-status");
@@ -628,7 +628,7 @@ function attachControls() {
 
 async function start() {
   try {
-    [index, overview] = await Promise.all([readData("index.json"), readData("geometry/overview.json")]);
+    [index, overview] = await Promise.all([readData("index.json"), readData("estat2020/overview.json")]);
     viewport = window.KussoonV2MapViewport.init({
       svg: $("map"), width: W, height: H, minZoom: 1, maxZoom: 55,
       onZoomChange(zoom) {

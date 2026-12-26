@@ -36,15 +36,16 @@ def test(page, engine, profile, theme, base, screenshot_dir):
     count(page, 4613)
     assert page.locator("meta[name=robots]").get_attribute("content") == "noindex,nofollow"
     assert all("/stores/" not in u for u in requests)
-    assert sum("/geometry/" in u for u in requests) == 1
+    assert sum("/estat2020/" in u for u in requests) == 1
     assert page.locator("#prefecture option").nth(1).get_attribute("value") == "01"
     expect(shape(page, "14100")).to_have_attribute("data-count", "286")
     expect(shape(page, "14100")).to_have_attribute("data-band", "8")
     expect(shape(page, "13111")).to_have_attribute("data-band", "7")
     expect(shape(page, "13364")).to_have_attribute("data-band", "0")
-    expect(shape(page, "13000")).to_have_class("region boundary-unconfirmed")
-    expect(shape(page, "01695")).to_have_class("region boundary-out_of_scope")
-    assert shape(page, "13000").get_attribute("data-band") is None
+    expect(shape(page, "13000")).to_have_count(0)
+    expect(shape(page, "01695")).to_have_count(0)
+    expect(page.locator("#unconfirmed-count")).to_have_text("7")
+    expect(page.locator("#excluded-count")).to_have_text("6")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert page.locator("#back-top").is_hidden()
     if screenshot_dir:
@@ -101,7 +102,7 @@ def test(page, engine, profile, theme, base, screenshot_dir):
     search(page, "13111")
     expect(page.locator("#detail-title")).to_have_text("大田区")
     expect(page.locator("#map-status")).to_be_hidden()
-    assert sum("/geometry/13.json" in u for u in requests) == 1
+    assert sum("/estat2020/13.json" in u for u in requests) == 1
     assert all("/stores/" not in u for u in requests)
     close = page.get_by_role("button", name="吹き出しを閉じる")
     close.click()

@@ -22,7 +22,7 @@
     <header class="intro">
       <h1>全国<span>イオン系列スーパー</span>分布図</h1>
       <p>全国のイオン系列スーパーを市区町村ごとに集計し、店舗数や屋号、運営会社の地域的な分布を地図で確認できます。<br class="desktop-break">個々の店舗の位置を示す地図ではありません。</p>
-      <div class="dates"><span>店舗 <time datetime="2026-11-23">2026年11月23日</time>時点</span><span>行政区域 <time datetime="2026-01-01">2026年1月1日</time>時点</span></div>
+      <div class="dates"><span>店舗 <time datetime="2026-11-23">2026年11月23日</time>時点</span><span>境界 2020年国勢調査（浜松市は再編対応）</span></div>
     </header>
 
     <section class="workbench" aria-label="地図と絞り込み">
@@ -86,16 +86,17 @@
           </div>
           <p id="map-status" class="map-status" role="status">全国地図を読み込み中</p>
           <div id="map-popup" class="map-popup" hidden></div>
-          <a class="map-credit" href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" rel="nofollow">国土数値情報 N03 © 国土交通省・Kussoon加工</a>
+          <a class="map-credit" href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A" rel="nofollow">総務省統計局 e-Stat 2020・Kussoon加工</a>
         </div>
         <aside class="map-side" aria-label="凡例と区域数">
           <section class="legend">
             <h2>店舗数の凡例</h2>
             <ol id="legend" aria-label="店舗数の階級"></ol>
             <div class="exception-legend">
-              <div><i class="swatch unconfirmed"></i> 未確認 <strong id="unconfirmed-count">7</strong></div>
-              <div><i class="swatch out-of-scope"></i> 対象外 <strong id="excluded-count">6</strong></div>
+              <div>未確認 <strong id="unconfirmed-count">7</strong></div>
+              <div>対象外 <strong id="excluded-count">6</strong></div>
             </div>
+            <small>未確認・対象外は境界表示・集計なし</small>
           </section>
           <section class="coverage">
             <h2>店舗がある区域</h2>
@@ -132,8 +133,9 @@
       <div id="rankings"></div>
     </section>
     <footer class="sources">
-      <p>行政区域は国土交通省「国土数値情報 行政区域データ（N03、2026年1月1日時点）」をもとにKussoonが加工しました。表示用に簡略化した境界です。</p>
-      <p><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" rel="nofollow">行政区域データ</a> <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="nofollow">CC BY 4.0</a> <a href="./data-sources.md" rel="nofollow">出典と利用条件</a> <a href="https://github.com/Kussoon/kussoon.github.io/pull/769" rel="nofollow">店舗データの確認報告</a></p>
+      <p>総務省統計局「令和2年国勢調査 小地域境界データ（町丁・字等別）」（e-Stat）を基に、Kussoonが市区町村単位への結合、簡略化、形式変換及び色分けを行い作成しました。</p>
+      <p>本地図は店舗の分布傾向を表示するためのものであり、現在の行政区域や土地の境界を証明するものではありません。浜松市は2024年の区再編に合わせて町別に再集計しています。店舗情報はKussoon全国統合マスター Ver.1.3.3とPR #769に基づきます。</p>
+      <p><a href="https://www.e-stat.go.jp/gis/statmap-search?page=1&amp;type=2&amp;aggregateUnit=A" rel="nofollow">小地域境界データ</a> <a href="https://www.e-stat.go.jp/terms-of-use" rel="nofollow">e-Stat利用規約</a> <a href="./data-sources.md" rel="nofollow">出典と利用条件</a> <a href="https://github.com/Kussoon/kussoon.github.io/pull/769" rel="nofollow">店舗データの確認報告</a></p>
     </footer>
   </main>
   <a class="back-top" id="back-top" href="#page-top" hidden>↑ <span>一番上へ</span></a>

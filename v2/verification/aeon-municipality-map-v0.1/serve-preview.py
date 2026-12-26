@@ -56,7 +56,7 @@ def main():
     parser.add_argument("--port", type=int, default=3000)
     parser.add_argument("--bind", default="127.0.0.1")
     args = parser.parse_args()
-    if not (HERE / "data/geometry/overview.json").is_file():
+    if not (HERE / "data/estat2020/overview.json").is_file():
         raise SystemExit("Run prepare-geometry.py before serving the map.")
     with ThreadingHTTPServer((args.bind, args.port), PreviewHandler) as server:
         print(f"http://{args.bind}:{args.port}{PREVIEW_PATH}", flush=True)

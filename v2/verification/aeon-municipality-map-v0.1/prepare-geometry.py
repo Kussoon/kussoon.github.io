@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Derive display paths from the existing 2026 TopoJSON, keeping national and prefecture layers separate."""
+"""Build screen paths only from Census 2020 small area shapefiles."""
 import argparse
 from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
-import re
+import hashlib, subprocess, tempfile, zipfile
+from concurrent.futures import ProcessPoolExecutor
 
 HERE = Path(__file__).resolve().parent
 PAINT = (980, 660)
@@ -217,41 +218,71 @@ def area_paths(regions, full_arcs, parents, detail):
             "bounds": bounds([a[1] for a in ward.values()])}, report
 
 
+# Code changes operate on attributes before any small area is dissolved.
+RECODE = """
+code=PREF+CITY,
+code=code==='22135' ?
+ (/^(三幸町|三方原町|初生町|大原町|東三方町|根洗町|豊岡町)$/.test(S_NAME) ? '22138':'22139') :
+ /^2213[1-4]$/.test(code) ? '22138' :
+ code==='22136' ? '22139' : code==='22137' ? '22140' : code
+"""
+
+
+def build(pref, cache, digest):
+    archive = cache / (pref + ".zip")
+    if not archive.exists():
+        url = ("https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020"
+               f"&code={pref}&coordSys=1&format=shape&downloadType=5&datum=2011")
+        subprocess.run(["curl", "-fLsS", "--retry", "3", url, "-o", str(archive)], check=True)
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Unexpected e-Stat archive {pref}")
+    with tempfile.TemporaryDirectory() as temp:
+        base = "r2ka" + pref
+        with zipfile.ZipFile(archive) as z:
+            for ext in (".shp", ".shx", ".dbf", ".prj"):
+                z.extract(base + ext, temp)
+        target = Path(temp) / "estat.json"
+        subprocess.run(["mapshaper", str(Path(temp) / (base + ".shp")), "encoding=cp932",
+                        "-each", RECODE, "-filter", "code!=='13199'", "-dissolve", "code",
+                        "-o", "format=topojson", "no-quantization", str(target)], check=True)
+        topo = load(target)
+    data = load(HERE / "data/index.json")
+    parents = {k: a["parent"] for k,a in data["areas"].items() if a["parent"]}
+    expected = {k for k,a in data["areas"].items() if a["pref"] == pref
+                and a["kind"] != "designatedCity" and a["status"] == "eligible"}
+    regions = {}
+    for shape in topo["objects"][base]["geometries"]:
+        code = shape["properties"]["code"]
+        if code in regions or shape["type"] not in ("Polygon", "MultiPolygon"):
+            raise ValueError(code)
+        regions[code] = [shape["arcs"]] if shape["type"] == "Polygon" else shape["arcs"]
+    if regions.keys() != expected:
+        raise ValueError(sorted(expected ^ regions.keys()))
+    arcs = decode(topo)
+    overview, national = area_paths(regions, arcs, parents, False)
+    detail, district = area_paths(regions, arcs, parents, True)
+    return overview, detail, {"archive": archive.name, "wardCodes": len(regions),
+                              "national": national, "detail": district}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=HERE.parents[2])
-    parser.add_argument("--data", type=Path, default=HERE / "data")
+    parser.add_argument("cache", type=Path)
     args = parser.parse_args()
-    data = load(args.data / "index.json")
-    parents = {code: a["parent"] for code, a in data["areas"].items() if a["parent"]}
-    root = args.repo / "v2/data/national/2026-common"
-    manifest = load(root / "national-2026-pilot/manifest.json")
-    source = (args.repo / "maps/national-municipalities.html").read_text(encoding="utf-8")
-    configured = re.search(r"sharedTrialPrefectures=new Set\(\[(.*?)\]\)", source)
-    shared = set(re.findall(r"'([0-9]{2})'", configured[1]))
+    args.cache.mkdir(parents=True, exist_ok=True)
+    hashes = {name[:2]: sha for sha,name in
+              (line.split() for line in (HERE / "estat.sha256").read_text().splitlines())}
+    out = HERE / "data/estat2020"
     overview, reports = {}, {}
-    for entry in manifest["entries"]:
-        pref = entry["pref"]
-        source = args.repo / "v2/data/national/2026-shared-preview" / f"{pref}.topojson" if pref in shared else root / entry["source"]
-        topo = load(source)
-        regions = {}
-        for shape in topo["objects"]["municipalities"]["geometries"]:
-            code = shape["properties"]["N03_007"]
-            if code in regions or code[:2] != pref:
-                raise ValueError(f"Repeated or misfiled map code {code}")
-            regions[code] = [shape["arcs"]] if shape["type"] == "Polygon" else shape["arcs"]
-        expected = {code for code, a in data["areas"].items() if a["pref"] == pref and a["kind"] != "designatedCity"}
-        if set(regions) != expected:
-            raise ValueError(f"Wrong maps vs. index code set for {pref}: {sorted(regions.keys() ^ expected)}")
-        arcs = decode(topo)
-        overview[pref], national = area_paths(regions, arcs, parents, False)
-        detail, district = area_paths(regions, arcs, parents, True)
-        save(args.data / "geometry" / f"{pref}.json", detail)
-        reports[pref] = {"source": source.relative_to(args.repo).as_posix(), "wardCodes": len(regions),
-                         "cityParents": len(detail["city"]), "national": national, "detail": district}
-        print(pref, flush=True)
-    save(args.data / "geometry" / "overview.json", overview)
-    save(args.data / "geometry" / "validation.json", {"prefectures": reports, "viewBox": PAINT})
+    with ProcessPoolExecutor(3) as pool:
+        tasks = {pref: pool.submit(build, pref, args.cache, hashes[pref])
+                 for pref in sorted(load(HERE / "data/index.json")["prefectures"])}
+        for pref, task in tasks.items():
+            overview[pref], detail, reports[pref] = task.result()
+            save(out / (pref + ".json"), detail)
+            print(pref, flush=True)
+    save(out / "overview.json", overview)
+    save(out / "validation.json", {"prefectures": reports, "viewBox": PAINT})
 
 
 if __name__ == "__main__":

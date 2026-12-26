@@ -194,3 +194,6 @@ button.rank-name { appearance:none; padding:4px 0; background:transparent; borde
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
 }
+.exception-legend > div {grid-template-columns: minmax(0,1fr) auto}
+.exception-legend {grid-template-columns: repeat(2,minmax(0,1fr)); column-gap:12px}
+.legend small {display:block; color:var(--muted); font-size:11px}
