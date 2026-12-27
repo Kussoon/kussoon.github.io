@@ -62,6 +62,9 @@ function startWordFlow(items){
  // Two full-width character advances of the larger neighboring word,
  // with a small allowance for subpixel rounding.
  const gap=(a,b)=>2*Math.max(a,b)+2;
+ function place(w){
+  w.word.style.transform='translate3d('+w.x+'px,0,0)';
+ }
  function createWord(lane,seedRight=null,size=fontSize(lane)){
   if(layer.childElementCount>=cap()||!names.length)return null;
   const name=nextName();
@@ -70,20 +73,15 @@ function startWordFlow(items){
   word.style.top=(lane.center-size*1.1/2)+'px';
   word.style.fontSize=size+'px';
   word.style.opacity=(.40+Math.random()*.35).toFixed(2);
-  // Measure the actual rendered text before starting the animation.
   word.style.animationName='none';
+  word.style.left='0px';
   layer.append(word);
-  const wordWidth=Math.ceil(word.getBoundingClientRect().width);
-  const distance=width+wordWidth;
-  const duration=distance/lane.speed;
-  const x=seedRight===null?width:seedRight-wordWidth;
-  word.style.setProperty('--flow-distance',distance+'px');
-  word.style.animationDuration=duration+'s';
-  word.style.animationDelay=-(width-x)/lane.speed+'s';
-  if(seedRight===null)word.style.animationName='word-flow-left';
+  const w={word,size,width:Math.ceil(word.getBoundingClientRect().width),x:0};
+  w.x=seedRight===null?width:seedRight-w.width;
+  place(w);
   pending.set(word,name);
-  word.addEventListener('animationend',()=>{returnUnseen(word);word.remove();},{once:true});
-  return {word,x,size};
+  if(seedRight===null)lane.words.push(w);else lane.words.unshift(w);
+  return w;
  }
  function seedLanes(){
   width=layer.clientWidth;height=layer.clientHeight;
@@ -91,49 +89,63 @@ function startWordFlow(items){
   const nominal=compact.matches?58:80;
   const count=Math.max(1,Math.floor(height/nominal));
   const laneHeight=height/count;
-  // Each lane has its own constant pixel speed. Different word lengths
-  // change traversal time, not speed, so a following word cannot catch up.
   lanes=Array.from({length:count},(_,i)=>({
    height:laneHeight,center:(i+.5)*laneHeight,
    speed:(width+(compact.matches?115:180))/(10+Math.random()*15)*3,
-   last:null,lastSize:0,seedRight:width-Math.random()*Math.min(width*.3,180)
+   words:[],seedRight:width-Math.random()*Math.min(width*.3,180)
   }));
   for(const lane of lanes){lane.seedSize=fontSize(lane);lane.nextSize=fontSize(lane);}
-  // Fill lanes in rounds to distribute the initial words across the screen.
   for(let i=0;i<cap()&&lanes.some(l=>l.seedRight>0);i++){
    for(const lane of lanes){
     if(lane.seedRight<=0||layer.childElementCount>=cap())continue;
     const created=createWord(lane,lane.seedRight,lane.seedSize);
     if(!created)continue;
-    if(!lane.last){lane.last=created.word;lane.lastSize=created.size;}
     lane.seedSize=fontSize(lane);
     lane.seedRight=created.x-gap(created.size,lane.seedSize);
    }
   }
-  // Start all seeded words in a single style update so synchronous width
-  // measurements cannot stagger their animation clocks.
-  for(const word of layer.children)word.style.animationName='word-flow-left';
  }
+ let lastFrame=null,lastSpawn=0;
  function stop(checkVisible=true){
   active=false;
-  if(timer!==null){clearTimeout(timer);timer=null;}
-  // Keep already displayed names consumed. Requeue only those not yet visible.
+  if(timer!==null){cancelAnimationFrame(timer);timer=null;}
   if(checkVisible)recordVisible();
   for(const word of [...pending.keys()])returnUnseen(word);
   layer.replaceChildren();
-  lanes=[];
+  lanes=[];lastFrame=null;lastSpawn=0;
  }
- function loop(){
+ function loop(now){
   if(!active)return;
+  // One clock per frame for every word. A slow frame cannot skip a name.
+  const dt=lastFrame===null?0:Math.min(.1,Math.max(0,(now-lastFrame)/1000));
+  lastFrame=now;
+  // Read widths before position updates; guard against font changes, too.
+  for(const lane of lanes)for(const w of lane.words)w.width=Math.ceil(w.word.getBoundingClientRect().width);
+  for(const lane of lanes){
+   let prev=null;
+   for(const w of lane.words){
+    w.x-=lane.speed*dt;
+    if(prev)w.x=Math.max(w.x,prev.x+prev.width+gap(prev.size,w.size));
+    place(w);
+    prev=w;
+   }
+  }
   recordVisible();
   for(const lane of lanes){
-   if(layer.childElementCount>=cap())break;
-   // Check the actual trailing edge; a new word may enter only with a gap.
-   if(lane.last?.isConnected&&lane.last.getBoundingClientRect().right>width-gap(lane.lastSize,lane.nextSize))continue;
-   const created=createWord(lane,null,lane.nextSize);
-   if(created){lane.last=created.word;lane.lastSize=created.size;lane.nextSize=fontSize(lane);}
+   while(lane.words.length&&lane.words[0].x+lane.words[0].width<=0){
+    const w=lane.words.shift();returnUnseen(w.word);w.word.remove();
+   }
   }
-  timer=setTimeout(loop,60);
+  if(now-lastSpawn>=60){
+   lastSpawn=now;
+   for(const lane of lanes){
+    if(layer.childElementCount>=cap())break;
+    const last=lane.words.at(-1);
+    if(last&&last.x+last.width>width-gap(last.size,lane.nextSize))continue;
+    if(createWord(lane,null,lane.nextSize))lane.nextSize=fontSize(lane);
+   }
+  }
+  timer=requestAnimationFrame(loop);
  }
  function update(){
   const available=names.length>0&&!reduced.matches;
@@ -145,8 +157,7 @@ function startWordFlow(items){
   active=true;
   seedLanes();
   recordVisible();
-  // Let initial animation positions settle before checking the trailing edge.
-  timer=setTimeout(loop,60);
+  timer=requestAnimationFrame(loop);
  }
  function resize(){
   if(!active||width===layer.clientWidth&&height===layer.clientHeight)return;
