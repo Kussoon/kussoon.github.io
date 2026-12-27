@@ -80,7 +80,7 @@ function startWordFlow(items){
   word.style.setProperty('--flow-distance',distance+'px');
   word.style.animationDuration=duration+'s';
   word.style.animationDelay=-(width-x)/lane.speed+'s';
-  word.style.animationName='word-flow-left';
+  if(seedRight===null)word.style.animationName='word-flow-left';
   pending.set(word,name);
   word.addEventListener('animationend',()=>{returnUnseen(word);word.remove();},{once:true});
   return {word,x,size};
@@ -110,6 +110,9 @@ function startWordFlow(items){
     lane.seedRight=created.x-gap(created.size,lane.seedSize);
    }
   }
+  // Start all seeded words in a single style update so synchronous width
+  // measurements cannot stagger their animation clocks.
+  for(const word of layer.children)word.style.animationName='word-flow-left';
  }
  function stop(checkVisible=true){
   active=false;
