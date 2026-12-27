@@ -8,3 +8,8 @@
 
 # User-authorized public approved workbook (2026-12-01).
 !/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx
+
+# Keep Aeon research and address evidence outside the public site.
+/v2/verification/aeon-*/
+/v2/verification/jageocoder-*/
+/aeon-national-master-*.xlsx
