@@ -27,7 +27,7 @@ $('random').addEventListener('click',()=>{if(!ready||!filtered.length)return;con
 function openHash(){const id=new URLSearchParams(location.hash.slice(1)).get('item');if(!id)return;const e=entries.find(x=>x.id===id);if(!e)return;clearFilters();$('references').checked=Boolean(e.reference);selectedId=id;render();}
 // Background animation based on the user-provided flowing words sample.
 function backgroundNames(items){
- return [...new Set(items.filter(e=>!e.reference&&/社名|会社名|企業名|ブランド|商標/.test(e.kind)).map(e=>e.name).filter(Boolean))];
+ return [...new Set(items.filter(e=>!e.reference).map(e=>e.name).filter(Boolean))];
 }
 function startWordFlow(items){
  const layer=$('word-flow'),toggle=$('flow-toggle');
@@ -35,20 +35,36 @@ function startWordFlow(items){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const compact=window.matchMedia('(max-width: 600px)');
  let timer=null,active=false,paused=false;
- let order=[],index=0,lanes=[],width=0,height=0;
+ let order=[],lanes=[],width=0,height=0;
+ // The shuffled deck is consumed without replacement. Pending words have
+ // been assigned a lane but have not yet entered the visible viewport.
+ const pending=new Map();
  function nextName(){
-  if(index>=order.length){
+  if(!order.length){
+   // Finish the current round (including off-screen words) before reshuffling.
+   if(layer.childElementCount||pending.size)return null;
    order=names.slice();
    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-   index=0;
   }
-  return order[index++];
+  return order.pop()??null;
+ }
+ function recordVisible(){
+  if(document.hidden||reduced.matches)return;
+  for(const [word] of pending){
+   const rect=word.getBoundingClientRect();
+   if(rect.left<width&&rect.right>0&&rect.top<height&&rect.bottom>0)pending.delete(word);
+  }
+ }
+ function returnUnseen(word){
+  if(pending.has(word)){order.push(pending.get(word));pending.delete(word);}
  }
  const cap=()=>compact.matches?35:65;
  const gap=()=>compact.matches?18:24;
  function createWord(lane,seedRight=null){
   if(layer.childElementCount>=cap()||!names.length)return null;
-  const word=el('span','flow-word',nextName());
+  const name=nextName();
+  if(name===null)return null;
+  const word=el('span','flow-word',name);
   const size=Math.min(lane.height/1.2,compact.matches?20+Math.random()*32:24+Math.random()*48);
   word.style.top=(lane.center-size*1.1/2)+'px';
   word.style.fontSize=size+'px';
@@ -64,7 +80,8 @@ function startWordFlow(items){
   word.style.animationDuration=duration+'s';
   word.style.animationDelay=-(width-x)/lane.speed+'s';
   word.style.animationName='word-flow-left';
-  word.addEventListener('animationend',()=>word.remove(),{once:true});
+  pending.set(word,name);
+  word.addEventListener('animationend',()=>{returnUnseen(word);word.remove();},{once:true});
   return {word,x};
  }
  function seedLanes(){
@@ -91,14 +108,18 @@ function startWordFlow(items){
    }
   }
  }
- function stop(){
+ function stop(checkVisible=true){
   active=false;
   if(timer!==null){clearTimeout(timer);timer=null;}
+  // Keep already displayed names consumed. Requeue only those not yet visible.
+  if(checkVisible)recordVisible();
+  for(const word of [...pending.keys()])returnUnseen(word);
   layer.replaceChildren();
   lanes=[];
  }
  function loop(){
   if(!active)return;
+  recordVisible();
   for(const lane of lanes){
    if(layer.childElementCount>=cap())break;
    // Check the actual trailing edge; a new word may enter only with a gap.
@@ -117,12 +138,14 @@ function startWordFlow(items){
   if(active)return;
   active=true;
   seedLanes();
+  recordVisible();
   // Let initial animation positions settle before checking the trailing edge.
   timer=setTimeout(loop,60);
  }
  function resize(){
   if(!active||width===layer.clientWidth&&height===layer.clientHeight)return;
-  stop();update();
+  // Geometry has already changed; trust the last visible check, not the new viewport.
+  stop(false);update();
  }
  toggle.addEventListener('click',()=>{paused=!paused;update();});
  if(reduced.addEventListener)reduced.addEventListener('change',update);
