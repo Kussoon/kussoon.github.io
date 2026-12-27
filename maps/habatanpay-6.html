@@ -734,9 +734,35 @@ h1{font-size:clamp(16px,5.7vw,32px);line-height:1.38;text-wrap:nowrap}
 @media screen and (prefers-reduced-motion:no-preference){
  .notice.local .warning{animation:pinWarningBlink 1s step-end infinite}
 }
+
+#mapStory{max-width:48em;margin:12px 0 0;line-height:1.8;white-space:pre-line}
+#mapStory.folded{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:3.6em}
+#storyToggle{border:0;background:none;color:var(--accent);padding:0 8px 0 0}
+#storyToggle:after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 10px}
+#storyToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
 </style><body>
 <header><h1>【非公式】はばタンPay+ 第6弾<br>使える？店舗マップ（兵庫県）</h1>
-<div class=release><span>Ver. 1.4.10</span><span>最終更新日　2026年12月27日</span><span>掲載店舗数　16,897件</span></div>
+<p id="mapStory">前回の第5弾の時に、使える店舗を広く探そうとしても、リストだけではなかなか分かりにくいなと思っていました。
+その後、自分のサイトを持つようになり、地図を作る方法もある程度分かってきたところで、今回の第6弾のタイミングが来たので、意を決して作りました。
+住所の位置にピン(印)を立てるのにここまでたくさん試行錯誤してきました。何十時間もかけて調べたのに、ボツにせざるを得なかった地図もあります。
+その苦労が実を結んだ、かどうかは分かりませんが、何とかお役に立てるレベルにはなったのかなと思います。
+1万6千件以上の地点で、住所の位置にピンがきちんと立っているか全て確認することはできていません。
+「だいたいこの辺りの○○というお店で使えるかもしれない」ぐらいにお考えください。</p>
+<button type="button" id="storyToggle" aria-expanded="false" aria-controls="mapStory" hidden>続きを読む</button>
+<script>
+{
+ const story=document.getElementById('mapStory'), toggle=document.getElementById('storyToggle')
+ story.classList.add('folded')
+ toggle.hidden=false
+ toggle.onclick=()=>{
+  const folded=story.classList.toggle('folded')
+  toggle.setAttribute('aria-expanded',String(!folded))
+  toggle.textContent=folded?'続きを読む':'閉じる'
+  if(story.getBoundingClientRect().top<0)story.scrollIntoView({block:'start'})
+ }
+}
+</script>
+<div class=release><span>Ver. 1.4.11</span><span>最終更新日　2026年12月27日</span><span>掲載店舗数　16,897件</span></div>
 <p class="release">利用期間：2026年12月23日（水）〜2027年2月28日（日）</p>
 <section class=notice><h2>注意事項（公式より）</h2><p>店舗の状況により、一部の店舗ではご利用いただけない場合がございます。 ご不便をおかけいたしますが、詳細につきましては、各店舗へ直接お問い合わせくださいますようお願い申し上げます。</p>
 <div class="official"><a href="https://habatanpay-plus-hyogo.com" target="_blank" rel="noopener noreferrer">はばタンPay+【公式】</a><a href="https://habatanpay-plus-hyogo.com/store-search/" target="_blank" rel="noopener noreferrer">使える店舗検索【公式】</a></div></section>
