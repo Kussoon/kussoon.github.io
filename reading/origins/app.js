@@ -5,17 +5,16 @@ const rows=['すべて','あ','か','さ','た','な','は','ま','や','ら','�
 const groups=['あいうえおぁぃぅぇぉ','かきくけこがぎぐげご','さしすせそざじずぜぞ','たちつてとだぢづでどっ','なにぬねの','はひふへほばびぶべぼぱぴぷぺぽ','まみむめも','やゆよゃゅょ','らりるれろ','わをん'];
 const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・･‐–—-]/g,'');
 const kanaOf=s=>{const c=normalize(s)[0];const n=c?groups.findIndex(g=>g.includes(c)):-1;return n<0?'その他':rows[n+1]};
-const num=s=>Number(String(s).match(/第(\d+)集/)?.[1]||0);
 let entries=[],filtered=[],page=1,kana='すべて',selectedId='',ready=false;
 function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
 function populate(select,key){const counts=new Map();for(const e of entries)counts.set(e[key],(counts.get(e[key])||0)+1);for(const [value,count] of [...counts].sort((a,b)=>collator.compare(a[0],b[0]))){const option=el('option','',value+'（'+count+'）');option.value=value;select.append(option);}}
 function selectKana(value){kana=value;for(const b of $('kana').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.kana===kana));}
 for(const value of rows){const b=el('button','',value);b.type='button';b.dataset.kana=value;b.setAttribute('aria-pressed',String(value===kana));b.addEventListener('click',()=>{selectKana(value);resetPage()});$('kana').append(b);}
 function candidate(e,tokens){const hay=$('fulltext').checked?e.search+' '+e.full:e.search;return tokens.every(t=>hay.includes(t));}
-function filter(){const tokens=$('query').value.trim().split(/[\s　]+/).map(normalize).filter(Boolean);filtered=entries.filter(e=>(!e.reference||$('references').checked)&&(!$('industry').value||e.industry===$('industry').value)&&(!$('kind').value||e.kind===$('kind').value)&&(kana==='すべて'||e.kana===kana)&&candidate(e,tokens));filtered.sort($('sort').value==='recent'?(a,b)=>num(b.volume)-num(a.volume)||collator.compare(a.yomi||a.name,b.yomi||b.name):(a,b)=>collator.compare(a.yomi||a.name,b.yomi||b.name));if(selectedId&&!filtered.some(e=>e.id===selectedId))selectedId='';}
+function filter(){const tokens=$('query').value.trim().split(/[\s　]+/).map(normalize).filter(Boolean);filtered=entries.filter(e=>(!e.reference||$('references').checked)&&(!$('industry').value||e.industry===$('industry').value)&&(!$('kind').value||e.kind===$('kind').value)&&(kana==='すべて'||e.kana===kana)&&candidate(e,tokens));filtered.sort($('sort').value==='recent'?(a,b)=>b.sortOrder-a.sortOrder||collator.compare(a.yomi||a.name,b.yomi||b.name):(a,b)=>collator.compare(a.yomi||a.name,b.yomi||b.name));if(selectedId&&!filtered.some(e=>e.id===selectedId))selectedId='';}
 function safeLink(url,text){try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return null;const a=el('a','',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 function entryCard(e){const card=el('article','entry'+(e.reference?' reference':''));card.id=e.id;const top=el('div','entry-top'),heading=el('div');if(e.yomi)heading.append(el('p','yomi',e.yomi));heading.append(el('h3','entry-title',e.name));top.append(heading);const pin=el('button','pin','個別リンク');pin.type='button';pin.setAttribute('aria-label',e.name+'の個別リンク');pin.addEventListener('click',()=>{const url=new URL(location.href);url.hash='item='+encodeURIComponent(e.id);try{history.replaceState(null,'',url)}catch{};navigator.clipboard?.writeText(url.href).then(()=>{pin.textContent='コピー済み';setTimeout(()=>pin.textContent='個別リンク',1600)}).catch(()=>{pin.textContent='URLを更新しました'});if(!navigator.clipboard)pin.textContent='URLを更新しました'});top.append(pin);card.append(top);
-const meta=el('div','meta');for(const x of [e.industry,e.kind,e.volume])if(x)meta.append(el('span','',x));if(e.reference)meta.append(el('span','reference-label','参考・命名理由未確認'));card.append(meta,el('p','body',e.body));const details=el('details');details.append(el('summary','','出典・確認範囲'));if(e.source)details.append(el('p','',e.source));if(e.evidence)details.append(el('p','','根拠：'+e.evidence));if(e.scope)details.append(el('p','','確認範囲：'+e.scope));if(e.urls.length){const ul=el('ul');e.urls.forEach((u,i)=>{const l=safeLink(u,i===0?'主出典を開く':'補足出典 '+i+' を開く');if(l){const li=el('li');li.append(l);ul.append(li)}});details.append(ul)}else details.append(el('p','','出典URLは未登録です。'));card.append(details);return card;}
+const meta=el('div','meta');for(const x of [e.industry,e.kind])if(x)meta.append(el('span','',x));if(e.reference)meta.append(el('span','reference-label','参考・命名理由未確認'));card.append(meta,el('p','body',e.body));const details=el('details');details.append(el('summary','','出典・確認範囲'));if(e.source)details.append(el('p','',e.source));if(e.evidence)details.append(el('p','','根拠：'+e.evidence));if(e.scope)details.append(el('p','','確認範囲：'+e.scope));if(e.urls.length){const ul=el('ul');e.urls.forEach((u,i)=>{const l=safeLink(u,i===0?'主出典を開く':'補足出典 '+i+' を開く');if(l){const li=el('li');li.append(l);ul.append(li)}});details.append(ul)}else details.append(el('p','','出典URLは未登録です。'));card.append(details);return card;}
 function render(){if(!ready)return;filter();const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));if(selectedId){const n=filtered.findIndex(e=>e.id===selectedId);if(n>=0)page=Math.floor(n/PAGE_SIZE)+1;}page=Math.max(1,Math.min(page,pages));const first=(page-1)*PAGE_SIZE,last=Math.min(page*PAGE_SIZE,filtered.length);$('result-count').textContent=formatter.format(filtered.length)+'件'+(filtered.length?'（'+formatter.format(first+1)+'〜'+formatter.format(last)+'件を表示）':'');const result=$('results');const frag=document.createDocumentFragment();if(filtered.length)for(const e of filtered.slice(first,last))frag.append(entryCard(e));else frag.append(el('div','empty','該当する名称がありません。検索語や絞り込み条件を変えてください。'));result.replaceChildren(frag);$('pagination').hidden=filtered.length<=PAGE_SIZE;$('prev').disabled=page<=1;$('next').disabled=page>=pages;$('page-info').textContent=page+' / '+pages;if(selectedId){const id=selectedId;selectedId='';requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'center'}));}}
 function clearHash(){if(location.hash.startsWith('#item='))history.replaceState(null,'',location.pathname+location.search)}
 function resetPage(){page=1;selectedId='';clearHash();render();}
@@ -59,13 +58,15 @@ function startWordFlow(items){
   if(pending.has(word)){order.push(pending.get(word));pending.delete(word);}
  }
  const cap=()=>compact.matches?35:65;
- const gap=()=>compact.matches?18:24;
- function createWord(lane,seedRight=null){
+ const fontSize=lane=>Math.min(lane.height/1.2,compact.matches?20+Math.random()*32:24+Math.random()*48);
+ // Two full-width character advances of the larger neighboring word,
+ // with a small allowance for subpixel rounding.
+ const gap=(a,b)=>2*Math.max(a,b)+2;
+ function createWord(lane,seedRight=null,size=fontSize(lane)){
   if(layer.childElementCount>=cap()||!names.length)return null;
   const name=nextName();
   if(name===null)return null;
   const word=el('span','flow-word',name);
-  const size=Math.min(lane.height/1.2,compact.matches?20+Math.random()*32:24+Math.random()*48);
   word.style.top=(lane.center-size*1.1/2)+'px';
   word.style.fontSize=size+'px';
   word.style.opacity=(.40+Math.random()*.35).toFixed(2);
@@ -82,7 +83,7 @@ function startWordFlow(items){
   word.style.animationName='word-flow-left';
   pending.set(word,name);
   word.addEventListener('animationend',()=>{returnUnseen(word);word.remove();},{once:true});
-  return {word,x};
+  return {word,x,size};
  }
  function seedLanes(){
   width=layer.clientWidth;height=layer.clientHeight;
@@ -95,16 +96,18 @@ function startWordFlow(items){
   lanes=Array.from({length:count},(_,i)=>({
    height:laneHeight,center:(i+.5)*laneHeight,
    speed:(width+(compact.matches?115:180))/(10+Math.random()*15)*3,
-   last:null,seedRight:width-Math.random()*(gap()*3)
+   last:null,lastSize:0,seedRight:width-Math.random()*Math.min(width*.3,180)
   }));
+  for(const lane of lanes){lane.seedSize=fontSize(lane);lane.nextSize=fontSize(lane);}
   // Fill lanes in rounds to distribute the initial words across the screen.
   for(let i=0;i<cap()&&lanes.some(l=>l.seedRight>0);i++){
    for(const lane of lanes){
     if(lane.seedRight<=0||layer.childElementCount>=cap())continue;
-    const created=createWord(lane,lane.seedRight);
+    const created=createWord(lane,lane.seedRight,lane.seedSize);
     if(!created)continue;
-    if(!lane.last)lane.last=created.word;
-    lane.seedRight=created.x-gap()-Math.random()*gap();
+    if(!lane.last){lane.last=created.word;lane.lastSize=created.size;}
+    lane.seedSize=fontSize(lane);
+    lane.seedRight=created.x-gap(created.size,lane.seedSize);
    }
   }
  }
@@ -123,9 +126,9 @@ function startWordFlow(items){
   for(const lane of lanes){
    if(layer.childElementCount>=cap())break;
    // Check the actual trailing edge; a new word may enter only with a gap.
-   if(lane.last?.isConnected&&lane.last.getBoundingClientRect().right>width-gap())continue;
-   const created=createWord(lane);
-   if(created)lane.last=created.word;
+   if(lane.last?.isConnected&&lane.last.getBoundingClientRect().right>width-gap(lane.lastSize,lane.nextSize))continue;
+   const created=createWord(lane,null,lane.nextSize);
+   if(created){lane.last=created.word;lane.lastSize=created.size;lane.nextSize=fontSize(lane);}
   }
   timer=setTimeout(loop,60);
  }
