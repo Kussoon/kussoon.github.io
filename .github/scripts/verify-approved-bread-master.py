@@ -38,7 +38,23 @@ for s in rows:
  visible=[key(u) for u in [site,sns]+[l['url'] for l in s['public_info_links']] if u]
  assert len(visible)==len(set(visible)),s['No.']
 if len(sys.argv)==1:
- old=manifest.parent/m['previous_approved_master']['path']
+ prior=m['previous_approved_master']
+ assert prior['path'] is None and prior['storage']=='github_public_history'
+ assert not (manifest.parent/prior['historical_path']).exists()
+ old=root/'.bread-archive/data/bread'/prior['historical_path']
  assert old.is_file() and hashlib.sha256(old.read_bytes()).hexdigest()==m['previous_approved_master']['sha256']
  assert not (manifest.parent/'masters'/a['filename']).exists()
-print(json.dumps({'version':r['version'],'public':len(rows),'managed':a['record_count'],'public_projection_verified':True,'owner_workbook_verified_separately':True},ensure_ascii=False))
+ # Verify the previous approved projection and the six changes already published on Dec 18.
+ baseline=root/'.bread-archive/maps/unified-bread-map.html'
+ prior_release=m['previous_html_release']
+ assert hashlib.sha256(baseline.read_bytes()).hexdigest()==prior_release['sha256']
+ prior_data=re.search(r'<script id="bread-data" type="application/json">([\s\S]*?)</script>',baseline.read_text())[1]
+ assert hashlib.sha256(prior_data.encode()).hexdigest()==prior_release['public_projection_sha256']
+ before={s['No.']:s for s in json.loads(prior_data)}
+ after={s['No.']:s for s in rows}
+ assert before.keys()==after.keys()
+ assert sorted(i for i in before if before[i]!=after[i])==r['updated_coordinate_ids']==[238,243,264,265,266,269]
+ for i in r['updated_coordinate_ids']:
+  assert all(before[i][k]==after[i][k] for k in before[i] if k not in ('緯度','経度','public_display'))
+  assert {k:v for k,v in before[i]['public_display'].items() if k!='position_status'}=={k:v for k,v in after[i]['public_display'].items() if k!='position_status'}
+print(json.dumps({'version':r['version'],'public':len(rows),'managed':a['record_count'],'public_projection_verified':True,'previous_approved_master_projection_verified':True,'current_projection_is_prior_plus_six_location_updates':True},ensure_ascii=False))

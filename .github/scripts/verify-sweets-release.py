@@ -26,7 +26,9 @@ def sha(path):
 
 def previous_ids():
     # The 1 December workbook contains all 435 IDs of the prior site.
-    archive = folder / prior['path']
+    assert prior['path'] is None and prior['storage'] == 'github_public_history'
+    assert not (folder / prior['historical_path']).exists()
+    archive = root / '.sweets-archive/data/sweets' / prior['historical_path']
     assert prior['version'] == '0.4.4' and prior['html_version'] == '1.0.16'
     assert sha(archive) == prior['sha256'] == '7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d'
     ns = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -110,7 +112,7 @@ assert len(original) == 24 and len(updates) == 17 and updates.keys() <= original
 assert all(updates[i] != original[i] for i in updates)
 for i, point in (original | updates).items():
     assert [stores[i]['latitude'], stores[i]['longitude']] == point, i
-with (folder / 'views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv').open(encoding='utf-8-sig') as f:
+with (root / '.sweets-archive/data/sweets/views/kussoon-sweets-master-v0.4.3-510stores-20261121.csv').open(encoding='utf-8-sig') as f:
     saved = list(csv.DictReader(f))
 for name in ['菓子屋mitsuki', 'ちひろ菓子店 宝塚', 'パティスリー ラクロワ']:
     row = next(s for s in saved if name in s['store_name'])
