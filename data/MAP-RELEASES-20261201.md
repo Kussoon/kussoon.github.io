@@ -1,13 +1,15 @@
 # 阪神間のパン屋・お菓子マップとExcel正本（2026年12月1日）
 
+**2026年12月30日追記：** 旧版Excel・CSVの現行公開配信を停止しました。以下は当時の公開記録です。旧版の取得先へのリンクは撤去しています。現行正本は所有者限定の最新版を使用してください。過去のGit履歴は変更していません。
+
 この記録は正式公開済みの版と次回監査用正本の対応を固定します。HTMLや店舗データを再変更するPRではありません。
 
 | 対象 | 正式版 | 保存場所・取得先 |
 |---|---|---|
 | パン屋マップ | 1.3.17 | [公開ページ](https://kussoon.com/maps/unified-bread-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-bread-map.html) |
-| パン屋Excel | 1.4.7 | [公開正本を取得](bread/masters/five-city-master-v1.4.7-20261201.xlsx) |
+| パン屋Excel | 1.4.7 | 旧公開版（現行配信なし） |
 | お菓子マップ | 1.0.14 | [公開ページ](https://kussoon.com/maps/unified-sweets-map.html) / [公開済みソース](https://github.com/Kussoon/kussoon.github.io/blob/66d0d308c2e9ec2517e342eb12a1f0de5a2075ec/maps/unified-sweets-map.html) |
-| お菓子Excel | 0.4.4 | [公開正本を取得](sweets/masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx) |
+| お菓子Excel | 0.4.4 | 旧公開版（現行配信なし） |
 
 パン屋の管理資料は一度所有者限定へ移行しましたが、今回のユーザー指示により最新版Excel1.4.7のみ再公開します。旧版・CSV・内部監査資料は所有者限定保管を維持します。[パン屋管理資料（所有者限定）](https://chatgpt.com/library?file_id=libfile_773bf1a6e1388191a951d56fcf5ca878&account_id=personal)。過去のGitコミット・旧ブランチ・PR参照は未削除です。今回公開する最新版Excel2点については、非公開化・履歴削除の対象から外します。
 

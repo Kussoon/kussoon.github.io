@@ -6,8 +6,9 @@
 /data/bread/**/*.csv
 /data/bread/**/*.zip
 
-# User-authorized public approved workbook (2026-12-01).
-!/data/bread/masters/five-city-master-v1.4.7-20261201.xlsx
+# Historical management workbooks/CSV are no longer distributed publicly.
+/data/sweets/masters/
+/data/sweets/views/
 
 # Keep Aeon research and address evidence outside the public site.
 /v2/verification/aeon-*/

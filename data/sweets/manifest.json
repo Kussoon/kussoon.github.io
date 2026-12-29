@@ -230,16 +230,18 @@
     "version": "0.4.4",
     "adoption_status": "approved",
     "approved_on": "2026-12-01",
-    "storage": "github_public",
+    "storage": "github_public_history",
     "filename": "kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
-    "path": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
+    "path": null,
     "sha256": "7ef73cf4ba2f46a071ff697b11780afd5b20d24b28167d41fe30c6eac673987d",
     "record_count": 518,
     "public_html_records": 435,
     "initial_display_records": 392,
     "sheets": 10,
     "html_version": "1.0.16",
-    "html_sha256": "40d7d70ddbf650734f9d910b932b583f735cb4f05abe135301210f2ab66299e4"
+    "html_sha256": "40d7d70ddbf650734f9d910b932b583f735cb4f05abe135301210f2ab66299e4",
+    "historical_path": "masters/kussoon-sweets-common-master-v0.4.4-20261201.xlsx",
+    "historical_commit": "505af359c1204cbeef97e31a457f994ec4ede57f"
   },
   "s2_history": {
     "total": 106,
@@ -247,5 +249,5 @@
     "held": 81,
     "pending_evidence": 1
   },
-  "retrieval_note": "現行の管理正本は所有者限定で保管。公開済みの v0.4.4 は過去版。"
+  "retrieval_note": "現行の管理正本は所有者限定で保管。旧版Excel/CSVは現行公開配信から撤去し、過去のGit履歴のみ保持。"
 }
