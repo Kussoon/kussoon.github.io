@@ -25,9 +25,9 @@
       "宝塚市": 70,
       "伊丹市": 53
     },
-    "html_version": "1.0.18",
+    "html_version": "1.0.19",
     "public_html": "../../maps/unified-sweets-map.html",
-    "html_sha256": "354f4fc64e557fb0444e77786b2e6caf46635946fcd147c4e5ea5cbb8de40566",
+    "html_sha256": "8c2886d93c65cf1ab8b6a17f57961745d920ab2a28812c114ea33a77ffb7d3c4",
     "shared_fields": [
       "address",
       "area_name",
@@ -224,7 +224,21 @@
         "KSS-28214-TK068"
       ]
     },
-    "master_update_note": "利用者の指示により非表示の2店舗を管理Excelから削除。公開HTMLに変更なし。"
+    "master_update_note": "利用者の指示により非表示の2店舗を管理Excelから削除。公開HTMLに変更なし。",
+    "background_map_release": {
+      "date": "2026-12-30",
+      "previous": {
+        "version": "1.0.18",
+        "sha256": "354f4fc64e557fb0444e77786b2e6caf46635946fcd147c4e5ea5cbb8de40566"
+      },
+      "default": "gsi_pale",
+      "options": [
+        "gsi_pale",
+        "gsi_std",
+        "openstreetmap"
+      ],
+      "store_json_unchanged": true
+    }
   },
   "previous_approved_master": {
     "version": "0.4.4",

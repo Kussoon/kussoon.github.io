@@ -32,7 +32,7 @@ async function loadMap(page, html) {
       return route.fulfill({ headers: { 'access-control-allow-origin': '*' },
         contentType: name.endsWith('.js') ? 'application/javascript' : 'text/css', body });
     }
-    if (/^[abc]\.tile\.openstreetmap\.org$/.test(resource.hostname)) return route.continue();
+    if (['cyberjapandata.gsi.go.jp','tile.openstreetmap.org'].includes(resource.hostname)) return route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=','base64')});
     return route.abort();
   });
   await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -91,6 +91,22 @@ async function checkMap(page, release, report) {
   assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), report.scheme === 'dark');
   assert.equal(await page.locator('.page-release span').first().innerText(), 'Ver. ' + release.html_version);
   report.checks.push('release, IDs, initial count and all five city totals');
+  const mapView=()=>page.evaluate(()=>({center:window.releaseMap.getCenter(),zoom:window.releaseMap.getZoom()}));
+  const oldView=await mapView();
+  const selection=page.locator('#baseMapChoice');
+  assert.equal(await selection.inputValue(),'pale');
+  assert.equal(await selection.locator('option').count(),3);
+  for(const key of ['pale','std','osm','pale']){
+   await selection.selectOption(key);
+   const prefix=key==='osm'?'https://tile.openstreetmap.org/':'https://cyberjapandata.gsi.go.jp/xyz/'+key+'/';
+   await page.waitForFunction(prefix=>{const tiles=[...document.querySelectorAll('#map img.leaflet-tile')];return tiles.length>0&&tiles.every(i=>i.src.startsWith(prefix))},prefix);
+   const credit=key==='osm'?'https://www.openstreetmap.org/copyright':'https://maps.gsi.go.jp/development/ichiran.html';
+   assert.equal(await page.locator('#map .leaflet-control-attribution a[href="'+credit+'"]').count(),1);
+   if(key==='osm')assert.equal(await page.locator('#map img.leaflet-tile').first().getAttribute('referrerpolicy'),'origin');
+  }
+  assert.deepEqual(await mapView(),oldView);
+  assert.equal(await count.innerText(),report.initial_count);
+  report.checks.push('three backgrounds, attribution and preserved map position');
 
   await page.evaluate(() => { window.releaseMap.setZoom(13, { animate: false }); });
   await page.locator('#map .marker-cluster').first().waitFor({ state: 'visible' });
@@ -188,12 +204,12 @@ async function main() {
         for (const scheme of ['light', 'dark']) {
           const page = await browser.newPage({ viewport: { width, height }, colorScheme: scheme });
           const name = [engine, width, scheme].join('-');
-          const report = { name, engine, width, scheme, checks: [], page_errors: [], tile_http_200: 0 };
+          const report = { name, engine, width, scheme, checks: [], page_errors: [], mock_tile_http_200: 0 };
           reports.push(report);
           page.setDefaultTimeout(10000);
           page.on('pageerror', err => report.page_errors.push(err.message));
           page.on('response', res => {
-            if (res.url().includes('.tile.openstreetmap.org/') && res.status() === 200) report.tile_http_200++;
+            if (['cyberjapandata.gsi.go.jp','tile.openstreetmap.org'].includes(new URL(res.url()).hostname) && res.status() === 200) report.mock_tile_http_200++;
           });
           try {
             await loadMap(page, html);

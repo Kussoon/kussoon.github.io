@@ -58,7 +58,7 @@ assert release['filename'] == record['approved_master'] == 'kussoon-sweets-commo
 assert release['sheets'] == 14 and release['storage'] == 'owner_private' and release['path'] is None
 assert release['sha256'] == '0cc5f284eaa83427e0a3ef158769f299970e4a1c0856e7f7d5b847b3847b4c82'
 assert (folder / release['public_html']).resolve() == site and sha(site) == release['html_sha256']
-assert release['html_version'] == '1.0.18' and html.count('Ver. ' + release['html_version']) == 2
+assert release['html_version'] == '1.0.19' and html.count('Ver. ' + release['html_version']) == 2
 assert html.count('データ更新日：2026年12月12日') == 2
 assert all(token not in html for token in ['検証版', 'noindex', '1.0.218'])
 # The text sanitizer may contain literal exclusions. No data row may contain them.
@@ -121,5 +121,5 @@ assert stores['KSS-28214-TK047']['address'] == '宝塚市山本中3-17-9'
 assert stores['KSS-28207-ITM-004']['official_url'] == 'http://lacroix.jp/'
 hankyu = [s for s in display if s['facility_name'] == '宝塚阪急']
 assert len(hankyu) == 21 and len({(s['latitude'], s['longitude']) for s in hankyu}) == 1
-print('PASS 1.0.18 / 0.4.44: 523 managed, 433 embedded, 390 visible, 43 suppressed, 90 master only.')
+print('PASS 1.0.19 / 0.4.44: 523 managed, 433 embedded, 390 visible, 43 suppressed, 90 master only.')
 print('PASS 24 shared fields, all IDs, 24 protected pins (17 updated), three addresses and shared pin.')
