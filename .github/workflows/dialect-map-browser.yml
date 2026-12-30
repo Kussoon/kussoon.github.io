@@ -1,0 +1,31 @@
+name: Dialect map production verification
+on:
+  pull_request:
+    paths:
+      - 'reading/dialect-map/**'
+      - 'scripts/dialect-map/**'
+      - 'index.html'
+      - 'reading/index.html'
+      - 'sitemap/index.html'
+      - 'sitemap.xml'
+      - 'sources/index.html'
+      - '.github/workflows/dialect-map-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/dialect-map/check-data.cjs
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dialect-browser" playwright@1.51.1 --no-audit --no-fund
+          "$RUNNER_TEMP/dialect-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Check desktop Chromium and mobile WebKit
+        run: NODE_PATH="$RUNNER_TEMP/dialect-browser/node_modules" node scripts/dialect-map/verify-browser.cjs

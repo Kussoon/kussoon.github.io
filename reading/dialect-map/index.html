@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kussoon.com/reading/dialect-map/">
+<meta name="description" content="身近な60の言葉を地域ごとにどう表現するか、日本地図と一覧で比較できる方言マップ。各地の方言を確認地域・資料年代・出典とともに紹介します。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7fa">
+<title>方言マップ｜Kussoon</title>
+<link rel="stylesheet" href="./style.css?v=1.0.0">
+<script defer src="./app.js?v=1.0.0"></script>
+<script>window.kussoonUmamiBeforeSend=function(type,payload){if(payload&&typeof payload==='object'){if(typeof payload.url==='string'){try{payload.url=new URL(payload.url,location.origin).pathname}catch(e){payload.url=location.pathname}}if(typeof payload.referrer==='string'){try{const r=new URL(payload.referrer,location.href);payload.referrer=r.origin+r.pathname}catch(e){payload.referrer=''}}}return payload;};</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
+</head>
+<body id="top">
+<nav class="sitehead" aria-label="パンくずリスト"><a href="/" class="brand">Kussoonトップ</a><span aria-hidden="true">›</span><a href="/reading/">読み物・雑学</a><span aria-hidden="true">›</span><b>方言マップ</b></nav>
+<main>
+<section class="hero">
+ <p class="eyebrow">KUSSOON 読み物・雑学</p><h1>方言マップ</h1><p class="release-meta"><span>Version 1.0.0</span><span>最終更新：<time datetime="2026-12-30">2026年12月30日</time></span></p><p>同じ意味でも、地域によってさまざまな言い方があります。身近な言葉を選んで、全国の方言を見比べてみませんか。</p>
+ <p class="stats">収録：<strong id="stat-items">60</strong>語・<strong id="stat-rows"></strong>記録・<strong id="stat-prefs"></strong>都道府県</p>
+</section>
+<section class="controls" aria-label="言葉を選ぶ">
+ <div class="word-field" id="word-field">
+ <span id="word-label" class="control-label">調べたい言葉</span>
+ <div class="word-row"><button id="prev" type="button" aria-label="前の言葉">‹</button><button id="word" type="button" aria-labelledby="word-label word-value" aria-haspopup="dialog" aria-expanded="false" aria-controls="word-menu" disabled><span id="word-value">読み込み中…</span><span class="caret" aria-hidden="true">▾</span></button><button id="next" type="button" aria-label="次の言葉">›</button><button id="random" type="button" aria-label="ランダムに1語">ランダム</button></div>
+ <div id="word-menu" class="word-menu" role="dialog" aria-label="言葉を選択" hidden>
+  <div class="word-menu-head"><strong>言葉を選択</strong><button id="word-menu-close" type="button" aria-label="選択肢を閉じる">閉じる</button></div>
+  <div id="word-grid" class="word-grid" aria-label="60の言葉"></div>
+ </div></div>
+ <div class="region-control"><label for="region">地域</label><select id="region"><option value="all">全国</option><option value="hokkaido">北海道</option><option value="tohoku">東北</option><option value="kanto">関東</option><option value="chubu">中部</option><option value="kinki">近畿</option><option value="chugoku">中国</option><option value="shikoku">四国</option><option value="kyushu">九州・沖縄</option></select><button id="zoom-reset" type="button" hidden>全国に戻る</button></div>
+</section>
+<section class="map-card" aria-labelledby="map-heading">
+ <div class="map-title"><h2 id="map-heading">読み込み中…</h2><span id="word-count" class="count" role="status" aria-live="polite"></span></div>
+ <div id="map-stage" class="map-stage">
+  <svg id="map" role="img" aria-label="日本地図。ことばが記録された地域を表示。" viewBox="0 0 840 650" preserveAspectRatio="xMidYMid meet"><g id="map-shapes"></g><g id="map-annotations"></g></svg>
+  <svg id="leaders" aria-hidden="true"></svg><div id="pins" class="pins"></div>
+  <p id="map-loading" class="map-message">地図を読み込んでいます…</p>
+ </div>
+ <p class="map-note">地図上のラベルを選択すると、地域ごとの表現を確認できます。地域を絞り込むこともできます。</p>
+ <p class="map-credit">地図：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" rel="noopener noreferrer" target="_blank">国土数値情報「行政区域データ」</a>を加工（都道府県概形）</p>
+ <div id="selected" class="selected-panel" hidden></div>
+</section>
+<section class="list-section" aria-labelledby="list-heading"><div class="list-head"><h2 id="list-heading">各地の言い方</h2><span id="list-count" class="count"></span></div><p class="list-intro">表現を選択すると、確認された地域や資料の年代などが表示されます。</p><div id="record-list"></div></section>
+<section class="about"><h2>このマップについて</h2><p>資料で確認できた表現を掲載しています。過去の調査記録や特定の話者の記録も含まれるため、現在も県内全域で使われているとは限りません。掲載のない地域にも、同じ表現や別の方言が存在する可能性があります。地図上の点は都道府県の代表位置です。地図は方言の分布を見比べるための概略図で、測量・位置測定・ナビゲーション用ではありません。</p><p>ひらがなを基本に、読みが確かでない漢字はそのまま表記しています。沖縄・奄美は地図左下の別枠に縮尺を変えて表示し、一部の遠方の島は省略しています。</p></section>
+<section class="sources" aria-labelledby="source-heading"><h2 id="source-heading">出典</h2><p>調べたことばの出典をまとめています。資料の文章・図表・音声ではなく、語形、意味、地域、時代を整理しています。</p>
+ <details id="current-sources"><summary id="current-source-title">選んだことばの出典</summary><div id="source-list"></div></details>
+ <details id="all-sources"><summary>全60語の出典</summary><div id="all-source-list"></div></details>
+ <p>地図：国土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" target="_blank" rel="noopener noreferrer">国土数値情報「行政区域データ」（2026年版）</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）を都道府県の概形に加工したKussoonの既存地図を使用しています。</p>
+ <p>鳩間方言の6記録：加治工真市・中川奈津子「鳩間方言 音声語彙データベース」（20210225）／<a href="https://ninda.ninjal.ac.jp/s/hatoma/about" target="_blank" rel="noopener noreferrer">国立国語研究所 NINDA</a>。Kussoonで語形・語義・地域を抽出・編集、<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。<a href="./hatoma-cc-by-sa.json" download>同ライセンスのデータ</a>。</p>
+ <p>国立国語研究所の公開原図・辞書・談話資料等は各資料の利用条件に従い、原文や画像・音声を用いずに整理しました。HODA「北海道内の方言」はCC BY、文化庁「方言アフレコ体験教室」は利用条件に沿って語形を編集しています。</p>
+</section>
+</main>
+<footer class="foot"><nav class="footer-links" aria-label="Kussoon共通案内"><a href="/">Kussoonトップ</a><a href="/sitemap/">サイトマップ</a><a href="/reading/">読み物・雑学</a><a href="/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a><a href="#top">ページの先頭へ</a></nav><p>© 2026 Kussoon. All rights reserved.</p></footer>
+<script defer src="/common/footer-links.js"></script>
+<noscript><p>地図の表示にはJavaScriptが必要です。</p></noscript>
+</body></html>
