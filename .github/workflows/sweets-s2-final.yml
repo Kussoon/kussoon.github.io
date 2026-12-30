@@ -30,6 +30,16 @@ jobs:
             /data/sweets/manifest.json
             /data/sweets/masters/
             /data/sweets/views/
+      - name: Load previously published coordinate projection for CI-only comparison
+        uses: actions/checkout@v4
+        with:
+          ref: 12c968d6f2c55cc1288c9c5a39f848a1e39269f7
+          path: .sweets-pre-coordinate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /maps/unified-sweets-map.html
+            /data/sweets/manifest.json
       - name: Verify the preserved November workbook and December 1 release
         run: |
           mkdir -p .sweets-archive/v2/tests

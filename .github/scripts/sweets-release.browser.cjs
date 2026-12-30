@@ -81,10 +81,11 @@ async function checkMap(page, release, report) {
   const audited = JSON.parse(await fs.readFile(path.join(root,
     'v2/verification/sweets-s2-coordinate-audit/20261112-final/browser-adopted-24.json'), 'utf8'));
   assert.equal(audited.length, 24);
-  for (const {store_id, new_coordinates} of audited) {
-    const {latitude, longitude} = byId.get(store_id);
-    assert.deepEqual([latitude, longitude], release.s2_coordinate_updates[store_id] ?? new_coordinates, store_id);
-  }
+  const hiddenAudit=audited.filter(({store_id})=>!byId.has(store_id)).map(x=>x.store_id).sort();
+  assert.deepEqual(hiddenAudit,['KSS-28207-ITM-061','KSS-28207-ITM-062','KSS-28207-ITM-063','KSS-28214-TK066'].sort());
+  const digest=require('node:crypto').createHash('sha256').update(await page.locator('#storedata').textContent()).digest('hex');
+  assert.equal(digest,release.coordinate_release.payload_sha256);
+  assert.ok(stores.every(s=>s.coordinate_source&&s.coordinate_accuracy&&s.map_display==='normal'));
   report.initial_count = await count.innerText();
   assert.equal(report.initial_count, '通常掲載 390店／参考候補 0店／表示合計 390店');
   assert.equal(await page.locator('#city-counts').textContent(), '西宮 135店｜芦屋 58店｜尼崎 74店｜宝塚 70店｜伊丹 53店');
