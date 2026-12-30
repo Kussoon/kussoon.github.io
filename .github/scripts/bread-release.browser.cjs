@@ -22,6 +22,7 @@ const summaries=[];
       if(path.endsWith('/leaflet.markercluster.js'))return route.fulfill({contentType:'application/javascript',body:cluster});
       if(path.endsWith('/MarkerCluster.css'))return route.fulfill({contentType:'text/css',body:css});
       if(path.endsWith('/MarkerCluster.Default.css'))return route.fulfill({contentType:'text/css',body:cssDefault});
+      if(['cyberjapandata.gsi.go.jp','tile.openstreetmap.org'].includes(new URL(route.request().url()).hostname))return route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=','base64')});
       return route.fulfill({status:204,body:''});
     });
     await page.goto(url);await page.waitForFunction(()=>typeof window.__breadCheck==='function');
@@ -30,6 +31,19 @@ const summaries=[];
     const checkCount=async n=>{const a=await state();assert.equal(a.normal,n);assert.equal(a.reference,0);assert.equal(a.coordinateRecords,n);assert.equal(a.shown.length,n)};
     const checkPin=async n=>{assert.equal(await page.locator('#map .leaflet-marker-icon').count(),n)};
     await checkCount(254);
+    const beforeBackground=await state();
+    const selection=page.locator('#baseMapChoice');
+    assert.equal(await selection.inputValue(),'pale');
+    assert.equal(await selection.locator('option').count(),3);
+    for(const key of ['pale','std','osm','pale']){
+     await selection.selectOption(key);
+     const prefix=key==='osm'?'https://tile.openstreetmap.org/':'https://cyberjapandata.gsi.go.jp/xyz/'+key+'/';
+     await page.waitForFunction(prefix=>{const tiles=[...document.querySelectorAll('#map img.leaflet-tile')];return tiles.length>0&&tiles.every(i=>i.src.startsWith(prefix))},prefix);
+     const credit=key==='osm'?'https://www.openstreetmap.org/copyright':'https://maps.gsi.go.jp/development/ichiran.html';
+     assert.equal(await page.locator('#map .leaflet-control-attribution a[href="'+credit+'"]').count(),1);
+     if(key==='osm')assert.equal(await page.locator('#map img.leaflet-tile').first().getAttribute('referrerpolicy'),'origin');
+    }
+    assert.deepEqual(await state(),beforeBackground);
     const start=(await state()).groups;assert.equal(start.flat().length,254);
     assert.equal(await page.locator('#map .marker-cluster').count()>0,true);
     for(const [term,n] of [['フロウリッシュ',1],['オイシス',1],['ジラフ',0],['ロティマン',0],['BAKEY',1],['小麦の森 めふ',1],['小麦の森 仁川',1]]){await search.fill(term);await checkCount(n);await checkPin(n)}

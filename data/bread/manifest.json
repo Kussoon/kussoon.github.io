@@ -100,9 +100,9 @@
     "release_pr": 859
   },
   "html_release": {
-    "version": "1.3.34",
+    "version": "1.3.35",
     "path": "maps/unified-bread-map.html",
-    "sha256": "992b3ab504b5311507a315ee88b9a84b36831761b56622e02551ead209f32ad6",
+    "sha256": "7c4a0876ac074b6efd22e6ef0531c14d19c7eccf90516d8edfb82c5fa4b7b548",
     "record_count": 254,
     "listing_counts": {
       "通常掲載": 254
@@ -111,15 +111,14 @@
     "master_alignment": "six_coordinate_updates_since_previous_approved_projection",
     "status": "approved",
     "iphone_safari": {
-      "status": "not_verified_for_this_revision"
+      "status": "owner_approved_v2; formal_device_check_pending"
     },
     "public_projection_sha256": "458a1414f46a4e316baa1153ff83adc48c4265ff560f821f39e786afb86548ae",
     "duplicate_links_removed": {
       "stores": 91,
       "links": 93
     },
-    "update_date": "2026-12-18",
-    "release_commit": "13e5845212f70697005dabd20c5b0504e99e14eb",
+    "update_date": "2026-12-30",
     "updated_coordinate_ids": [
       238,
       243,
@@ -127,7 +126,24 @@
       265,
       266,
       269
-    ]
+    ],
+    "data_release_commit": "13e5845212f70697005dabd20c5b0504e99e14eb",
+    "background_map_release": {
+      "date": "2026-12-30",
+      "previous": {
+        "version": "1.3.34",
+        "sha256": "992b3ab504b5311507a315ee88b9a84b36831761b56622e02551ead209f32ad6",
+        "update_date": "2026-12-18",
+        "commit": "13e5845212f70697005dabd20c5b0504e99e14eb"
+      },
+      "default": "gsi_pale",
+      "options": [
+        "gsi_pale",
+        "gsi_std",
+        "openstreetmap"
+      ],
+      "store_json_unchanged": true
+    }
   },
   "listing_exclusions": {
     "count": 13,
