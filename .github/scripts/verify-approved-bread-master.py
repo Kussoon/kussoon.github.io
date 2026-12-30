@@ -51,10 +51,29 @@ if len(sys.argv)==1:
  prior_data=re.search(r'<script id="bread-data" type="application/json">([\s\S]*?)</script>',baseline.read_text())[1]
  assert hashlib.sha256(prior_data.encode()).hexdigest()==prior_release['public_projection_sha256']
  before={s['No.']:s for s in json.loads(prior_data)}
+ # Historical 1.3.35 retains the six already-approved December 18 corrections.
+ historical=root/'.bread-pre-coordinate/maps/unified-bread-map.html'
+ hist_release=r['coordinate_release']['previous']
+ assert hashlib.sha256(historical.read_bytes()).hexdigest()==hist_release['sha256']
+ hist_data=re.search(r'<script id="bread-data" type="application/json">([\s\S]*?)</script>',historical.read_text())[1]
+ assert hashlib.sha256(hist_data.encode()).hexdigest()==hist_release['public_projection_sha256']
+ historical_rows={s['No.']:s for s in json.loads(hist_data)}
+ assert before.keys()==historical_rows.keys()
+ assert sorted(i for i in before if before[i]!=historical_rows[i])==hist_release['updated_coordinate_ids']==[238,243,264,265,266,269]
+ for i in hist_release['updated_coordinate_ids']:
+  assert all(before[i][k]==historical_rows[i][k] for k in before[i] if k not in ('緯度','経度','public_display'))
+  assert {k:v for k,v in before[i]['public_display'].items() if k!='position_status'}=={k:v for k,v in historical_rows[i]['public_display'].items() if k!='position_status'}
+ # Today's approved public projection replaces coordinates only, retaining all store fields.
  after={s['No.']:s for s in rows}
- assert before.keys()==after.keys()
- assert sorted(i for i in before if before[i]!=after[i])==r['updated_coordinate_ids']==[238,243,264,265,266,269]
- for i in r['updated_coordinate_ids']:
-  assert all(before[i][k]==after[i][k] for k in before[i] if k not in ('緯度','経度','public_display'))
-  assert {k:v for k,v in before[i]['public_display'].items() if k!='position_status'}=={k:v for k,v in after[i]['public_display'].items() if k!='position_status'}
-print(json.dumps({'version':r['version'],'public':len(rows),'managed':a['record_count'],'public_projection_verified':True,'previous_approved_master_projection_verified':True,'current_projection_is_prior_plus_six_location_updates':True},ensure_ascii=False))
+ assert historical_rows.keys()==after.keys()
+ assert sorted(i for i in after if (historical_rows[i]['緯度'],historical_rows[i]['経度'])!=(after[i]['緯度'],after[i]['経度']))==r['updated_coordinate_ids']
+ for i in after:
+  skip={'緯度','経度','coordinate_source','coordinate_accuracy','coordinate_group','public_display'}
+  assert {k:v for k,v in historical_rows[i].items() if k not in skip}=={k:v for k,v in after[i].items() if k not in skip},i
+  assert {k:v for k,v in historical_rows[i]['public_display'].items() if k!='position_status'}=={k:v for k,v in after[i]['public_display'].items() if k!='position_status'},i
+assert r['version']=='1.3.44'
+assert all(s.get('coordinate_source') and s.get('coordinate_accuracy') for s in rows)
+assert collections.Counter(s['coordinate_source'] for s in rows)==r['coordinate_release']['source_counts']
+assert all('店舗入口とは限りません' not in s.get('public_display',{}).get('position_status','') for s in rows)
+assert r['coordinate_release']['master_coordinates_not_updated'] is True
+print(json.dumps({'version':r['version'],'public':len(rows),'managed':a['record_count'],'public_projection_verified':True,'historical_projection_verified':True,'independent_coordinates_verified':True},ensure_ascii=False))

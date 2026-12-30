@@ -25,6 +25,16 @@ jobs:
           sparse-checkout: |
             /data/bread/masters/five-city-master-v1.4.8-20261202.xlsx
             /maps/unified-bread-map.html
+      - name: Load previously published coordinate projection for CI-only comparison
+        uses: actions/checkout@v4
+        with:
+          ref: 12c968d6f2c55cc1288c9c5a39f848a1e39269f7
+          path: .bread-pre-coordinate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /maps/unified-bread-map.html
+            /data/bread/manifest.json
       - name: Verify approved release metadata, projection and historical workbook
         run: python3 .github/scripts/verify-approved-bread-master.py
       - uses: actions/setup-node@v4

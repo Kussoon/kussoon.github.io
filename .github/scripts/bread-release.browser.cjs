@@ -44,7 +44,7 @@ const summaries=[];
      if(key==='osm')assert.equal(await page.locator('#map img.leaflet-tile').first().getAttribute('referrerpolicy'),'origin');
     }
     assert.deepEqual(await state(),beforeBackground);
-    const start=(await state()).groups;assert.equal(start.flat().length,254);
+    const start=(await state()).groups;assert.equal(start.flat().length,254);assert.equal(start.length,235);assert.equal(start.filter(g=>g.length>1).length,14);
     assert.equal(await page.locator('#map .marker-cluster').count()>0,true);
     for(const [term,n] of [['フロウリッシュ',1],['オイシス',1],['ジラフ',0],['ロティマン',0],['BAKEY',1],['小麦の森 めふ',1],['小麦の森 仁川',1]]){await search.fill(term);await checkCount(n);await checkPin(n)}
     await page.locator('#clear').click();await checkCount(254);

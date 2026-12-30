@@ -14,10 +14,10 @@
     "normal_records": 390,
     "reference_records": 0,
     "hidden_records": 133,
-    "public_html_records": 433,
+    "public_html_records": 390,
     "initial_display_records": 390,
-    "html_hidden_records": 43,
-    "master_only_records": 90,
+    "html_hidden_records": 0,
+    "master_only_records": 133,
     "counts_by_city": {
       "西宮市": 135,
       "芦屋市": 58,
@@ -25,9 +25,9 @@
       "宝塚市": 70,
       "伊丹市": 53
     },
-    "html_version": "1.0.19",
+    "html_version": "1.0.27",
     "public_html": "../../maps/unified-sweets-map.html",
-    "html_sha256": "8c2886d93c65cf1ab8b6a17f57961745d920ab2a28812c114ea33a77ffb7d3c4",
+    "html_sha256": "f99266a68dad9a0d2c4abe79c1b5f00bb9a88341bfa8b0cc7f34f31f5d574344",
     "shared_fields": [
       "address",
       "area_name",
@@ -153,7 +153,7 @@
         135.3870736
       ]
     },
-    "detail_position_display": false,
+    "detail_position_display": true,
     "release_pr": 857,
     "next_monthly_audit": "2027-01-01",
     "url_deduplication": {
@@ -238,7 +238,81 @@
         "openstreetmap"
       ],
       "store_json_unchanged": true
-    }
+    },
+    "coordinate_release": {
+      "date": "2026-12-30",
+      "previous": {
+        "version": "1.0.19",
+        "sha256": "8c2886d93c65cf1ab8b6a17f57961745d920ab2a28812c114ea33a77ffb7d3c4",
+        "master_projection_sha256": "1123d9129f846730a493facd55a519c92b7bdf39f3b6e9538514f084b22f295d",
+        "commit": "12c968d6f2c55cc1288c9c5a39f848a1e39269f7",
+        "public_html_records": 433,
+        "html_hidden_records": 43,
+        "master_only_records": 90,
+        "detail_position_display": false
+      },
+      "payload_sha256": "a73f488f8f7fc71693faf0144d4c732a5aed93f66bd609441116729dc0118779",
+      "source_counts": {
+        "ABR": 227,
+        "地理院写真": 65,
+        "国交省": 69,
+        "国交省N02": 7,
+        "Overture-Meta": 10,
+        "国交省P05": 8,
+        "Overture-Foursquare": 3,
+        "OSM": 1
+      },
+      "display_count": 390,
+      "coordinate_records": 390,
+      "removed_hidden_ids": [
+        "KSS-28202-52",
+        "KSS-28202-55",
+        "KSS-28202-59",
+        "KSS-28202-62",
+        "KSS-28202-65",
+        "KSS-28202-80",
+        "KSS-28202-81",
+        "KSS-28202-82",
+        "KSS-28202-83",
+        "KSS-28204-1",
+        "KSS-28204-10",
+        "KSS-28204-23",
+        "KSS-28204-37",
+        "KSS-28204-46",
+        "KSS-28204-47",
+        "KSS-28204-48",
+        "KSS-28204-49",
+        "KSS-28204-50",
+        "KSS-28204-N20261020-003",
+        "KSS-28206-44",
+        "KSS-28206-54",
+        "KSS-28206-58",
+        "KSS-28206-60",
+        "KSS-28207-ITM-018",
+        "KSS-28207-ITM-029",
+        "KSS-28207-ITM-030",
+        "KSS-28207-ITM-061",
+        "KSS-28207-ITM-062",
+        "KSS-28207-ITM-063",
+        "KSS-28207-ITM-064",
+        "KSS-28207-ITM-073",
+        "KSS-28207-ITM-076",
+        "KSS-28207-ITM-077",
+        "KSS-28207-ITM-078",
+        "KSS-28207-ITM-080",
+        "KSS-28207-ITM-081",
+        "KSS-28207-ITM-083",
+        "KSS-28207-N20261210-001",
+        "KSS-28214-N20261201-002",
+        "KSS-28214-TK065",
+        "KSS-28214-TK066",
+        "KSS-28214-TK085",
+        "KSS-28214-TK089"
+      ],
+      "master_coordinates_not_updated": true,
+      "version": "1.0.27"
+    },
+    "master_projection_note": "master_projection_sha256, shared_fields, added_html_ids, removed_html_ids, s2_coordinate_updates and url_deduplication refer to the prior approved 12 December owner workbook projection and historical release, independently verified against the previous public HTML. Current coordinate-only projection checksum is coordinate_release.payload_sha256."
   },
   "previous_approved_master": {
     "version": "0.4.4",

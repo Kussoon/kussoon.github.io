@@ -9,11 +9,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-folder = root / 'data/sweets'
+current_folder = root / 'data/sweets'
+folder = root / '.sweets-pre-coordinate/data/sweets'
 record = json.loads((folder / 'manifest.json').read_text())
 release = record['current_working_master']
 prior = record['previous_approved_master']
-site = root / 'maps/unified-sweets-map.html'
+site = root / '.sweets-pre-coordinate/maps/unified-sweets-map.html'
 html = site.read_text()
 rows = json.loads(re.search(r'<script id="storedata" type="application/json">(.*?)</script>', html, re.S)[1])
 stores = {s['store_id']: s for s in rows}
@@ -123,3 +124,44 @@ hankyu = [s for s in display if s['facility_name'] == '宝塚阪急']
 assert len(hankyu) == 21 and len({(s['latitude'], s['longitude']) for s in hankyu}) == 1
 print('PASS 1.0.19 / 0.4.44: 523 managed, 433 embedded, 390 visible, 43 suppressed, 90 master only.')
 print('PASS 24 shared fields, all IDs, 24 protected pins (17 updated), three addresses and shared pin.')
+
+# Keep the historical workbook checks above intact. Validate current public projection
+# against the last approved production HTML, not against superseded workbook coordinates.
+current = json.loads((current_folder / 'manifest.json').read_text())
+cur = current['current_working_master']
+cr = cur['coordinate_release']
+current_site = root / 'maps/unified-sweets-map.html'
+current_html = current_site.read_text()
+assert current['approved_master'] == record['approved_master']
+assert cur['version'] == release['version'] and cur['sha256'] == release['sha256']
+assert cr['previous']['sha256'] == release['html_sha256']
+assert cr['previous']['master_projection_sha256'] == release['master_projection_sha256'] == cur['master_projection_sha256']
+assert sha(current_site)==cur['html_sha256'] and cur['html_version']=='1.0.27'
+assert current_html.count('Ver. '+cur['html_version'])==2
+assert all(token not in current_html for token in ['noindex', '検証版','kussoon-v2-preview','店舗入口とは限りません）'])
+raw = re.search(r'<script id="storedata" type="application/json">(.*?)</script>', current_html, re.S)[1]
+assert hashlib.sha256(raw.encode()).hexdigest()==cr['payload_sha256']
+new_rows=json.loads(raw)
+new={x['store_id']:x for x in new_rows}
+old_visible={x['store_id']:x for x in display}
+assert new.keys()==old_visible.keys() and len(new)==len(new_rows)==390
+assert all(x['map_display']=='normal' for x in new_rows)
+assert sorted(set(stores)-set(new))==cr['removed_hidden_ids'] and len(cr['removed_hidden_ids'])==43
+assert all(stores[i]['map_display']=='hidden' for i in cr['removed_hidden_ids'])
+assert cur['public_html_records']==cur['normal_records']==cur['initial_display_records']==390
+assert cur['html_hidden_records']==0 and cur['master_only_records']==cur['hidden_records']==133
+assert cur['record_count']==len(new)+cur['master_only_records']==523
+assert collections.Counter(x['city'] for x in new_rows)==cur['counts_by_city']
+skip={'latitude','longitude','coordinate_accuracy','coordinate_source','coordinate_group'}
+for i,x in new.items():
+    old=old_visible[i]
+    assert {k:v for k,v in x.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip},i
+    assert 34.6<x['latitude']<35 and 135.2<x['longitude']<135.6 and x.get('coordinate_accuracy') and x.get('coordinate_source'),i
+assert collections.Counter(x['coordinate_source'] for x in new_rows)==cr['source_counts']
+assert cr['master_coordinates_not_updated'] is True
+assert all(not {'open_issues','last_business_check','location_accuracy','notes'} & set(x) for x in new_rows)
+hankyu_new=[x for x in new_rows if x['facility_name']=='宝塚阪急']
+assert len(hankyu_new)==21 and len({(x['latitude'],x['longitude']) for x in hankyu_new})==1
+assert cur['detail_position_display'] is True
+assert '航空写真目視位置' in current_html and 'OpenStreetMap contributors' in current_html
+print('PASS 1.0.27: 523 managed, 390 independently located and visible, 133 master-only, no hidden rows in HTML.')
