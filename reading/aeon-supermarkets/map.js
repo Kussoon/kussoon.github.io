@@ -9,7 +9,77 @@ const operatorInfo={
 const normalize=s=>String(s).normalize('NFKC').replace(/コーヨー/g,'KOHYO').replace(/フードスタイル/g,'FoodStyle').toLocaleLowerCase('ja').replace(/\s+/g,' ').trim();
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function externalLink(text,url){const a=el('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function symbol(s){const op=operatorInfo[s.company];return el('span','operator-symbol operator-'+op.key,op.label);}
+const brandInfo = {
+ 'イオン':['A','イオン','#a00664'],
+ 'イオンスタイル':['AS','スタイル','#642589'],
+ 'マックスバリュ':['M','マックス','#bd183e'],
+ 'マックスバリュエクスプレス':['MX','MV EX','#7e3920'],
+ 'ダイエー':['D','ダイエー','#ac4500'],
+ 'グルメシティ':['G','グルメ','#00626a'],
+ 'KOHYO':['K','KOHYO','#2157ac'],
+ 'マルナカ':['N','マルナカ','#006e44'],
+ 'イオンフードスタイル':['IF','イオンFS','#344393'],
+ 'FoodStyle':['FS','FoodStyle','#475922'],
+ 'ザ・ビッグ':['B','ビッグ','#883137'],
+ 'ザ・ビッグエクストラ':['BX','ビッグEX','#374961']
+};
+let pinMode='company', legendBox;
+function pinInfo(s){
+ if(pinMode==='company')return operatorInfo[s.company];
+ const [label,short,color]=brandInfo[s.brand]||['?',s.brand,'#475569'];
+ return {label,short,color,key:'brand'};
+}
+function symbol(s){
+ const info=pinInfo(s);
+ const node=el('span','operator-symbol operator-'+info.key,info.label);
+ if(info.color)node.style.backgroundColor=info.color;
+ node.setAttribute('aria-hidden','true');
+ return node;
+}
+function storeIcon(s){
+ return L.divIcon({className:'store-marker',html:symbol(s).outerHTML,iconSize:[32,32],iconAnchor:[16,16]});
+}
+function paintKeys(){
+ const byBrand=pinMode==='brand';
+ const key=document.querySelector('.company-key');
+ const title=byBrand?'屋号':'運営会社';
+ key.replaceChildren();
+ key.setAttribute('aria-label',title+'別の表示店舗数');
+ if(legendBox){
+  legendBox.replaceChildren();
+  legendBox.classList.toggle('by-brand',byBrand);
+  legendBox.setAttribute('aria-label',title+'の凡例');
+ }
+ const names=byBrand?Object.keys(brandInfo):Object.keys(operatorInfo);
+ for(const name of new Set([...names,...shown.map(s=>s[pinMode])])){
+  const matches=shown.filter(s=>s[pinMode]===name);
+  if(!matches.length)continue;
+  const s=matches[0],info=pinInfo(s);
+  const row=el('div','legend-row');
+  row.append(symbol(s),document.createTextNode(info.short));
+  if(legendBox)legendBox.append(row);
+  const item=el('span','pin-total');
+  item.append(symbol(s),document.createTextNode((byBrand?name:info.short)+' '+matches.length+'店'));
+  key.append(item);
+ }
+ if(legendBox)legendBox.hidden=!shown.length;
+ key.hidden=!shown.length;
+}
+const modeButtons=document.querySelectorAll('.pin-mode button');
+for(const button of modeButtons)button.addEventListener('click',()=>{
+ if(pinMode===button.dataset.mode)return;
+ pinMode=button.dataset.mode;
+ for(const b of modeButtons)b.setAttribute('aria-pressed',String(b===button));
+ for(const s of STORES){
+  const marker=markers.get(s.id);
+  if(!marker)continue;
+  marker.options.title=s.name+'／'+(pinMode==='brand'?s.brand:pinInfo(s).short);
+  marker.setIcon(storeIcon(s));
+  const node=marker.getElement();
+  if(node)node.title=marker.options.title;
+ }
+ paintKeys();
+});
 function option(select,text,value){const o=el('option','',text);o.value=value;select.append(o);}
 function listOptions(select,values){for(const v of values)option(select,v,v);}
 const regions=['神戸','阪神南','阪神北','東播磨','北播磨','中播磨','西播磨','但馬','丹波','淡路'];
@@ -33,12 +103,7 @@ function initMap(){if(!window.L||!L.markerClusterGroup){$('map-status').textCont
   onAdd(){
    const box=L.DomUtil.create('div','map-legend');
    box.setAttribute('role','group');
-   box.setAttribute('aria-label','運営会社の凡例');
-   for(const company of Object.keys(operatorInfo)){
-    const row=el('div','legend-row');
-    row.append(symbol({company}),document.createTextNode(operatorInfo[company].short));
-    box.append(row);
-   }
+   legendBox=box;
    return box;
   }
  });
@@ -54,7 +119,7 @@ function initMap(){if(!window.L||!L.markerClusterGroup){$('map-status').textCont
  }
  map.on('tooltipopen',fitStoreLabel);
  clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,removeOutsideVisibleBounds:true,maxClusterRadius:48,iconCreateFunction:c=>L.divIcon({className:'map-cluster',html:'<div class="cluster-symbol"><span>'+c.getChildCount()+'</span></div>',iconSize:[44,44]})});
- for(const s of STORES){if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng))continue;const op=operatorInfo[s.company];const icon=L.divIcon({className:'store-marker',html:'<span class="operator-symbol operator-'+op.key+'">'+op.label+'</span>',iconSize:[32,32],iconAnchor:[16,16]});const m=L.marker([s.lat,s.lng],{icon,title:s.name+'／'+op.short,alt:s.name,keyboard:true});m.on('click',()=>showDetail(s));m.bindTooltip(s.name,{direction:'top',className:'store-label',offset:[0,-12]});markers.set(s.id,m);}clusters.addLayers([...markers.values()]);map.addLayer(clusters);map.fitBounds(allBounds,{padding:[12,12],animate:false});map.on('load',()=>map.invalidateSize());new ResizeObserver(()=>map.invalidateSize({animate:false})).observe($('map'));
+ for(const s of STORES){if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng))continue;const op=pinInfo(s);const icon=storeIcon(s);const m=L.marker([s.lat,s.lng],{icon,title:s.name+'／'+op.short,alt:s.name,keyboard:true});m.on('click',()=>showDetail(s));m.bindTooltip(s.name,{direction:'top',className:'store-label',offset:[0,-12]});markers.set(s.id,m);}clusters.addLayers([...markers.values()]);map.addLayer(clusters);map.fitBounds(allBounds,{padding:[12,12],animate:false});map.on('load',()=>map.invalidateSize());new ResizeObserver(()=>map.invalidateSize({animate:false})).observe($('map'));
 }
 function mapButton(s){const b=el('button','show-on-map','地図・詳細を見る');b.type='button';b.dataset.storeId=s.id;b.addEventListener('click',()=>openStore(s));return b;}
 function renderRegions(matches){
@@ -98,7 +163,7 @@ function renderRegions(matches){
  root.replaceChildren(fragment);
 }
 function render(){const q=normalize(query.value);shown=STORES.filter(s=>(!region.value||s.region===region.value)&&(!city.value||s.city===city.value)&&(!brand.value||s.brand===brand.value)&&(!company.value||s.company===company.value)&&(!q||normalize([s.name,s.brand,s.company,s.city,s.address].join(' ')).includes(q)));
- renderRegions(shown);
+ paintKeys();renderRegions(shown);
  $('results').textContent=shown.length===STORES.length?regions.length+'地域・全'+STORES.length+'店舗':shown.length+'店舗が該当（全'+STORES.length+'店舗）';$('map-status').textContent=shown.length+'店舗を地図と一覧に表示';$('empty').hidden=shown.length!==0;$('fit-results').disabled=shown.length===0;if(clusters){clusters.clearLayers();clusters.addLayers(shown.map(s=>markers.get(s.id)).filter(Boolean));}if(!$('detail').hidden)$('detail').hidden=true;
 }
 for(const node of [query,region,city,brand,company])node.addEventListener(node===query?'input':'change',()=>{if(node===region)refreshCities();render();});$('reset').addEventListener('click',()=>{for(const n of[query,region,city,brand,company])n.value='';refreshCities();render();});$('fit-results').addEventListener('click',fitShown);$('jump-list').addEventListener('click',()=>$('store-list').scrollIntoView({block:'start'}));$('topBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));refreshCities();initMap();render();
