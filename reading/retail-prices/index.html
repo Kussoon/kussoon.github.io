@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://kussoon.com/reading/retail-prices/" />
+    <meta name="description" content="昔の価格と今の価格を比べる。東京都区部の食品・日用品の小売物価、交通・光熱費・教育費・賃金・消費者物価指数などの長期推移を、出典付きのグラフと表で調べられます。" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#edf6fa" />
+    <title>
+      昔はいくらだった？ ― 数字で見る暮らしの物価の変遷 ―｜Kussoon
+    </title>
+    <link rel="stylesheet" href="style.css?v=1.0.0" />
+    <script type="module" src="app.js?v=1.0.0"></script>
+    <script>window.kussoonUmamiBeforeSend=function(type,payload){if(payload&&typeof payload==='object'){if(typeof payload.url==='string'){try{payload.url=new URL(payload.url,location.origin).pathname}catch(e){payload.url=location.pathname}}if(typeof payload.referrer==='string'){try{const r=new URL(payload.referrer,location.href);payload.referrer=r.origin+r.pathname}catch(e){payload.referrer=''}}}return payload;};</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap rail">
+        <a class="brand" href="/">Kussoon</a
+        ><a href="../">読み物・雑学</a><a href="#about">出典・見方</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">暮らしの統計　／　物価・料金・賃金</div>
+          <h1>昔はいくらだった？</h1>
+          <p>― 数字で見る暮らしの物価の変遷 ―</p>
+          <p class="version"><span>Version 1.0.0</span>　<span>最終更新：<time datetime="2026-12-31">2026年12月31日</time></span></p>
+        </div>
+        <svg viewBox="0 0 340 158" aria-hidden="true">
+          <g stroke="#bcd9e6" fill="none">
+            <path
+              d="M12 40H327M12 77H327M12 114H327M55 12V142M117 12V142M179 12V142M241 12V142M303 12V142"
+              stroke-dasharray="3 5"
+            />
+          </g>
+          <path
+            d="M21 96L83 65L147 83L209 41L259 56L313 17"
+            stroke="#509eb6"
+            stroke-width="4"
+            fill="none"
+            stroke-linejoin="round"
+          />
+          <g fill="white" stroke="#317f9c" stroke-width="3">
+            <circle cx="21" cy="96" r="5" />
+            <circle cx="83" cy="65" r="5" />
+            <circle cx="147" cy="83" r="5" />
+            <circle cx="209" cy="41" r="5" />
+            <circle cx="259" cy="56" r="5" />
+            <circle cx="313" cy="17" r="5" />
+          </g>
+          <ellipse cx="171" cy="141" rx="148" ry="9" fill="#d4e7ee" />
+          <use href="goods.svg#bread" x="38" y="40" width="116" height="116" />
+          <use href="goods.svg#ramen" x="111" y="37" width="135" height="120" />
+          <use href="goods.svg#cake" x="222" y="60" width="98" height="98" />
+        </svg>
+      </section>
+      <div class="rail intro">
+        <h2>身近な6品の価格</h2>
+        <span id="topPeriod"></span>
+      </div>
+      <div class="top-summary" aria-live="polite">
+        <p id="topConclusion"></p>
+        <p id="topCpi"></p>
+      </div>
+      <div class="top-toolbar">
+        <div id="topLegend" class="mini-legend" aria-label="カードの棒の凡例"></div>
+        <a class="history-jump" href="#history">1980年・2000年の価格を見る ↓</a>
+      </div>
+      <div id="cards" aria-live="polite">統計データを読み込んでいます…</div>
+      <details class="price-context">
+        <summary>米とガソリンの値動きの背景</summary>
+        <div class="price-context-grid">
+        <p><b>米：</b>2024年夏の需給の逼迫や在庫減少、品薄を背景に、2025年に価格が急上昇しました。<a href="https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap0/c0_1_00.html" target="_blank" rel="noopener noreferrer">農林水産省</a></p>
+        <p><b>ガソリン：</b>原油価格・為替の動きに左右され、2022年以降の燃料油補助金は値上がりを抑える役割を果たしました。<a href="https://www.enecho.meti.go.jp/about/whitepaper/2024/html/1-2-2.html" target="_blank" rel="noopener noreferrer">資源エネルギー庁</a></p>
+        </div>
+      </details>
+      <p class="muted caption">
+        各カードを選ぶと詳しく調べられます。6品は暮らしの一例であり、全国の物価全体とは異なります。
+      </p>
+      <section id="history" class="panel inside history">
+        <h2>昔の価格を振り返る</h2>
+        <p class="muted">東京都区部の年平均価格。各時代の販売単位で、その当時の価格を見てみましょう。</p>
+        <div id="historyView" aria-live="polite">長期データを読み込んでいます…</div>
+      </section>
+      <section id="explore" class="panel">
+        <nav id="tabs" aria-label="調べ方">
+          <button data-tab="compare">価格比較</button
+          ><button data-tab="trend">価格推移</button
+          ><button data-tab="rank">ランキング</button
+          ><button data-tab="fx">参考指標</button><button data-tab="living">生活費</button>
+        </nav>
+        <div class="inside">
+          <div id="selectors"></div>
+          <div id="view" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="about" class="panel inside">
+        <h2>価格の見方と出典</h2>
+        <p>
+          食品などの価格比較は東京都区部の指定規格に基づく名目価格です。「生活費」では東京・全国・個別事業者など、各料金の対象地域・条件・時点を明示しています。
+        </p>
+        <p>
+          小売物価の年平均は統計局の公表値、月別は各調査月の値です。生活費には年末の公定料金や年度の支払額もあります。価格、指数、参考指標は区別し、比較できない区間の倍率は表示しません。未公表の年平均は補いません。
+        </p>
+        <details>
+          <summary>換算・参考接続・ランキングの基準</summary>
+          <p>
+            容量だけが異なる同一商品などは確認済みの比較単位に換算します。公表値のままの価格は各点で確認できます。年内に規格が変わった場合、年平均は年報の表頭単位で掲載し、判定保留の年を単独で示します。
+          </p>
+          <p>
+            外食の一部は、持ち帰りを除くと明記された境界だけを破線で示します。破線をまたぐ倍率は求めません。倍率は基準時点を1.00倍として、同じ比較系列の換算額で計算します。
+          </p>
+          <p>
+            ランキングは、東京都区部の同じ銘柄で両年に数値があり、規格の比較を確認した組だけが対象です。カップ麺は同一指定商品の77gと78gを100gに換算し、変更年の年平均を除いた両端を比較しています。
+          </p>
+        </details>
+        <p>
+          出典　総務省統計局「<a
+            href="https://www.stat.go.jp/data/kouri/doukou/3.htm"
+            >小売物価統計調査</a
+          >」（<a
+            href="https://www.e-stat.go.jp/stat-search/files?toukei=00200571"
+            >e-Stat 00200571</a
+          >）をもとにKussoonが加工。比較判定は独自のものです。
+        </p>
+        <p>消費者物価指数（CPI）：総務省統計局「<a href="https://www.stat.go.jp/data/cpi/1.htm">消費者物価指数 結果</a>」（全国・総合・2025年基準の年平均接続指数）。各期間の指数の比で比較しています。</p>
+        <p>生活費と参考指標の追加データは、各系列の数値欄から原典にリンクしています。公表資料の数値をKussoonが独自整理・加工しています。</p>
+        <p id="updated" class="muted"></p>
+      </section>
+      <footer class="foot">
+        <nav class="footer-links" aria-label="Kussoon共通案内">
+          <a href="/">Kussoonトップ</a><a href="/sitemap/">サイトマップ</a><a href="/reading/">読み物・雑学</a><a href="/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a><a href="#top">ページの先頭へ</a>
+        </nav>
+        <p>© 2026 Kussoon. All rights reserved.</p>
+      </footer>
+    </main>
+    <dialog id="picker" aria-label="品目の選択">
+      <div class="rail">
+        <h2>品目を選ぶ</h2>
+        <button id="close">閉じる</button>
+      </div>
+      <input
+        id="query"
+        type="search"
+        placeholder="品目・銘柄を検索　例：牛肉"
+        aria-label="品目・銘柄を検索"
+      />
+      <div id="results"></div>
+    </dialog>
+    <script defer src="/common/footer-links.js"></script>
+    <noscript><p>価格の比較・グラフ表示にはJavaScriptが必要です。</p></noscript>
+  </body>
+</html>
+
