@@ -22,3 +22,15 @@
 .store-region .cards{padding:8px}
 .region-close{display:block;margin:8px auto;padding:10px 16px;color:var(--accent);background:transparent;border:0;font-weight:700;cursor:pointer;min-height:44px}
 @media(hover:hover){.region-title:hover,.region-close:hover{background:var(--chip)}}
+
+.pin-mode{display:flex;gap:4px;background:var(--chip);padding:4px;border:1px solid var(--line);border-radius:13px;margin:0 auto 12px;max-width:390px}
+.pin-mode button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pin-mode button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.pin-mode button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.operator-brand{border-radius:50%;font-family:system-ui,sans-serif;letter-spacing:-.02em}
+.map-shell .map-legend.by-brand{grid-template-columns:max-content;gap:4px;font-size:11px;padding:6px}
+.map-legend.by-brand .operator-symbol{width:20px;height:20px;font-size:9px}
+.map-legend.by-brand .legend-row{gap:4px}
+.company-key .pin-total{line-height:1.35}
+.company-key .operator-symbol{font-size:11px}
+@media(max-width:500px){.map-shell .map-legend.by-brand{font-size:10px;gap:3px}.map-legend.by-brand .operator-symbol{width:17px;height:17px;font-size:8px}}
