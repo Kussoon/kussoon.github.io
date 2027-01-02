@@ -1,6 +1,6 @@
-import { esc, fmt, dateLabel, comparable, formatRatio, perUnit, displayProse, yoyLabel, sourceSpec, specLegend } from "./charts.js?v=1.1.1";
-import { canCompare, livingNote } from "./living.js?v=1.1.1";
-import { retailMenuPair } from "./price-menu.js?v=1.1.1";
+import { esc, fmt, dateLabel, comparable, formatRatio, perUnit, displayProse, yoyLabel, sourceSpec, specLegend } from "./charts.js?v=1.1.2";
+import { canCompare, livingNote } from "./living.js?v=1.1.2";
+import { retailMenuPair } from "./price-menu.js?v=1.1.2";
 
 const ICONS = {"1001":"rice","2102":"ramen","1712":"cake","1021":"bread","1341":"eggs","7301":"gas"};
 export function overviewCards(top) {
@@ -42,13 +42,22 @@ const FEES = [
 const CONTRASTS = [
   {id:"pension-premium",title:"国民年金保険料",year:"1970",unit:"1か月",meta:"全国・定額保険料",yearSuffix:"年度"},
 ];
+// Keep the featured explanation concise and in natural polite sentences.
+function featuredFeeNote(s){
+  let note=livingNote(s);
+  if(s.id==="bus")note=note.replace("23区の一般系統・大人均一運賃。古い年は業界資料等、年末価格を長期統計と照合。","東京23区の一般系統の大人均一運賃です。古い年は業界資料などと長期統計を照合しています。");
+  if(s.id==="water-13")note=note.replace("月20m³・上水道のみ。夏季の基本料金軽減や下水道を含まない。","月20m³を使用した場合の上水道料金です。夏季の基本料金軽減や下水道料金は含みません。");
+  if(s.id==="taxi3")note=note.replace("東京特別区・武三地区。旧中型／普通車上限。固定距離は加算距離に基づくモデル計算（時間・深夜・迎車等なし）。2007年車両区分変更。1989～91年の外税未確認値は省略。初乗り距離変更時は直接比較不可。","旧中型車・普通車の上限運賃を基に3kmの料金を算出しています。時間加算・深夜・迎車料金などは含みません。2007年に車両区分が変わりました。1989～91年の外税未確認値は省略しています。初乗り距離が異なる場合、初乗り料金だけでは比較できません。");
+  if(s.id==="pension-premium")note=note.replace("第1号被保険者の定額保険料（月額）、付加保険料・免除なし。","第1号被保険者の定額保険料（月額）です。付加保険料や免除は含みません。").replace("1970年度は7月改定後の年齢統一額。","1970年度は7月改定後の年齢統一額です。").replace(/(月額[\d,]+円)。/g,"$1です。");
+  return note;
+}
 function feePair(cfg,living) {
   const s=living?.series?.find(x=>x.id===cfg.id);
   if(!s)return null;
   const old=s.points.find(p=>p[0]===cfg.year),now=s.points.filter(p=>/^\d{4}$/.test(p[0])).at(-1);
   if(!canCompare(s,old,now)||+now[0]-+old[0]<20)return null;
   const p=a=>({t:a[0],raw:a[1],url:living.sources[a[3]]});
-  return {...cfg,kind:"living",group:s.group,old:p(old),now:p(now),x:old[1],y:now[1],ratio:now[1]/old[1],spec:livingNote(s)};
+  return {...cfg,kind:"living",group:s.group,old:p(old),now:p(now),x:old[1],y:now[1],ratio:now[1]/old[1],spec:featuredFeeNote(s)};
 }
 export function longTermCards(living) {
   return FEES.map(c=>feePair(c,living)).filter(Boolean).sort((a,b)=>b.ratio-a.ratio);
@@ -56,7 +65,7 @@ export function longTermCards(living) {
 function retailContrast(code,title,retail){
   const {old,now}=retailMenuPair(retail.get(code));
   if(!old||!now)return null;
-  return {id:code,title,unit:now.unit,meta:"東京都区部・年平均",spec:old.spec===now.spec?now.spec+"。":code==="1021"?"旧：普通品（1kg）。新：普通品（1kg）。":"旧："+old.spec+"。新："+now.spec+"。",old:{t:old.t,raw:old.value,url:old.url},now:{t:now.t,raw:now.value,url:now.url},x:old.value,y:now.value,ratio:now.value/old.value};
+  return {id:code,title,unit:now.unit,meta:"東京都区部・年平均",spec:old.spec===now.spec?now.spec+"です。":code==="1021"?"旧・新ともに普通品（1kg）です。":code==="1412"?"旧資料では「ばれいしょ」、新資料では「じゃがいも」と表記されています。ともに1kgあたりの価格です。":"旧："+old.spec+"。新："+now.spec+"。",old:{t:old.t,raw:old.value,url:old.url},now:{t:now.t,raw:now.value,url:now.url},x:old.value,y:now.value,ratio:now.value/old.value};
 }
 // Independent, source-linked observations rather than an invented continuous
 // series. These three examples replace the recently based comparison rows.
@@ -64,15 +73,15 @@ function retailContrast(code,title,retail){
 // models or a quality-adjusted index.
 const STABLE_EXAMPLES=[
   {id:"contrast-banana",title:"バナナ",unit:"1kg",meta:"東京都区部・年平均",
-    spec:"1965年はバナナ1kg（産地指定なし）、2025年はフィリピン産（高地栽培などを除く）1kg。産地指定は異なるが同じ果実の同じ重量の公表額。",
+    spec:"1965年はバナナ1kg（産地指定なし）、2025年はフィリピン産（高地栽培などを除く）1kgです。産地指定は異なりますが、同じ果実の同じ重量の公表額です。",
     old:{t:"1965",raw:264,url:"https://www.stat.go.jp/data/kouri/doukou/zuhyou/kubu_chouki.xls"},
     now:{t:"2025",raw:353,url:"https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040446318&fileKind=0"}},
   {id:"contrast-fixed-call",title:"固定電話の通話料",unit:"3分",meta:"固定電話から固定電話・市内通話",
-    spec:"1976年東京都区部の市内3分、2026年NTT東日本の加入電話の税込3分通話料（全国一律）。回線基本料は除く。2027年4月から10.45円への改定予定。",
+    spec:"1976年は東京都区部の市内3分、2026年はNTT東日本の加入電話の税込3分通話料（全国一律）です。回線基本料は含みません。2027年4月から10.45円への改定が予定されています。",
     old:{t:"1976",raw:10,url:"https://www.stat.go.jp/data/kouri/doukou/zuhyou/kubu_chouki.xls"},
     now:{t:"2026",raw:9.35,url:"https://www.ntt-east.co.jp/release/detail/20260930_02.html"}},
   {id:"contrast-calculator",title:"家庭用電卓",unit:"1台",meta:"カシオの製品例（異なる機種）",
-    spec:"1972年発売の6桁表示カシオミニの発売時価格と、2027年1月1日に確認した8桁表示LC-797Aの税込メーカー希望小売価格。四則計算機能のある異なる機種の例で、同一型番・平均価格・品質調整済指数ではない。",
+    spec:"1972年発売の6桁表示カシオミニの発売時価格と、2027年1月1日に確認した8桁表示LC-797Aの税込メーカー希望小売価格です。四則計算機能のある異なる機種の例で、同一型番の価格比較・平均価格・品質調整済みの指数ではありません。",
     old:{t:"1972",raw:12800,url:"https://www.casio.co.jp/company/history/chapter01/"},
     now:{t:"2027",label:"2027年1月時点",raw:1210,url:"https://www.casio.com/jp/basic-calculators/product.LC-797A/"}}
 ];
@@ -85,7 +94,7 @@ function year(c,p){return p.label||dateLabel(p.t,c.yearSuffix)}
 export function longTermCardBody(c) {
   const side=(p,label,value)=>'<span class="card-price-side"><span class="card-era">'+label+'</span><span class="card-year">'+esc(year(c,p))+'</span><span class="unit">'+esc(perUnit(c.unit))+'</span><span class="card-amount">'+fmt(value)+'<small>円</small></span></span>';
   return '<span class="classic-card-title"><b>'+esc(c.title)+'</b></span>'+
-    '<span class="classic-card-art"><svg aria-hidden="true"><use href="goods.svg?v=1.1.1#'+esc(c.icon)+'"/></svg><span class="tag '+ratioClass(c)+'">'+formatRatio(c.ratio)+'倍</span></span>'+
+    '<span class="classic-card-art"><svg aria-hidden="true"><use href="goods.svg?v=1.1.2#'+esc(c.icon)+'"/></svg><span class="tag '+ratioClass(c)+'">'+formatRatio(c.ratio)+'倍</span></span>'+
     '<span class="card-meta">'+esc(c.meta)+'</span>'+
     '<span class="card-prices">'+side(c.old,"昔の価格",c.x)+'<span class="card-separator" aria-hidden="true">→</span>'+side(c.now,"最近の価格",c.y)+'</span>'+
     '<span class="mini" aria-label="昔と最近の価格の比"><i style="width:'+(100*c.x/Math.max(c.x,c.y))+'%"></i><i style="width:'+(100*c.y/Math.max(c.x,c.y))+'%"></i></span>';

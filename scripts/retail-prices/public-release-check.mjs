@@ -1,10 +1,10 @@
 import {readFileSync,readdirSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {formatRatio,yoyLabel,retailName,specText,sourceSpec,specLegend,dateLabel,displayProse} from "../../reading/retail-prices/charts.js?v=1.1.1";
-import {priceMenuSections,longPriceContext,nominalComparison,longRanking} from "../../reading/retail-prices/price-menu.js?v=1.1.1";
-import {longTermCards,contrastRows,featuredHistoryView,sharedComparison} from "../../reading/retail-prices/overview.js?v=1.1.1";
-import {livingView,livingNote,livingPointNote,livingUnit,livingNumber} from "../../reading/retail-prices/living.js?v=1.1.1";
+import {formatRatio,yoyLabel,retailName,specText,sourceSpec,specLegend,dateLabel,displayProse} from "../../reading/retail-prices/charts.js?v=1.1.2";
+import {priceMenuSections,longPriceContext,nominalComparison,longRanking} from "../../reading/retail-prices/price-menu.js?v=1.1.2";
+import {longTermCards,contrastRows,featuredHistoryView,sharedComparison} from "../../reading/retail-prices/overview.js?v=1.1.2";
+import {livingView,livingNote,livingPointNote,livingUnit,livingNumber,plot} from "../../reading/retail-prices/living.js?v=1.1.2";
 const root=new URL("../../reading/retail-prices/",import.meta.url);
 const read=f=>JSON.parse(readFileSync(new URL("data/"+f+".json",root)));
 const cat=read("catalog"),living=read("living");
@@ -44,7 +44,7 @@ test("public data contains only the approved menu, featured cards and sources",(
 });
 test("official URL, version, only relevant tabs, links and sitemap",()=>{
  assert.match(html,/rel="canonical" href="https:\/\/kussoon\.com\/reading\/retail-prices\//);
- assert.match(html,/Version 1\.1\.1/);assert.match(html,/datetime="2027-01-02"/);
+ assert.match(html,/Version 1\.1\.2/);assert.match(html,/datetime="2027-01-02"/);
  assert.match(html,/name="robots" content="index,follow"/);
  assert.deepEqual([...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),["compare","trend","fx"]);
  assert.match(html,/data-menu-tab="rank"/);assert.match(html,/common\/footer-links\.js/);
@@ -73,8 +73,8 @@ test("item detail navigation keeps retail tabs on the chosen product and opens f
  try{
    globalThis.document={getElementById:el,addEventListener:(name,fn)=>{events[name]=fn}};
    globalThis.window={addEventListener(){}};
-   globalThis.fetch=async path=>({ok:true,json:async()=>read(path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.1$/,""))});
-   await import("../../reading/retail-prices/app.js?v=1.1.1");
+   globalThis.fetch=async path=>({ok:true,json:async()=>read(path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.2$/,""))});
+   await import("../../reading/retail-prices/app.js?v=1.1.2");
    await until(()=>el("priceMenu").innerHTML.includes('data-pick="2102"')&&ready()&&el("view").innerHTML.includes("6.29倍"));
    assert.equal(el("detailTitle").textContent,"ラーメン（中華そば）の詳細");
    // A real catalogue row for each of the 16 small retail price series.
@@ -181,12 +181,12 @@ test("slow and out-of-order item changes clear stale amounts, display loading, a
   globalThis.document={getElementById:el,addEventListener:(name,fn)=>{events[name]=fn}};
   globalThis.window={addEventListener(){}};
   globalThis.fetch=path=>{
-   const key=path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.1$/,"");
+   const key=path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.2$/,"");
    const result={ok:true,json:async()=>read(key)};
    if(defer.has(key))return new Promise(resolve=>delayed.set(key,()=>resolve(result)));
    return Promise.resolve(result);
   };
-  await import("../../reading/retail-prices/app.js?v=1.1.1&slow-proofreading");
+  await import("../../reading/retail-prices/app.js?v=1.1.2&slow-proofreading");
   await until(()=>ready()&&el("view").innerHTML.includes("6.29倍"));
   click("2133");
   assert.equal(el("detailTitle").textContent,"カレーライスの詳細");
@@ -240,5 +240,29 @@ test("all approved proofreading notes and verified replacement source links",()=
  assert(html.includes("商標名のみを指定"));
  assert(!html.includes("米とガソリン"));
  assert(html.indexOf('id="about"')<html.indexOf("ガソリンの値動きの背景"));
- assert(html.includes("v=1.1.1"));
+ assert(html.includes("v=1.1.2"));
+});
+
+test("final editorial polish preserves values, explains conversions and shows clean percentage ticks",()=>{
+ const data=read("living");
+ const featured=[...longTermCards(data),...contrastRows(data,retail)];
+ assert.equal(featured.length,12);
+ for(const c of featured)assert(/(?:です|ます|ません|ました)。$/.test(c.spec),c.title);
+ assert.equal(featured.find(c=>c.id==="1021").spec,"旧・新ともに普通品（1kg）です。");
+ assert.equal(sourceSpec(at("1401","1970")),"「キャベツ」1kg");
+ assert.equal(sourceSpec(at("1401","2025")),"キャベツ");
+ // Price values, ratio and the target unit are not modified; only the
+ // display label distinguishes a numerically converted observation.
+ const ranking=longRanking(retail);
+ const butter=ranking.filter(r=>r[2]==="1321");
+ assert.deepEqual(butter.map(r=>[r[0],r[4],r[5],r[6]]),[["1970-2025","100g換算",80,283.5],["2000-2025","100g換算",162.5,283.5]]);
+ assert(ranking.some(r=>r[2]==="1761"&&r[4]==="100g"));
+ const jgb=data.series.find(s=>s.id==="jgb-annual");
+ let v=livingView(data,{group:jgb.group,id:jgb.id,left:"1987",right:"2025",range:"all"},390,{categoryMenu:true});
+ assert.match(v.html,/5\.002％/);assert.match(v.html,/1\.543％/);
+ assert(!/5\.002%|1\.543%/.test(v.html));
+ const svg=plot(jgb,jgb.points,390,"2025");
+ const ticks=[...svg.matchAll(/<text [^>]+>([^<]+％)<\/text>/g)].map(m=>m[1]);
+ assert.deepEqual(ticks,["-2％","0％","2％","4％","6％","8％"]);
+ assert(svg.includes("2025年 1.543％"));assert(svg.includes("1987年 5.002％"));
 });

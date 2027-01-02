@@ -15,12 +15,12 @@ import {
   specText,
   specLegend,
   esc,
-} from "./charts.js?v=1.1.1";
+} from "./charts.js?v=1.1.2";
 
-import { longTermCards, contrastRows, longTermCardBody, longTermCpi, featuredHistoryView, sharedComparison } from "./overview.js?v=1.1.1";
-import { fxView } from "./fx.js?v=1.1.1";
-import { priceMenu, priceMenuSections, longPriceContext, nominalComparison, longRanking } from "./price-menu.js?v=1.1.1";
-import { livingView } from "./living.js?v=1.1.1";
+import { longTermCards, contrastRows, longTermCardBody, longTermCpi, featuredHistoryView, sharedComparison } from "./overview.js?v=1.1.2";
+import { fxView } from "./fx.js?v=1.1.2";
+import { priceMenu, priceMenuSections, longPriceContext, nominalComparison, longRanking } from "./price-menu.js?v=1.1.2";
+import { livingView } from "./living.js?v=1.1.2";
 // A fee detail is opened only by explicitly choosing that series.
 const livingState={ group:"", id:"", left:"", right:"", range:"all" };
 const retailTabs=new Set(["compare","trend","fx"]);
@@ -33,7 +33,7 @@ function load(file) {
   if (!cache.has(file))
     cache.set(
       file,
-      fetch("data/" + file + ".json?v=1.1.1")
+      fetch("data/" + file + ".json?v=1.1.2")
         .then((r) => {
           if (!r.ok) throw Error(r.status);
           return r.json();
