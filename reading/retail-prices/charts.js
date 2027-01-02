@@ -3,6 +3,14 @@ const formatters = [0, 1, 2].map(
     new Intl.NumberFormat("ja-JP", { maximumFractionDigits }),
 );
 export const fmt = (n, d = 2) => formatters[d].format(n);
+// Multipliers use decimal half-up at two places. Allow only a machine-
+// precision tolerance for division artifacts (9.35 / 10 = 0.9349999999999999).
+const ratioFormatter = new Intl.NumberFormat("ja-JP", {
+  minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:false
+});
+export const formatRatio = n => ratioFormatter.format(
+  Math.sign(n)*Math.round((Math.abs(n)+Number.EPSILON*Math.max(1,Math.abs(n)))*100)/100
+);
 export const signed = (n, d = 2) => (n > 0 ? "+" : "") + fmt(n, d);
 export const dateLabel = (t) =>
   t.slice(0, 4) + "年" + (t.length > 4 ? Number(t.slice(5, 7)) + "月" : "");
@@ -38,6 +46,21 @@ export function reference(p, q, approved) {
     );
   return q.t === "2019-10" && !p.hold && !q.hold;
 }
+// Two carefully reviewed long-term Tokyo endpoints. The historical table and
+// 2025 annual report describe the same ordinary white bread or potato and
+// the same 1kg quantity: the segment break is a source/name boundary, not a
+// different product or unit. Restrict the exception to the verified years
+// and exact specifications; do not join all historic series or chart gaps.
+function reviewedHistoricalPrice(p,q){
+  if(p.a!=="13100"||p.unit!=="1kg"||q.unit!=="1kg"||p.target!=="1kg"||q.target!=="1kg"||p.factor!==1||q.factor!==1)return false;
+  const [old,now]=p.t<q.t?[p,q]:[q,p];
+  if(old.t!=="1970"||now.t!=="2025")return false;
+  const reviewed={
+    "1021":["1021-13100-a03","1021-13100-a05","食パン","「食パン」普通品,1kg","普通品"],
+    "1412":["1412-13100-a01","1412-13100-a03","じゃがいも","ばれいしょ","じゃがいも"]
+  }[old.c];
+  return !!reviewed&&old.id===reviewed[0]&&now.id===reviewed[1]&&old.name===reviewed[2]&&now.name===reviewed[2]&&old.spec===reviewed[3]&&now.spec===reviewed[4];
+}
 export function comparable(p, q) {
   if (
     p?.raw == null ||
@@ -52,6 +75,7 @@ export function comparable(p, q) {
   )
     return false;
   if (p.id === q.id) return true;
+  if (reviewedHistoricalPrice(p,q)) return true;
   // Only the reviewed 77/78g cup-noodle endpoint comparison can span a held annual value.
   return (
     p.c === "1051" &&
@@ -235,7 +259,7 @@ export function line(groups, times, mode, focus, width) {
         '" stroke="white"><title>' +
         dateLabel(p.t) +
         " " +
-        (mode === "index" ? p.y.toFixed(2) + "倍" : fmt(p.y)) +
+        (mode === "index" ? formatRatio(p.y) + "倍" : fmt(p.y)) +
         "</title>" +
         dot(g.i, xp, yp, times.length > 60 && join ? 1.65 : 4.1) +
         "</g>";

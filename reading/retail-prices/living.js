@@ -1,10 +1,32 @@
-import {esc} from "./charts.js";
+import {esc,formatRatio} from "./charts.js?v=1.1.0";
 
 // Displayed observations retain their frequency, source, and comparison segment.
 // A missing period is not substituted with the nearest date.
 export function canCompare(series,a,b) {
-  return !!(series.compare && a && b && !a[5] && !b[5] &&
-    a[2]===b[2] && a[1]>0 && Number.isFinite(b[1]));
+  if(!(series.compare && a && b && !a[5] && !b[5] && a[1]>0 && Number.isFinite(b[1])))return false;
+  if(a[2]===b[2])return true;
+  // The national tuition benchmark was a uniform amount before 2004 and
+  // a national standard thereafter. The two dated tariff observations
+  // compare those government-set amounts, not fees at every university.
+  // The adult one-day passport's fixed price is both its minimum and maximum
+  // before variable pricing. Compare only that same defined bound, not
+  // a mean, attendance-weighted value, or a particular day.
+  const pair=new Set([a[2],b[2]]);
+  if(series.id==="uni-national-university-tuition"&&series.unit==="円／年度")
+    return pair.has("国立大学学部新入生の年額")&&pair.has("国立大学学部授業料標準額");
+  if(["disney-下限","disney-上限"].includes(series.id)&&series.unit==="円／大人1日")
+    return pair.has("年末時点の定価")&&pair.has("年末時点の設定価格帯");
+  // Compare fixed consumer examples across specifically reviewed tariff
+  // changes; never permit arbitrary connecting segments.
+  if(series.id==="rail"&&series.unit==="円／片道")
+    return pair.has("旧国鉄最低運賃")&&pair.has("main");
+  if(series.id==="air-jal-tokyo-osaka"&&series.unit==="円／人・片道")
+    return pair.has("旧普通運賃")&&pair.has("フレックス普通席タイプA");
+  if(series.id==="yupack-fixed-parcel"&&series.unit==="円／個")
+    return pair.has("市内重量制")&&pair.has("サイズ制60サイズ");
+  if(series.id==="parcel-yamato-fixed"&&series.unit==="円／個")
+    return pair.has("同一区域内の100cm・10kg")&&pair.has("同一都道府県内100サイズ");
+  return false;
 }
 const fmt = n => new Intl.NumberFormat("ja-JP",{maximumFractionDigits:4}).format(n);
 const dlabel=(date,kind="")=>{
@@ -23,7 +45,7 @@ const label=(s,p)=>dlabel(p[0],s.kind)+(p[5]?"（参考・暫定）":"");
 export function chooseDefaults(s) {
   const latest=s.points.at(-1);
   const comparable=s.points.filter(p=>canCompare(s,p,latest));
-  const left=comparable.find(p=>p[0]==="2020")||comparable.find(p=>p[0]==="2015")||comparable[0]||s.points[0];
+  const left=(s.id==="uni-national-university-tuition"?comparable.find(p=>p[0]==="1970"):null)||comparable.find(p=>+p[0].slice(0,4)<=2000&&p[0]!==latest[0])||comparable[0]||s.points[0];
   return [left[0],latest[0]];
 }
 export function plot(s, points, width, selected) {
@@ -58,9 +80,9 @@ export function plot(s, points, width, selected) {
     const p=points[Math.round((points.length-1)*i/(nt-1))];
     if(!ticks.includes(p))ticks.push(p);
   }
-  return '<svg class="living-plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(s.title+"の推移")+'"><g font-size="11" fill="#4c677c">'+grid+ticks.map(p=>'<text x="'+Math.min(w-25,Math.max(26,x(p)))+'" y="'+(h-9)+'" text-anchor="middle">'+esc(p[0].length===4?p[0]+"年":p[0].slice(0,7))+'</text>').join("")+'</g>'+paths+circles+'</svg>';
+  return '<svg class="living-plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(s.title+"の推移")+'"><g font-size="11" fill="#4c677c">'+grid+ticks.map(p=>'<text x="'+Math.min(w-25,Math.max(26,x(p)))+'" y="'+(h-9)+'" text-anchor="middle">'+esc(p[0].length===4?dlabel(p[0],s.kind):p[0].slice(0,7))+'</text>').join("")+'</g>'+paths+circles+'</svg>';
 }
-export function livingView(data,st,width) {
+export function livingView(data,st,width,options={}) {
   const groups=groupOrder.filter(g=>data.series.some(s=>s.group===g));
   if(!groups.includes(st.group))st.group=groups[0];
   const found=data.series.filter(s=>s.group===st.group);
@@ -75,12 +97,12 @@ export function livingView(data,st,width) {
   const last=serial(pts.at(-1)[0]);
   const visible=st.range==="all"?pts:pts.filter(p=>serial(p[0])>=last-Number(st.range||30));
   const stats=canCompare(series,a,b)?
-    '<div class="delta '+(b[1]>=a[1]?'rise':'fall')+'"><b>'+esc(money(series,b[1]-a[1]))+' の差</b><strong>'+(b[1]/a[1]).toFixed(2)+'倍</strong><span> '+esc(series.unit)+'</span></div>':
+    '<div class="delta '+(b[1]>=a[1]?'rise':'fall')+'"><b>'+esc(money(series,b[1]-a[1]))+' の差</b><strong>'+formatRatio(b[1]/a[1])+'倍</strong><span> '+esc(series.unit)+'</span></div>':
     '<p class="warning">'+(series.unit==="％"?"金利は倍率でなく利回りそのものを表示します。":"対象・規格・時点の定義が異なるか、参考値のため、単純な倍率は表示しません。")+'</p>';
   const card=p=>'<div class="info"><b>'+esc(label(series,p))+'</b><p><strong>'+esc(money(series,p[1]))+'</strong> / '+esc(series.unit)+'</p>'+ (p[4]?'<p class="muted">'+esc(p[4])+'</p>':'')+sourceLink(data,p)+'</div>';
   const max=Math.max(1,Math.abs(a[1]),Math.abs(b[1]));
   const visual=a[1]>=0&&b[1]>=0&&series.unit!=="％"?'<div class="bars"><div class="muted">収録値の比較（0を起点）</div>'+[[a,0],[b,1]].map(([p,i])=>'<div class="bar"><b>'+esc(label(series,p))+'</b><div><i style="width:'+100*p[1]/max+'%;background:var(--c'+i+')"></i></div><strong>'+esc(money(series,p[1]))+'</strong></div>').join("")+'</div>':'';
-  const hdr='<div class="controls living-controls">'+select("livingGroup","分類",groups.map(g=>[g,g]),st.group)+select("livingId","料金・指標",found.map(s=>[s.id,s.title+"（"+s.points[0][0].slice(0,4)+"〜"+s.points.at(-1)[0].slice(0,4)+"）"]),st.id)+'</div>';
+  const hdr=options.categoryMenu?'':'<div class="controls living-controls">'+select("livingGroup","分類",groups.map(g=>[g,g]),st.group)+select("livingId","料金・指標",found.map(s=>[s.id,s.title+"（"+s.points[0][0].slice(0,4)+"〜"+s.points.at(-1)[0].slice(0,4)+"）"]),st.id)+'</div>';
   let html='<div class="living-heading"><h2>'+esc(series.title)+'</h2><p class="muted">'+esc(series.area+"　｜　"+series.kind+"　｜　"+series.unit)+'</p></div><p class="living-note">'+esc(series.note)+'</p>';
   html+='<div class="controls two">'+select("livingLeft","比較元",opts,st.left)+select("livingRight","比較先",opts,st.right)+'</div>'+stats+visual+'<div class="two">'+card(a)+card(b)+'</div>';
   html+='<h3>収録値の推移</h3><div class="chips">'+range.map(([v,l])=>'<button type="button" data-living-range="'+v+'" aria-pressed="'+((st.range||"all")===v)+'">'+l+'</button>').join("")+'</div>';
