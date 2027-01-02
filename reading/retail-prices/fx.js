@@ -1,5 +1,5 @@
-import { line, fmt, dateLabel, comparable, esc, formatRatio } from "./charts.js?v=1.1.1";
-import {longPriceContext,nominalComparison} from "./price-menu.js?v=1.1.1";
+import { line, fmt, dateLabel, comparable, esc, formatRatio } from "./charts.js?v=1.1.2";
+import {longPriceContext,nominalComparison} from "./price-menu.js?v=1.1.2";
 
 const time = t => t.length === 4 ? +t : +t.slice(0,4)*12 + Number(t.slice(5))-1;
 const ratio = n => n == null ? "比較不可" : formatRatio(n)+"倍";

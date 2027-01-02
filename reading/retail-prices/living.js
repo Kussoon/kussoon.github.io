@@ -1,4 +1,4 @@
-import {esc,formatRatio,dateLabel,displayProse,displayUnit} from "./charts.js?v=1.1.1";
+import {esc,formatRatio,dateLabel,displayProse,displayUnit} from "./charts.js?v=1.1.2";
 
 // Displayed observations retain their frequency, source, and comparison segment.
 // A missing period is not substituted with the nearest date.
@@ -46,9 +46,9 @@ export function livingNote(s){
   // applicable to the selected series (including in the headline sources).
   const notes={
     "uni-national-university-tuition":"入学金・施設費を除く。2004年度以降は国が定める標準額（実際の授業料は大学により異なる）。未調査年は補いません。",
-    "uni-private-university-tuition":"入学金・施設費を除く。全国の学部新入生の授業料を入学定員で加重平均した額です。未調査年は補いません。",
-    "post-ordinary_postcard_jpy":"通常はがき1通の国内郵便料金。各年末時点の料金です。",
-    "bath-tokyo":"一般公衆浴場の公定上限。サウナ等は別料金。東京都の1988年以前の価格は東京都浴場組合の記録で補足しています。",
+    "uni-private-university-tuition":"入学金・施設費は含みません。全国の学部新入生の授業料を入学定員で加重平均した額です。未調査年は補いません。",
+    "post-ordinary_postcard_jpy":"通常はがき1通の国内郵便料金を各年末時点で比較しています。",
+    "bath-tokyo":"一般公衆浴場の公定上限額です。サウナなどは別料金です。東京都の1988年以前の価格は東京都浴場組合の記録で補足しています。",
     "nhk-satellite_color_or_satellite_monthly_jpy":"衛星契約の通常期払いの月額換算。1989年の系列開始時から口座振替の料金で、2023年10月以降は支払方法による料金の違いがありません。年払い割引は含みません。",
     "disney-下限":"2020年までは定価、2021年以降は年末時点の設定価格帯の下限。年平均や年間最安値ではありません。施設内容は時代により異なります。",
     "disney-上限":"2020年までは定価、2021年以降は年末時点の設定価格帯の上限。年平均や年間最高値ではありません。施設内容は時代により異なります。"
@@ -96,14 +96,25 @@ export function plot(s, points, width, selected) {
   const w=Math.max(292,Math.floor(width||640)), h=w<500?215:300, L=w<500?60:82,R=12,T=16,B=35;
   const xmin=serial(points[0][0]),xmax=serial(points.at(-1)[0]);
   const ys=points.map(p=>p[1]);
-  const ymin=Math.min(0,...ys), max=Math.max(0,...ys);
+  let ymin=Math.min(0,...ys), max=Math.max(0,...ys);
+  const percent=s.unit==="％";
+  let gridValues;
+  if(percent){
+    // Axis ticks are guide marks, not observations. Use round intervals
+    // and the same percent symbol as the exact values in cards/tooltips.
+    const step=(max-ymin||1)/4,mag=10**Math.floor(Math.log10(step));
+    const inc=[1,2,2.5,5,10].find(n=>n*mag>=step)*mag;
+    const first=Math.floor(ymin/inc),last=Math.max(first+1,Math.ceil(max/inc));
+    ymin=first*inc;max=last*inc;
+    gridValues=Array.from({length:last-first+1},(_,i)=>(first+i)*inc);
+  }else gridValues=Array.from({length:5},(_,i)=>ymin+(max-ymin)*i/4);
   const span=max-ymin||1;
   const ypad=Math.max(span*.07,0.01), ymax=max+ypad;
   const x=p=>xmin===xmax?(L+w-R)/2:L+(serial(p[0])-xmin)/(xmax-xmin)*(w-L-R);
   const y=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
-  const nice=v=>new Intl.NumberFormat("ja-JP",{maximumFractionDigits:2,notation:Math.abs(v)>99999?"compact":"standard"}).format(v);
-  const grid=Array.from({length:5},(_,i)=>{
-    const tick=ymin+(max-ymin)*i/4, yy=y(tick);
+  const nice=v=>new Intl.NumberFormat("ja-JP",{maximumFractionDigits:percent?3:2,notation:Math.abs(v)>99999?"compact":"standard"}).format(v)+(percent?livingSuffix(s):"");
+  const grid=gridValues.map(tick=>{
+    const yy=y(tick);
     return '<line x1="'+L+'" y1="'+yy+'" x2="'+(w-R)+'" y2="'+yy+'" stroke="#d7e6ed" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+esc(nice(tick))+'</text>';
   }).join("");
   let paths="",prev;
@@ -143,7 +154,7 @@ export function livingView(data,st,width,options={}) {
   const visible=st.range==="all"?pts:pts.filter(p=>serial(p[0])>=last-Number(st.range||30));
   const stats=canCompare(series,a,b)?
     '<div class="delta '+(b[1]>=a[1]?'rise':'fall')+'"><b>'+esc(money(series,b[1]-a[1]))+' の差</b><strong>'+formatRatio(b[1]/a[1])+'倍</strong>'+(livingUnit(series)?'<span> '+esc(livingUnit(series))+'</span>':'')+'</div>':
-    '<p class="warning">'+(series.unit==="％"?"金利は倍率でなく利回りそのものを表示します。":"対象・規格・時点の定義が異なるか、参考値のため、単純な倍率は表示しません。")+'</p>';
+    '<p class="warning">'+(series.unit==="％"?"金利は倍率ではなく利回り（％）で表示します。グラフの目盛りは読みやすい間隔とし、各年の値はグラフの点や比較欄で確認できます。":"対象・規格・時点の定義が異なるか、参考値のため、単純な倍率は表示しません。")+'</p>';
   const card=p=>{
     const unit=series.unit==="％"?"":livingUnit(series,p);
     return '<div class="info"><b>'+esc(label(series,p))+'</b><p><strong>'+esc(money(series,p[1]))+'</strong>'+(unit?' / '+esc(unit):'')+'</p>'+(p[4]?'<p class="muted">'+esc(livingPointNote(series,p))+'</p>':'')+sourceLink(data,p)+'</div>';

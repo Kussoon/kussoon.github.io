@@ -26,6 +26,10 @@ export const yoyLabel = t => /^\d{4}$/.test(t)?"前年比":"前年同月比";
 export const specText = s => String(s??"").trim().replace(/[~〜]/g,"～").replaceAll("(","（").replaceAll(")","）").replace(/\s*[,，]\s*/g,"、").replace(/\s*:\s*/g,"：");
 export const sourceSpec = p => {
   const name=specText(p.name),spec=specText(p.spec);
+  // The historical table sometimes repeats the exact item name inside
+  // Japanese quotes at the beginning of its specification (e.g. cabbage).
+  // Retain the entire original specification, but avoid adding the name twice.
+  if(name&&spec.startsWith("「"+name+"」"))return spec;
   return [...new Set([name,spec].filter(Boolean))].join("　");
 };
 export const specLegend = p => String(p.spec??"").includes("●商標指定")?

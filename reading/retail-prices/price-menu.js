@@ -1,5 +1,5 @@
-import {esc,fmt,comparable,dateLabel,retailName,displayUnit} from "./charts.js?v=1.1.1";
-import {canCompare,livingUnit,livingSuffix,livingNumber,livingArea} from "./living.js?v=1.1.1";
+import {esc,fmt,comparable,dateLabel,retailName,displayUnit} from "./charts.js?v=1.1.2";
+import {canCompare,livingUnit,livingSuffix,livingNumber,livingArea} from "./living.js?v=1.1.2";
 
 // Use a pair of actual observations, never substitute another brand/area or
 // imply a comparison across changes in the comparison segment or sale unit.
@@ -116,7 +116,12 @@ export function longRanking(retail,latest="2025"){
    const b=context.now;
    if(!a||b.t!==latest)continue;
    const p=nominalComparison(context,a,b);
-   if(p)result.push([year+"-"+b.t,a.a,code,(p.ratio-1)*100,p.unit,p.x,p.y,p.historical]);
+   // Where either price was converted numerically to the comparison
+   // quantity, state this in the ranking as well as in the catalogue.
+   if(p){
+     const unit=[a,b].some(q=>q.factor!==1)&&!p.unit.endsWith("換算")?p.unit+"換算":p.unit;
+     result.push([year+"-"+b.t,a.a,code,(p.ratio-1)*100,unit,p.x,p.y,p.historical]);
+   }
   }
  }
  return result;
