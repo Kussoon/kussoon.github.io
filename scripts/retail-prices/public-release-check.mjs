@@ -44,7 +44,10 @@ test("public data contains only the approved menu, featured cards and sources",(
 });
 test("official URL, version, only relevant tabs, links and sitemap",()=>{
  assert.match(html,/rel="canonical" href="https:\/\/kussoon\.com\/reading\/retail-prices\//);
- assert.match(html,/Version 1\.1\.2/);assert.match(html,/datetime="2027-01-02"/);
+ assert.match(html,/Version 1\.1\.3/);assert.match(html,/datetime="2027-01-02"/);
+ assert.match(html,/昔はいくらだった？ ― 数字で見る暮らしの物価の移り変わり ―｜Kussoon/);
+ assert.match(html,/<p>― 数字で見る暮らしの物価の移り変わり ―<\/p>/);
+ for(const f of ["index.html","reading/index.html","sitemap/index.html","sources/index.html"])assert(readFileSync(new URL("../../"+f,import.meta.url),"utf8").includes("昔はいくらだった？ ― 数字で見る暮らしの物価の移り変わり ―"),f);
  assert.match(html,/name="robots" content="index,follow"/);
  assert.deepEqual([...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),["compare","trend","fx"]);
  assert.match(html,/data-menu-tab="rank"/);assert.match(html,/common\/footer-links\.js/);
