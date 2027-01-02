@@ -12,8 +12,34 @@ export const formatRatio = n => ratioFormatter.format(
   Math.sign(n)*Math.round((Math.abs(n)+Number.EPSILON*Math.max(1,Math.abs(n)))*100)/100
 );
 export const signed = (n, d = 2) => (n > 0 ? "+" : "") + fmt(n, d);
-export const dateLabel = (t) =>
-  t.slice(0, 4) + "年" + (t.length > 4 ? Number(t.slice(5, 7)) + "月" : "");
+// Presentation only: keep ISO keys and exact source descriptions unchanged.
+export const dateLabel = (t, kind="") => {
+  const [y,m,d]=t.split("-");
+  return y+(m?"年"+Number(m)+"月"+(d?Number(d)+"日":""):kind.includes("年度")?"年度":"年");
+};
+export const displayProse = s => String(s??"").replace(/\b\d{4}-\d{2}(?:-\d{2})?\b/g, t=>dateLabel(t)).replaceAll("〜","～").replaceAll("以後","以降").replaceAll("東京都23区","東京23区");
+// Annual observations and monthly observations have distinct comparison bases.
+// The stored yoy number is the same data field for both frequencies.
+export const yoyLabel = t => /^\d{4}$/.test(t)?"前年比":"前年同月比";
+// Display punctuation consistently while preserving the source wording and
+// the untouched source strings used for comparison/segmentation.
+export const specText = s => String(s??"").trim().replace(/[~〜]/g,"～").replaceAll("(","（").replaceAll(")","）").replace(/\s*[,，]\s*/g,"、").replace(/\s*:\s*/g,"：");
+export const sourceSpec = p => {
+  const name=specText(p.name),spec=specText(p.spec);
+  return [...new Set([name,spec].filter(Boolean))].join("　");
+};
+export const specLegend = p => String(p.spec??"").includes("●商標指定")?
+  '（●商標指定：商標名のみを指定。<a href="https://www.stat.go.jp/data/kouri/doukou/yougo.htm" target="_blank" rel="noopener noreferrer">統計局の用語解説 ↗</a>）':"";
+export const retailName = (cat,code) => cat.aliases[code] || cat.items.find(i=>i.codes.includes(code))?.name || "";
+export const displayUnit = unit => ({
+  "年度":"1年あたり","年":"1年あたり","1年":"1年あたり",
+  "月":"1か月あたり","1か月":"1か月あたり","時間":"1時間","g":"1g",
+  "個":"1個","通":"1通","人・片道":"1人・片道"
+}[unit] || unit);
+export const perUnit = unit => {
+  const u=displayUnit(unit);
+  return u.endsWith("あたり")?u:u+"あたり";
+};
 export const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -213,7 +239,7 @@ export function line(groups, times, mode, focus, width) {
             ? "end"
             : "middle") +
       '">' +
-      t.replace("-", ".") +
+      dateLabel(t) +
       "</text>";
   }
   for (const g of groups) {

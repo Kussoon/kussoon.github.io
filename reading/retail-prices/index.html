@@ -14,8 +14,8 @@
     <title>
       昔はいくらだった？ ― 数字で見る暮らしの物価の変遷 ―｜Kussoon
     </title>
-    <link rel="stylesheet" href="style.css?v=1.1.0" />
-    <script type="module" src="app.js?v=1.1.0"></script>
+    <link rel="stylesheet" href="style.css?v=1.1.1" />
+    <script type="module" src="app.js?v=1.1.1"></script>
     <script>window.kussoonUmamiBeforeSend=function(type,payload){if(payload&&typeof payload==='object'){if(typeof payload.url==='string'){try{payload.url=new URL(payload.url,location.origin).pathname}catch(e){payload.url=location.pathname}}if(typeof payload.referrer==='string'){try{const r=new URL(payload.referrer,location.href);payload.referrer=r.origin+r.pathname}catch(e){payload.referrer=''}}}return payload;};</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
   </head>
@@ -32,7 +32,7 @@
           <div class="eyebrow">暮らしの統計　／　物価・料金・賃金</div>
           <h1>昔はいくらだった？</h1>
           <p>― 数字で見る暮らしの物価の変遷 ―</p>
-          <p class="version"><span>Version 1.1.0</span>　<span>最終更新：<time datetime="2027-01-02">2027年1月2日</time></span></p>
+          <p class="version"><span>Version 1.1.1</span>　<span>最終更新：<time datetime="2027-01-02">2027年1月2日</time></span></p>
         </div>
         <svg viewBox="0 0 340 158" aria-hidden="true">
           <g stroke="#bcd9e6" fill="none">
@@ -57,9 +57,9 @@
             <circle cx="313" cy="17" r="5" />
           </g>
           <ellipse cx="171" cy="141" rx="148" ry="9" fill="#d4e7ee" />
-          <use href="goods.svg?v=1.1.0#bread" x="38" y="40" width="116" height="116" />
-          <use href="goods.svg?v=1.1.0#ramen" x="111" y="37" width="135" height="120" />
-          <use href="goods.svg?v=1.1.0#cake" x="222" y="60" width="98" height="98" />
+          <use href="goods.svg?v=1.1.1#bread" x="38" y="40" width="116" height="116" />
+          <use href="goods.svg?v=1.1.1#ramen" x="111" y="37" width="135" height="120" />
+          <use href="goods.svg?v=1.1.1#cake" x="222" y="60" width="98" height="98" />
         </svg>
       </section>
       <div class="rail intro">
@@ -82,7 +82,7 @@
       </section>
       <section id="catalog" class="panel inside category-browser">
         <h2>価格・料金を調べる</h2>
-        <p class="muted">分類を選ぶと、品目ごとの昔と今の価格が開きます。</p>
+        <p class="muted">分類を選ぶと、品目ごとの昔と最近の価格が開きます。</p>
         <p class="muted menu-guide">2000年以前と近年の両方の価格・数値が確認できる品目のみを掲載。食品類は1970年代以前と近年を比較します。※は資料・調査規格の区切りがある価格です。「詳細」を押すと詳しい推移・出典を確認できます。</p>
         <div id="priceMenu" aria-label="分類別の品目一覧">品目を読み込んでいます…</div>
         <button type="button" data-menu-tab="rank" class="catalog-ranking">小売価格の倍率ランキングを見る</button>
@@ -100,31 +100,27 @@
         </div>
       </section>
       <section id="about" class="panel inside">
-        <details class="price-context">
-          <summary>米とガソリンの値動きの背景</summary>
-          <div class="price-context-grid">
-          <p><b>米：</b>2024年夏の需給の逼迫や在庫減少、品薄を背景に、2025年に価格が急上昇しました。<a href="https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap0/c0_1_00.html" target="_blank" rel="noopener noreferrer">農林水産省</a></p>
-          <p><b>ガソリン：</b>原油価格・為替の動きに左右され、2022年以降の燃料油補助金は値上がりを抑える役割を果たしました。<a href="https://www.enecho.meti.go.jp/about/whitepaper/2024/html/1-2-2.html" target="_blank" rel="noopener noreferrer">資源エネルギー庁</a></p>
-          </div>
-        </details>
-
         <h2>価格の見方と出典</h2>
+        <details class="price-context">
+          <summary>（参考）ガソリンの値動きの背景</summary>
+          <p>原油価格・為替の動きに左右され、2022年以降の燃料油補助金は値上がりを抑える役割を果たしました。<a href="https://www.enecho.meti.go.jp/about/whitepaper/2024/html/1-2-2.html" target="_blank" rel="noopener noreferrer">資源エネルギー庁</a></p>
+        </details>
         <p>
           食品などの価格比較は東京都区部の指定規格に基づく名目価格です。料金・参考指標の詳細では東京都・全国・個別事業者など、対象地域・条件・時点を明示しています。
         </p>
         <p>
-          小売物価の年平均は統計局の公表値です。生活費には年末の公定料金や年度の支払額もあります。価格、指数、参考指標は区別し、同じ品目・量の確認済みの公表値のみ比較に使います。未公表の年平均は補いません。
+          小売物価の年平均は統計局の公表値です。月別の最終収録月は品目ごとに異なります。年報には年平均とその年の月別価格が同じ統計表に掲載されるものがあります。生活費には年末の公定料金や年度の支払額もあります。価格、指数、参考指標は区別し、同じ品目・量の確認済みの公表値のみ比較に使います。未公表の年平均は補いません。
         </p>
         <details>
-          <summary>換算・参考接続・ランキングの基準</summary>
+          <summary>価格の換算・グラフ・ランキングの基準</summary>
           <p>
-            容量だけが異なる同一商品などは確認済みの比較単位に換算します。公表値のままの価格は各点で確認できます。年内に規格が変わった場合、年平均は年報の表頭単位で掲載し、判定保留の年を単独で示します。
+            容量だけが異なる同一商品などは、同じ量に換算して比較します。グラフ上の各時点で公表値のままの価格を確認できます。年内に調査規格が変わり、他の年と直接比較できない場合は、年報に記載された単位のまま表示します。
           </p>
           <p>
-            調査規格に変更がある品目は、同じ品目・量の公表価格の参考倍率として示し、グラフは変更箇所で分割します。各時点の規格・出典は詳細で確認できます。
+            調査規格に変更がある品目は、同じ品目・量の公表価格の参考倍率として示し、グラフは変更箇所で分割します。各時点の規格・出典は詳細で確認できます。品目名・調査規格は統計表の表記に基づき、記号や句読点・重複のみ整理しています。統計表の「●商標指定」は商標名のみを指定するものです（<a href="https://www.stat.go.jp/data/kouri/doukou/yougo.htm" target="_blank" rel="noopener noreferrer">用語の解説</a>）。
           </p>
           <p>
-            ランキングは1970年または2000年から直近年までの同じ期間で、掲載品目の確認できた公表価格を比較します。※は調査規格の変更を含む参考倍率です。
+            ランキングでは、東京都区部の1970年または2000年と、最新の公表年の年平均価格を比較します。※は調査規格の変更を含む参考倍率です。
           </p>
         </details>
         <p>

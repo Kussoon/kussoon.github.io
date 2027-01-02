@@ -1,4 +1,4 @@
-import {esc,formatRatio} from "./charts.js?v=1.1.0";
+import {esc,formatRatio,dateLabel,displayProse,displayUnit} from "./charts.js?v=1.1.1";
 
 // Displayed observations retain their frequency, source, and comparison segment.
 // A missing period is not substituted with the nearest date.
@@ -28,20 +28,64 @@ export function canCompare(series,a,b) {
     return pair.has("同一区域内の100cm・10kg")&&pair.has("同一都道府県内100サイズ");
   return false;
 }
-const fmt = n => new Intl.NumberFormat("ja-JP",{maximumFractionDigits:4}).format(n);
-const dlabel=(date,kind="")=>{
-  const [y,m,d]=date.split("-");
-  return y+(m?"年"+Number(m)+"月":"")+(d?Number(d)+"日":"")+(m?"":kind.includes("年度")?"年度":"年");
-};
+export const livingNumber = n => new Intl.NumberFormat("ja-JP",{maximumFractionDigits:4}).format(n);
+export const livingSuffix = s => s.unit.startsWith("円")?"円":s.unit==="％"?"％":s.unit==="万人"?"万人":"";
+// Normalize units only in the UI: the source/comparison keys remain intact.
+export function livingUnit(s,p){
+  if(s.id==="post-letter25_fixed_jpy"&&p)return p[0]>="2024"?"50g以下・1通":"25g以下・1通";
+  if(s.unit==="％")return "年率";
+  if(s.unit==="万人")return "";
+  const u=s.unit.startsWith("円／")?s.unit.slice(2):s.unit;
+  return displayUnit(u);
+}
+export function livingArea(s){
+  return s.id.startsWith("disney-")&&s.id!=="disney-day"?"":displayProse(s.area);
+}
+export function livingNote(s){
+  // These series used to share group-level notes. Present only the conditions
+  // applicable to the selected series (including in the headline sources).
+  const notes={
+    "uni-national-university-tuition":"入学金・施設費を除く。2004年度以降は国が定める標準額（実際の授業料は大学により異なる）。未調査年は補いません。",
+    "uni-private-university-tuition":"入学金・施設費を除く。全国の学部新入生の授業料を入学定員で加重平均した額です。未調査年は補いません。",
+    "post-ordinary_postcard_jpy":"通常はがき1通の国内郵便料金。各年末時点の料金です。",
+    "bath-tokyo":"一般公衆浴場の公定上限。サウナ等は別料金。東京都の1988年以前の価格は東京都浴場組合の記録で補足しています。",
+    "nhk-satellite_color_or_satellite_monthly_jpy":"衛星契約の通常期払いの月額換算。1989年の系列開始時から口座振替の料金で、2023年10月以降は支払方法による料金の違いがありません。年払い割引は含みません。",
+    "disney-下限":"2020年までは定価、2021年以降は年末時点の設定価格帯の下限。年平均や年間最安値ではありません。施設内容は時代により異なります。",
+    "disney-上限":"2020年までは定価、2021年以降は年末時点の設定価格帯の上限。年平均や年間最高値ではありません。施設内容は時代により異なります。"
+  };
+  let note=notes[s.id]??s.note;
+  if(s.id==="cpi-national_all_items")note=note.replace(/東京2026年は速報、確報とは区別。|1962年以前の地域定義等にも注意。/g,"");
+  return displayProse(note);
+}
+export function livingPointNote(s,p){
+  let note=p[4]||"";
+  if(s.id==="parcel-yamato-fixed")note=note.replaceAll("3辺合計1m以内","3辺合計100cm以内");
+  if(s.id==="yupack-fixed-parcel")note=note.replace(/当時の上限 (\d+)kg/g,"重量上限：$1kg");
+  if(s.id.startsWith("nhk-"))note=note.replace("当時の適用期：","適用時点：").replace(/適用時点：(\d{4})$/,"適用時点：$1年");
+  return displayProse(note);
+}
+export function livingKind(s){
+  // State the common measurement basis, without implying every historic
+  // point was recorded on the latest research date.
+  return displayProse(s.kind.replace(/^年末（\d{4}年\d+月\d+日）$/,"年末料金"));
+}
 const serial=t=>{
   const [y,m,d]=t.split("-").map(Number);
   return y+(m?(m-1)/12:0)+(d?(d-1)/366:0);
 };
 const groupOrder=["交通","光熱・住居","通信・郵便","教育","医療・制度","旅行・娯楽","参考指標"];
-const sourceLink=(data,p)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(data.sources[p[3]])+'">出典 ↗</a>';
+const sourceLink=(data,p)=>{
+  const u=data.sources[p[3]];
+  let links='<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">出典 ↗</a>';
+  // Keep the dated media rate book as evidence; offer the separately verified
+  // official order guide when that PDF is unavailable.
+  if(u==="https://adv.asahi.com/mb/english/pdf/RB2026_0326.pdf#page=3")
+    links+='　<a target="_blank" rel="noopener noreferrer" href="https://info.asahi.com/order-guide/">公式購読案内 ↗</a>';
+  return links;
+};
 const select=(id,label,opts,value)=>'<label>'+esc(label)+'<select id="'+id+'">'+opts.map(([v,l])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(l)+'</option>').join("")+'</select></label>';
-const money=(s,n)=>fmt(n)+(s.unit.startsWith("円")?"円":s.unit==="％"?"％":s.unit==="万人"?"万人":"");
-const label=(s,p)=>dlabel(p[0],s.kind)+(p[5]?"（参考・暫定）":"");
+const money=(s,n)=>livingNumber(n)+livingSuffix(s);
+const label=(s,p)=>dateLabel(p[0],s.kind)+(p[5]?"（参考・暫定）":"");
 export function chooseDefaults(s) {
   const latest=s.points.at(-1);
   const comparable=s.points.filter(p=>canCompare(s,p,latest));
@@ -75,12 +119,13 @@ export function plot(s, points, width, selected) {
     let chosen=p[0]===selected;
     return '<circle cx="'+x(p)+'" cy="'+y(p[1])+'" r="'+(chosen?5:points.length>120?1.9:3)+'" fill="'+(p[5]?"#b07318":"#246c9a")+'"'+(chosen?' stroke="#142f46" stroke-width="2"':'')+' data-living-date="'+esc(p[0])+'"><title>'+esc(label(s,p)+" "+money(s,p[1]))+'</title></circle>';
   }).join("");
-  const nt=w<500?3:5, ticks=[];
+  const tickWidth=Math.max(...points.map(p=>dateLabel(p[0],s.kind).length))*11+12;
+  const nt=Math.min(5,Math.max(2,Math.floor((w-L-R)/tickWidth)+1)), ticks=[];
   for(let i=0;i<nt;i++){
     const p=points[Math.round((points.length-1)*i/(nt-1))];
     if(!ticks.includes(p))ticks.push(p);
   }
-  return '<svg class="living-plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(s.title+"の推移")+'"><g font-size="11" fill="#4c677c">'+grid+ticks.map(p=>'<text x="'+Math.min(w-25,Math.max(26,x(p)))+'" y="'+(h-9)+'" text-anchor="middle">'+esc(p[0].length===4?dlabel(p[0],s.kind):p[0].slice(0,7))+'</text>').join("")+'</g>'+paths+circles+'</svg>';
+  return '<svg class="living-plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(s.title+"の推移")+'"><g font-size="11" fill="#4c677c">'+grid+ticks.map((p,i)=>'<text x="'+x(p)+'" y="'+(h-9)+'" text-anchor="'+(ticks.length===1?"middle":i===0?"start":i===ticks.length-1?"end":"middle")+'">'+esc(dateLabel(p[0],s.kind))+'</text>').join("")+'</g>'+paths+circles+'</svg>';
 }
 export function livingView(data,st,width,options={}) {
   const groups=groupOrder.filter(g=>data.series.some(s=>s.group===g));
@@ -97,18 +142,21 @@ export function livingView(data,st,width,options={}) {
   const last=serial(pts.at(-1)[0]);
   const visible=st.range==="all"?pts:pts.filter(p=>serial(p[0])>=last-Number(st.range||30));
   const stats=canCompare(series,a,b)?
-    '<div class="delta '+(b[1]>=a[1]?'rise':'fall')+'"><b>'+esc(money(series,b[1]-a[1]))+' の差</b><strong>'+formatRatio(b[1]/a[1])+'倍</strong><span> '+esc(series.unit)+'</span></div>':
+    '<div class="delta '+(b[1]>=a[1]?'rise':'fall')+'"><b>'+esc(money(series,b[1]-a[1]))+' の差</b><strong>'+formatRatio(b[1]/a[1])+'倍</strong>'+(livingUnit(series)?'<span> '+esc(livingUnit(series))+'</span>':'')+'</div>':
     '<p class="warning">'+(series.unit==="％"?"金利は倍率でなく利回りそのものを表示します。":"対象・規格・時点の定義が異なるか、参考値のため、単純な倍率は表示しません。")+'</p>';
-  const card=p=>'<div class="info"><b>'+esc(label(series,p))+'</b><p><strong>'+esc(money(series,p[1]))+'</strong> / '+esc(series.unit)+'</p>'+ (p[4]?'<p class="muted">'+esc(p[4])+'</p>':'')+sourceLink(data,p)+'</div>';
+  const card=p=>{
+    const unit=series.unit==="％"?"":livingUnit(series,p);
+    return '<div class="info"><b>'+esc(label(series,p))+'</b><p><strong>'+esc(money(series,p[1]))+'</strong>'+(unit?' / '+esc(unit):'')+'</p>'+(p[4]?'<p class="muted">'+esc(livingPointNote(series,p))+'</p>':'')+sourceLink(data,p)+'</div>';
+  };
   const max=Math.max(1,Math.abs(a[1]),Math.abs(b[1]));
   const visual=a[1]>=0&&b[1]>=0&&series.unit!=="％"?'<div class="bars"><div class="muted">収録値の比較（0を起点）</div>'+[[a,0],[b,1]].map(([p,i])=>'<div class="bar"><b>'+esc(label(series,p))+'</b><div><i style="width:'+100*p[1]/max+'%;background:var(--c'+i+')"></i></div><strong>'+esc(money(series,p[1]))+'</strong></div>').join("")+'</div>':'';
-  const hdr=options.categoryMenu?'':'<div class="controls living-controls">'+select("livingGroup","分類",groups.map(g=>[g,g]),st.group)+select("livingId","料金・指標",found.map(s=>[s.id,s.title+"（"+s.points[0][0].slice(0,4)+"〜"+s.points.at(-1)[0].slice(0,4)+"）"]),st.id)+'</div>';
-  let html='<div class="living-heading"><h2>'+esc(series.title)+'</h2><p class="muted">'+esc(series.area+"　｜　"+series.kind+"　｜　"+series.unit)+'</p></div><p class="living-note">'+esc(series.note)+'</p>';
+  const hdr=options.categoryMenu?'':'<div class="controls living-controls">'+select("livingGroup","分類",groups.map(g=>[g,g]),st.group)+select("livingId","料金・指標",found.map(s=>[s.id,s.title+"（"+s.points[0][0].slice(0,4)+"～"+s.points.at(-1)[0].slice(0,4)+"年）"]),st.id)+'</div>';
+  let html='<div class="living-heading"><h2>'+esc(series.title)+'</h2><p class="muted">'+esc([livingArea(series),livingKind(series),livingUnit(series)].filter(Boolean).join("　｜　"))+'</p></div><p class="living-note">'+esc(livingNote(series))+'</p>';
   html+='<div class="controls two">'+select("livingLeft","比較元",opts,st.left)+select("livingRight","比較先",opts,st.right)+'</div>'+stats+visual+'<div class="two">'+card(a)+card(b)+'</div>';
   html+='<h3>収録値の推移</h3><div class="chips">'+range.map(([v,l])=>'<button type="button" data-living-range="'+v+'" aria-pressed="'+((st.range||"all")===v)+'">'+l+'</button>').join("")+'</div>';
   if(visible.length) html+=plot(series,visible,width,st.right);
   html+='<div class="legend">● 確認した数値　<span style="color:#b07318">● 参考・暫定</span>　線の切れ目は比較条件の変更、参考・暫定値等。破線は観測点間の期間が空いています（補間値なし）。</div>';
-  html+='<details class="guide living-data"><summary>この系列の数値と出典（'+pts.length+'件）</summary><div class="living-table"><table><thead><tr><th>時点</th><th>収録値</th><th>補足・出典</th></tr></thead><tbody>'+pts.map(p=>'<tr><td>'+esc(label(series,p))+'</td><td>'+esc(money(series,p[1]))+'</td><td>'+esc(p[4])+' '+sourceLink(data,p)+'</td></tr>').join("")+'</tbody></table></div></details>';
-  html+='<p class="muted">調査日 '+esc(data.updated)+'　'+esc(data.sourceNote)+'</p>';
+  html+='<details class="guide living-data"><summary>この系列の数値と出典（'+pts.length+'件）</summary><div class="living-table"><table><thead><tr><th>時点</th><th>収録値</th><th>補足・出典</th></tr></thead><tbody>'+pts.map(p=>'<tr><td>'+esc(label(series,p))+'</td><td>'+esc(money(series,p[1]))+'</td><td>'+esc(livingPointNote(series,p))+' '+sourceLink(data,p)+'</td></tr>').join("")+'</tbody></table></div></details>';
+  html+='<p class="muted">料金・指標の調査更新：'+esc(dateLabel(data.updated))+'　'+esc(data.sourceNote)+'</p>';
   return {selectors:hdr,html};
 }

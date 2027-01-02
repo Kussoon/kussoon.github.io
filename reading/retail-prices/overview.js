@@ -1,6 +1,6 @@
-import { esc, fmt, dateLabel, comparable, formatRatio } from "./charts.js?v=1.1.0";
-import { canCompare } from "./living.js?v=1.1.0";
-import { retailMenuPair } from "./price-menu.js?v=1.1.0";
+import { esc, fmt, dateLabel, comparable, formatRatio, perUnit, displayProse, yoyLabel, sourceSpec, specLegend } from "./charts.js?v=1.1.1";
+import { canCompare, livingNote } from "./living.js?v=1.1.1";
+import { retailMenuPair } from "./price-menu.js?v=1.1.1";
 
 const ICONS = {"1001":"rice","2102":"ramen","1712":"cake","1021":"bread","1341":"eggs","7301":"gas"};
 export function overviewCards(top) {
@@ -32,11 +32,11 @@ export function recentCpi(rows, latest) {
 // Highlight only verified comparable observations, selected from the published
 // long-term tariff records. Use Showa-era years for all six headline cards.
 const FEES = [
-  {id:"bath-tokyo",title:"銭湯",year:"1970",icon:"bath",unit:"大人1回",meta:"東京都・年末の公定上限"},
-  {id:"post-ordinary_postcard_jpy",title:"はがき",year:"1970",icon:"postcard",unit:"1通",meta:"全国・年末料金"},
+  {id:"bath-tokyo",title:"銭湯（東京都）",year:"1970",icon:"bath",unit:"大人1回",meta:"東京都・年末の公定上限"},
+  {id:"post-ordinary_postcard_jpy",title:"通常はがき",year:"1970",icon:"postcard",unit:"1通",meta:"全国・年末料金"},
   {id:"bus",title:"都営バス（現金）",year:"1974",icon:"bus",unit:"大人片道",meta:"東京23区・年末料金"},
   {id:"taxi3",title:"タクシー（3km）",year:"1964",icon:"taxi",unit:"3km",meta:"東京23区・武蔵野市・三鷹市（計算）"},
-  {id:"water-13",title:"水道料金",year:"1966",icon:"water",unit:"月20m³",meta:"東京23区・口径13mm（計算）"},
+  {id:"water-13",title:"水道料金（口径13mm）",year:"1966",icon:"water",unit:"1か月",meta:"東京23区・月20m³（計算）"},
   {id:"uni-private-university-tuition",title:"私立大学授業料",year:"1975",icon:"university",unit:"1年",meta:"全国・学部新入生の平均",yearSuffix:"年度"}
 ];
 const CONTRASTS = [
@@ -48,7 +48,7 @@ function feePair(cfg,living) {
   const old=s.points.find(p=>p[0]===cfg.year),now=s.points.filter(p=>/^\d{4}$/.test(p[0])).at(-1);
   if(!canCompare(s,old,now)||+now[0]-+old[0]<20)return null;
   const p=a=>({t:a[0],raw:a[1],url:living.sources[a[3]]});
-  return {...cfg,kind:"living",group:s.group,old:p(old),now:p(now),x:old[1],y:now[1],ratio:now[1]/old[1],spec:s.note};
+  return {...cfg,kind:"living",group:s.group,old:p(old),now:p(now),x:old[1],y:now[1],ratio:now[1]/old[1],spec:livingNote(s)};
 }
 export function longTermCards(living) {
   return FEES.map(c=>feePair(c,living)).filter(Boolean).sort((a,b)=>b.ratio-a.ratio);
@@ -56,7 +56,7 @@ export function longTermCards(living) {
 function retailContrast(code,title,retail){
   const {old,now}=retailMenuPair(retail.get(code));
   if(!old||!now)return null;
-  return {id:code,title,unit:now.unit,meta:"東京都区部・年平均",spec:old.spec===now.spec?now.spec:"旧："+old.spec+"／新："+now.spec,old:{t:old.t,raw:old.value,url:old.url},now:{t:now.t,raw:now.value,url:now.url},x:old.value,y:now.value,ratio:now.value/old.value};
+  return {id:code,title,unit:now.unit,meta:"東京都区部・年平均",spec:old.spec===now.spec?now.spec+"。":code==="1021"?"旧：普通品（1kg）。新：普通品（1kg）。":"旧："+old.spec+"。新："+now.spec+"。",old:{t:old.t,raw:old.value,url:old.url},now:{t:now.t,raw:now.value,url:now.url},x:old.value,y:now.value,ratio:now.value/old.value};
 }
 // Independent, source-linked observations rather than an invented continuous
 // series. These three examples replace the recently based comparison rows.
@@ -74,30 +74,30 @@ const STABLE_EXAMPLES=[
   {id:"contrast-calculator",title:"家庭用電卓",unit:"1台",meta:"カシオの製品例（異なる機種）",
     spec:"1972年発売の6桁表示カシオミニの発売時価格と、2027年1月1日に確認した8桁表示LC-797Aの税込メーカー希望小売価格。四則計算機能のある異なる機種の例で、同一型番・平均価格・品質調整済指数ではない。",
     old:{t:"1972",raw:12800,url:"https://www.casio.co.jp/company/history/chapter01/"},
-    now:{t:"2027",raw:1210,url:"https://www.casio.com/jp/basic-calculators/product.LC-797A/"}}
+    now:{t:"2027",label:"2027年1月時点",raw:1210,url:"https://www.casio.com/jp/basic-calculators/product.LC-797A/"}}
 ];
 export function contrastRows(living,retail=new Map()) {
   const stable=STABLE_EXAMPLES.map(c=>({...c,x:c.old.raw,y:c.now.raw,ratio:c.now.raw/c.old.raw}));
   return [...CONTRASTS.map(c=>feePair(c,living)),retailContrast("1412","じゃがいも",retail),retailContrast("1021","食パン",retail),...stable].filter(Boolean).sort((a,b)=>b.ratio-a.ratio);
 }
 function ratioClass(c){return c.ratio>1?"rise":c.ratio<1?"fall":"flat"}
-function year(c,p){return p.t+(c.yearSuffix||"年")}
+function year(c,p){return p.label||dateLabel(p.t,c.yearSuffix)}
 export function longTermCardBody(c) {
-  const side=(p,label,value)=>'<span class="card-price-side"><span class="card-era">'+label+'</span><span class="card-year">'+esc(year(c,p))+'</span><span class="unit">'+esc(c.unit)+'あたり</span><span class="card-amount">'+fmt(value)+'<small>円</small></span></span>';
+  const side=(p,label,value)=>'<span class="card-price-side"><span class="card-era">'+label+'</span><span class="card-year">'+esc(year(c,p))+'</span><span class="unit">'+esc(perUnit(c.unit))+'</span><span class="card-amount">'+fmt(value)+'<small>円</small></span></span>';
   return '<span class="classic-card-title"><b>'+esc(c.title)+'</b></span>'+
-    '<span class="classic-card-art"><svg aria-hidden="true"><use href="goods.svg?v=1.1.0#'+esc(c.icon)+'"/></svg><span class="tag '+ratioClass(c)+'">'+formatRatio(c.ratio)+'倍</span></span>'+
+    '<span class="classic-card-art"><svg aria-hidden="true"><use href="goods.svg?v=1.1.1#'+esc(c.icon)+'"/></svg><span class="tag '+ratioClass(c)+'">'+formatRatio(c.ratio)+'倍</span></span>'+
     '<span class="card-meta">'+esc(c.meta)+'</span>'+
     '<span class="card-prices">'+side(c.old,"昔の価格",c.x)+'<span class="card-separator" aria-hidden="true">→</span>'+side(c.now,"最近の価格",c.y)+'</span>'+
     '<span class="mini" aria-label="昔と最近の価格の比"><i style="width:'+(100*c.x/Math.max(c.x,c.y))+'%"></i><i style="width:'+(100*c.y/Math.max(c.x,c.y))+'%"></i></span>';
 }
 export function featuredHistoryView(rows,cards=[]) {
-  const cell=(c,p)=>'<td><small class="history-year">'+esc(year(c,p))+'</small><small class="history-unit">'+esc(c.unit)+'あたり</small><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.title+" "+year(c,p)+" "+fmt(p.raw)+"円 原典")+'">'+fmt(p.raw)+'円</a></td>';
-  const table=group=>'<table class="history-table featured-history"><thead><tr><th scope="col">品目・料金</th><th scope="col">昔</th><th scope="col">今</th></tr></thead><tbody>'+
+  const cell=(c,p)=>'<td><small class="history-year">'+esc(year(c,p))+'</small><small class="history-unit">'+esc(perUnit(c.unit))+'</small><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.title+" "+year(c,p)+" "+fmt(p.raw)+"円 原典")+'">'+fmt(p.raw)+'円</a></td>';
+  const table=group=>'<table class="history-table featured-history"><thead><tr><th scope="col">品目・料金</th><th scope="col">昔</th><th scope="col">最近</th></tr></thead><tbody>'+
     group.map(c=>'<tr><th scope="row">'+esc(c.title)+'<small>'+esc(c.meta)+'</small><span class="history-ratio '+ratioClass(c)+'">'+formatRatio(c.ratio)+'倍</span></th>'+cell(c,c.old)+cell(c,c.now)+'</tr>').join("")+'</tbody></table>';
   let out='<h2>大きく値上がりしたもの</h2>'+table(rows.filter(c=>c.ratio>=1.5));
   out+='<h2 class="contrast-heading">値上がりが小さい・値下がりしたもの</h2>'+table(rows.filter(c=>c.ratio<1.5));
   // Preserve the sources and conditions for the six cards, too.
-  out+='<details class="guide"><summary>冒頭のカードと表の比較条件・出典</summary>'+[...cards,...rows].map(c=>'<h3>'+esc(c.title)+'</h3><p>'+esc(c.meta)+'／'+esc(c.spec)+'</p><p>'+[c.old,c.now].map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(year(c,p))+'の出典 ↗</a>').join("　")+'</p>').join("")+'</details>';
+  out+='<details class="guide"><summary>冒頭のカードと表の比較条件・出典</summary>'+[...cards,...rows].map(c=>'<h3>'+esc(c.title)+'</h3><p>'+esc(displayProse(c.meta))+'／'+esc(displayProse(c.spec))+'</p><p>'+[c.old,c.now].map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(year(c,p))+'の出典 ↗</a>').join("　")+'</p>').join("")+'</details>';
   return out;
 }
 export function longTermCpi(rows,latest) {
@@ -164,7 +164,7 @@ export function sharedComparison(left,right) {
   if(!comparable(left,right)||left.name!==right.name||left.spec!==right.spec||
      left.unit!==right.unit||left.factor!==right.factor) return "";
   const period=p=>dateLabel(p.t)+(p.t.length===4?"平均":"");
-  const refs=[left,right].map(p=>'<span><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(period(p))+'の統計表 ↗</a>'+
-    (p.yoy!=null?' <small>前年同月比 '+formatRatio(1+p.yoy/100)+'倍</small>':"")+'</span>').join("");
-  return '<div class="info shared-info"><b>調査規格（両時点共通）</b><div>'+esc(left.name)+'　'+esc(left.spec)+'</div><div class="shared-sources">'+refs+'</div></div>';
+  const refs=[left,right].map(p=>'<span><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(period(p))+'の出典 ↗</a>'+
+    (p.yoy!=null?' <small>'+yoyLabel(p.t)+' '+formatRatio(1+p.yoy/100)+'倍</small>':"")+'</span>').join("");
+  return '<div class="info shared-info"><b>調査規格（両時点共通）</b><div>'+esc(sourceSpec(left))+'</div>'+(specLegend(left)?'<small>'+specLegend(left)+'</small>':'')+'<div class="shared-sources">'+refs+'</div></div>';
 }

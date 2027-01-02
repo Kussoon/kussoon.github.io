@@ -1,5 +1,5 @@
-import {esc,fmt,comparable} from "./charts.js?v=1.1.0";
-import {canCompare} from "./living.js?v=1.1.0";
+import {esc,fmt,comparable,dateLabel,retailName,displayUnit} from "./charts.js?v=1.1.1";
+import {canCompare,livingUnit,livingSuffix,livingNumber,livingArea} from "./living.js?v=1.1.1";
 
 // Use a pair of actual observations, never substitute another brand/area or
 // imply a comparison across changes in the comparison segment or sale unit.
@@ -124,9 +124,8 @@ export function longRanking(retail,latest="2025"){
 
 function livingPoint(s,p){
  if(!p)return null;
- const unit=s.id==="post-letter25_fixed_jpy"?(p[0]>="2024"?"50g以下・1通":"25g以下・1通"):s.unit.startsWith("円／")?s.unit.slice(2):s.unit==="％"?"年率":s.unit==="万人"?"":s.unit;
- const suffix=s.unit.startsWith("円")?"円":s.unit==="％"?"％":s.unit==="万人"?"万人":"";
- return {t:p[0],unit,value:p[1],suffix,reference:!!p[5],yearSuffix:s.kind.includes("年度")?"年度":"年"};
+ const unit=livingUnit(s,p),suffix=livingSuffix(s);
+ return {t:p[0],unit,value:p[1],suffix,reference:!!p[5],yearSuffix:s.kind.includes("年度")?"年度":"年",formatted:livingNumber(p[1])};
 }
 export function livingMenuPair(s){
  const points=s.points.filter(p=>Number.isFinite(p[1]));
@@ -141,13 +140,12 @@ export function livingMenuPair(s){
  return {old:before,now:livingPoint(s,now)};
 }
 function date(p){
- const [y,m,d]=p.t.split("-");
- return y+(m?"年"+Number(m)+"月"+(d?Number(d)+"日":""):p.yearSuffix||"年")+(p.reference||p.historical?" ※":"");
+ return dateLabel(p.t,p.yearSuffix)+(p.reference||p.historical?" ※":"");
 }
 function menuPairView(pair){
  if(!pair?.old||!pair?.now)return "";
- const side=(p)=>'<span class="menu-value"><small class="menu-year">'+esc(date(p))+'</small><small class="menu-unit">'+esc(p.unit)+'</small><strong>'+esc(fmt(p.value)+p.suffix)+'</strong></span>';
- return '<span class="menu-pair" aria-label="昔と今の収録値">'+side(pair.old)+side(pair.now)+'</span>';
+ const side=(p)=>'<span class="menu-value"><small class="menu-year">'+esc(date(p))+'</small><small class="menu-unit">'+esc(displayUnit(p.unit))+'</small><strong>'+esc((p.formatted??fmt(p.value))+p.suffix)+'</strong></span>';
+ return '<span class="menu-pair" aria-label="昔と最近の収録値">'+side(pair.old)+side(pair.now)+'</span>';
 }
 function preferRetail(codes,retail,food,latest){
  const options=codes.map(id=>({id,pair:longFoodPair(retail.get(id),latest)})).filter(x=>x.pair?.old&&x.pair?.now);
@@ -227,15 +225,14 @@ export function priceMenuSections(cat,living,retail=new Map()){
    const [id,group]=retailCategory(i,cat);
    const chosen=preferRetail(codes,retail,id==="food",cat.dates.annual);
    if(!chosen)continue;
-   const alias=cat.aliases[chosen.id];
-   add(id,group,{kind:"retail",id:chosen.id,title:i.name,subtitle:codes.length>1?alias+"・東京都区部":"東京都区部",codes,pair:chosen.pair});
+   add(id,group,{kind:"retail",id:chosen.id,title:retailName(cat,chosen.id),subtitle:"東京都区部",codes,pair:chosen.pair});
  }
  for(const s of living.series||[]){
    if(!listedLivingSeries(s))continue;
    const [id,group]=livingCategory(s);
    const pair=livingMenuPair(s);
    if(!pair.old||!pair.now||+pair.old.t.slice(0,4)>2000||+pair.now.t.slice(0,4)<+cat.dates.annual-2)continue;
-   const subtitle=s.id==="uni-national-university-tuition"?"全国・2004年度以降は標準額":s.id.startsWith("disney-")?"東京ディズニーランド（旧定価・現価格帯）":s.area;
+   const subtitle=s.id==="uni-national-university-tuition"?"全国・2004年度以降は標準額":s.id.startsWith("disney-")?"旧定価・現価格帯の比較":livingArea(s);
    add(id,group,{kind:"living",id:s.id,group:s.group,title:s.title,subtitle,pair});
  }
  return sections.filter(s=>s.groups.some(g=>g.entries.length));
