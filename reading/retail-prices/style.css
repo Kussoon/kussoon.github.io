@@ -727,6 +727,10 @@ dialog input {
 .ref-legend input { accent-color:currentColor; }
 
 .hero .version{font-size:13px;font-weight:400;color:var(--sub);margin-top:5px;}
+/* Never retain an unrelated item's old price or sources while loading. */
+.detail-loading{min-height:100px;display:grid;place-items:center;color:var(--sub);font-weight:600}
+.source-spec>small{display:block;color:var(--sub);font-size:12px;margin:5px 0}
+.monthly-source-note{display:block;color:var(--sub);font-size:12px;margin-top:5px}
 .living-controls label:first-child{flex:1 1 150px}.living-controls label:last-child{flex:3 1 260px}.living-controls select{width:100%;font-size:15px}.living-note{background:var(--soft);border-radius:10px;padding:10px 13px;font-size:14px}.living-plot{display:block;width:100%;height:auto;max-width:100%;touch-action:manipulation}.living-table{max-height:420px;overflow:auto}.living-table table{width:100%;border-collapse:collapse;font-size:13px}.living-table th,.living-table td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.living-table td:first-child,.living-table td:nth-child(2){white-space:nowrap}.living-table th{background:#eef6fb;position:sticky;top:0}.living-data{margin-top:14px}.living-heading h2{overflow-wrap:anywhere}
 @media(max-width:630px){.living-controls label{flex:1 1 100%!important}.living-table td:first-child,.living-table td:nth-child(2){white-space:normal}.living-table{max-height:340px}.living-note{font-size:13px}#tabs button{font-size:13px;line-height:1.35;padding:5px;min-height:50px}}
 

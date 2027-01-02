@@ -1,5 +1,5 @@
-import { line, fmt, dateLabel, comparable, esc, formatRatio } from "./charts.js?v=1.1.0";
-import {longPriceContext,nominalComparison} from "./price-menu.js?v=1.1.0";
+import { line, fmt, dateLabel, comparable, esc, formatRatio } from "./charts.js?v=1.1.1";
+import {longPriceContext,nominalComparison} from "./price-menu.js?v=1.1.1";
 
 const time = t => t.length === 4 ? +t : +t.slice(0,4)*12 + Number(t.slice(5))-1;
 const ratio = n => n == null ? "比較不可" : formatRatio(n)+"倍";
@@ -40,7 +40,7 @@ const descriptions={
 };
 const urls={
   oil:"https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
-  wage:"https://www.toukei.metro.tokyo.lg.jp/maikin/ma-index.htm",
+  wage:"https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm",
   tuition:"https://www.mext.go.jp/content/20251226-mxt_sigakujo-000046463_4.pdf",
   cpi:"https://www.e-stat.go.jp/stat-search/files?stat_infid=000040482829"
 };
@@ -66,7 +66,7 @@ export function fxView({data,refs,rows,st,select,btn,width,name,city,latest="202
   else if(st.period==="custom"){lo=all.includes(st.from)?st.from:first;hi=all.includes(st.to)?st.to:end;}
   else if(st.period!=="all"){const span=+st.period*(st.freq==="annual"?1:12);lo=all.find(t=>time(t)>time(hi)-span)||first;}
   st.from=lo;st.to=hi;
-  const ranges=[["start","2000年〜今"],["1","直近1年"],["5","5年"],["10","10年"],["20","20年"],["30","30年"],["all","全期間"],["custom","期間指定"]];
+  const ranges=[["start","2000年～最近"],["1","直近1年"],["5","5年"],["10","10年"],["20","20年"],["30","30年"],["all","全期間"],["custom","期間指定"]];
   let html='<h2>物価と参考指標</h2><p class="muted">基準時点を1.00倍として比較します。ドルの対円価値は1米ドルあたりの円で、円安ほど大きくなります。原油は円換算です。平均賃金は東京都全域、私立大学授業料は全国の値です。品目は同じ量の公表価格の参考倍率で、規格の変更箇所は線を分割します。</p><div class="chips">'+ranges.map(([k,s])=>btn('data-period="'+k+'"',s,'aria-pressed="'+(st.period===k)+'"')).join("")+'</div>';
   const options=all.map(t=>[t,dateLabel(t)]);
   if(st.period==="custom")html+='<div class="controls two">'+select("from","開始",options,lo)+select("to","終了",options,hi)+'</div>';

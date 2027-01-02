@@ -7,13 +7,20 @@ import {
   fmt,
   formatRatio,
   dateLabel,
+  displayProse,
+  retailName,
+  perUnit,
+  yoyLabel,
+  sourceSpec,
+  specText,
+  specLegend,
   esc,
-} from "./charts.js?v=1.1.0";
+} from "./charts.js?v=1.1.1";
 
-import { longTermCards, contrastRows, longTermCardBody, longTermCpi, featuredHistoryView, sharedComparison } from "./overview.js?v=1.1.0";
-import { fxView } from "./fx.js?v=1.1.0";
-import { priceMenu, priceMenuSections, longPriceContext, nominalComparison, longRanking } from "./price-menu.js?v=1.1.0";
-import { livingView } from "./living.js?v=1.1.0";
+import { longTermCards, contrastRows, longTermCardBody, longTermCpi, featuredHistoryView, sharedComparison } from "./overview.js?v=1.1.1";
+import { fxView } from "./fx.js?v=1.1.1";
+import { priceMenu, priceMenuSections, longPriceContext, nominalComparison, longRanking } from "./price-menu.js?v=1.1.1";
+import { livingView } from "./living.js?v=1.1.1";
 // A fee detail is opened only by explicitly choosing that series.
 const livingState={ group:"", id:"", left:"", right:"", range:"all" };
 const retailTabs=new Set(["compare","trend","fx"]);
@@ -26,7 +33,7 @@ function load(file) {
   if (!cache.has(file))
     cache.set(
       file,
-      fetch("data/" + file + ".json?v=1.1.0")
+      fetch("data/" + file + ".json?v=1.1.1")
         .then((r) => {
           if (!r.ok) throw Error(r.status);
           return r.json();
@@ -98,23 +105,20 @@ function select(id, label, entries, value, extra = "") {
 const source = (p) =>
   '<a target="_blank" rel="noopener noreferrer" href="' +
   esc(p.url) +
-  '">統計表 ↗</a>';
+  '" title="統計表（出典）">出典 ↗</a>';
 function top() {
-  $("topPeriod").textContent = "昔と今の比較";
+  $("topPeriod").textContent = "昔と最近の比較";
   $("updated").textContent =
-    "データ更新 " +
-    dateLabel(cat.updated.slice(0, 7)) +
-    Number(cat.updated.slice(8)) +
-    "日　年平均は" +
-    dateLabel(cat.dates.annual) +
-    "、月別は最長" +
-    dateLabel(cat.dates.monthly) +
-    "まで";
+    "小売物価データ更新：" + dateLabel(cat.updated) +
+    "（年平均は" + dateLabel(cat.dates.annual) +
+    "、月別は最長" + dateLabel(cat.dates.monthly) +
+    "まで）。ページの最終更新日とは異なります。";
 }
 async function historic() {
   try {
     const [refs, fees] = await Promise.all([load("references"),load("living")]);
     livingData=fees;
+    $("updated").textContent += " 料金・参考指標の調査更新："+dateLabel(fees.updated)+"。";
     const cards=longTermCards(fees);
     $("cards").innerHTML=cards.map(c=>btn(
       'data-living-card="'+esc(c.id)+'" data-living-group="'+esc(c.group)+'" data-from-year="'+esc(c.old.t)+'" data-to-year="'+esc(c.now.t)+'"',
@@ -153,7 +157,15 @@ function syncDetailNavigation() {
   for (const b of $("tabs").children)
     b.setAttribute("aria-pressed",retail&&b.dataset.tab===st.tab);
   $("detailTitle").textContent=st.tab==="rank"?"小売価格の倍率ランキング":
-    retail?(cat.items.find(i=>i.codes.includes(st.code))?.name||"品目")+"の詳細":"価格・料金の詳細";
+    retail?(retailName(cat,st.code)||"品目")+"の詳細":"価格・料金の詳細";
+}
+// Rank filters follow the actual catalogue groups, not raw statistical
+// category names (e.g. fuel and haircuts belong to different menu sections).
+function rankGroups() {
+  return menuSections.flatMap(s=>s.groups.map(g=>({
+    id:s.id+":"+g.title,label:s.label+"／"+g.title,
+    codes:g.entries.filter(e=>e.kind==="retail").flatMap(e=>e.codes)
+  })).filter(g=>g.codes.length));
 }
 function selectors() {
   if (st.tab === "rank") {
@@ -165,13 +177,13 @@ function selectors() {
         [...new Set(rank.map((r) => r[0]))]
           .sort()
           .reverse()
-          .map((p) => [p, p.replace("-", " → ") + "年"]),
+          .map(p=>[p,p.split("-").map(t=>dateLabel(t)).join(" → ")]),
         st.rankPeriod,
       ) +
       select(
         "category",
         "分類",
-        [["all", "すべて"], ...cat.categories.map((c, i) => [i, c])],
+        [["all", "すべて"], ...rankGroups().map(g=>[g.id,g.label])],
         st.category,
       ) +
       select(
@@ -188,15 +200,15 @@ function selectors() {
   }
   const opts = item.codes.filter(c=>c===st.code||menuRetail.has(c)).map(c=>[c,cat.aliases[c],false]);
   $("selectors").innerHTML =
-    '<div class="controls product-controls"><label>品目<span class="chosen-product">'+esc(item.name)+'</span></label>' +
+    '<div class="controls product-controls"><label>品目<span class="chosen-product">'+esc(retailName(cat,st.code))+'</span></label>' +
     select("code", "銘柄", opts, st.code) +
     '<label>価格の種類<span class="chosen-product">年平均</span></label>' +
     "</div>" +
     '<details class="guide"><summary>調査規格の見方</summary>' +
-    esc(item.note) +
+    esc(displayProse(item.note)) +
     "　銘柄符号 " +
     st.code +
-    "。呼び名は現行または代表的な規格です。各時点の条件は詳細で確認してください。</details>";
+    "。各時点の条件は詳細で確認できます。品目・銘柄・調査規格は統計表の表記に基づき、記号・句読点と重複の一部を整理しています。</details>";
 }
 function direction(n) {
   return n > 0 ? "rise" : n < 0 ? "fall" : "flat";
@@ -209,7 +221,7 @@ function rankView() {
         a === st.area &&
         menuRetail.has(c) &&
         (st.category === "all" ||
-          cat.items.find((i) => i.codes.includes(c)).cat === +st.category),
+          rankGroups().find(g=>g.id===st.category)?.codes.includes(c)),
     )
     .sort((a, b) => (a[3] - b[3]) * (st.order === "up" ? -1 : 1));
   const max = Math.max(1, ...rows.map((r) => Math.abs(r[3])));
@@ -225,7 +237,7 @@ function rankView() {
               '<span class="no">' +
                 (rows.findIndex((r) => r[3] === p) + 1) +
                 '</span><span><span class="rail"><b>' +
-                esc(cat.aliases[c]) + (historical?" ※":"") +
+                esc(retailName(cat,c)) + (historical?" ※":"") +
                 '</b><strong class="' +
                 direction(p) +
                 '">' +
@@ -304,13 +316,11 @@ function info(p) {
           ? "　換算 " + money(p.val) + " / " + esc(p.target)
           : "") +
         "</p>") +
-    "<div>" +
-    esc(p.name) +
-    "　" +
-    esc(p.spec) +
-    "</div>" +
-    (p.hold ? '<p class="warning">比較保留　' + esc(p.hold) + "</p>" : "") +
-    (p.yoy != null ? "<span>前年同月比 " + multiple(p.yoy) + "　</span>" : "") +
+    '<div class="source-spec"><small>調査規格（統計表に基づく）</small><div>' +
+    esc(sourceSpec(p)) +
+    "</div>"+(specLegend(p)?'<small>'+specLegend(p)+'</small>':'')+"</div>" +
+    (p.hold ? '<p class="warning">比較対象外　' + esc(p.hold) + "</p>" : "") +
+    (p.yoy != null ? "<span>" + yoyLabel(p.t) + " " + multiple(p.yoy) + "　</span>" : "") +
     source(p) +
     "</div>"
   );
@@ -319,8 +329,8 @@ function priceBars(points, unit, raw = false) {
   const max = Math.max(...points.map(([, p]) => (raw ? p.raw : p.val)), 1);
   return (
     '<div class="bars"><div class="muted">0円から表示　／　' +
-    esc(unit) +
-    "あたり</div>" +
+    esc(perUnit(unit)) +
+    "</div>" +
     points
       .map(([label, p], i) => {
         const v = raw ? p.raw : p.val;
@@ -392,7 +402,7 @@ function comparisonView(rs) {
       '<p class="warning">' +
       (left.raw == null || right.raw == null
         ? "欠測があるため比較できません。"
-        : "規格・資料の境界または判定保留があるため、差額と倍率は表示しません。") +
+        : "調査規格や資料が異なるか、比較に必要な確認ができていないため、差額と倍率は表示しません。") +
       "</p>";
   // Only combine literally identical, comparable specifications; otherwise retain both original details.
   const shared = strict && same ? sharedComparison(left, right) : "";
@@ -405,8 +415,9 @@ function empty() {
     "の数値はありません。他地域の価格では補いません。</div>"
   );
 }
-function latestBox(rs, a) {
+function latestBox(rs, a, annual=[]) {
   const p = rs.filter((p) => p.raw != null).at(-1);
+  const shared=p&&annual.some(q=>q.t===p.t.slice(0,4)&&q.raw!=null&&q.url===p.url);
   return (
     '<div class="latest"><b>月別の最終収録　</b>' +
     city(a) +
@@ -423,6 +434,8 @@ function latestBox(rs, a) {
         "　" +
         source(p)
       : "収録なし") +
+    (shared?'<small class="monthly-source-note">この年の年平均と月別の価格は、同じ統計表に掲載されています。</small>':"") +
+    (p && p.t<cat.dates.monthly?'<small class="monthly-source-note">この品目の月別データは表示の年月まで収録しています。</small>':"") +
     "</div>"
   );
 }
@@ -577,17 +590,17 @@ function trendView() {
   html +=
     '<p class="muted">' +
     dateLabel(lo) +
-    " 〜 " +
+    " ～ " +
     dateLabel(hi) +
     "　" +
     (format === "price"
-      ? "比較単位に換算。点を選ぶと公表値のままの価格も確認できます。"
+      ? "比較単位に換算。グラフの点を選ぶと公表値のままの価格も確認できます。"
       : "同じ品目・量の公表価格の参考倍率。規格変更の箇所は線を分割。") +
     "</p>" +
     (blocks || "<p>基準時点に比較可能な数値がありません。</p>") +
-    '<div class="legend">━ 同一比較系列　｜　切れ目は欠測・規格の分割' +
+    '<div class="legend">━ 同じ条件の価格　｜　線の切れ目は欠測・規格の変更' +
     (hasRef && format === "price"
-      ? "<br><b>┄ 破線は参考接続</b>　" +
+      ? "<br><b>┄ 破線は参考としてつないだ箇所</b>　" +
         cat.refs[st.code] +
         "。2019年10月に持ち帰り除外を明記。年平均は変更年の前後を参考表示。"
       : "") +
@@ -607,9 +620,9 @@ function trendView() {
             "（" +
             city(a) +
             "）</b><br>" +
-            esc(x) +
+            esc(specText(x)) +
             " → " +
-            esc(y) +
+            esc(specText(y)) +
             "</p>",
         )
         .join("") +
@@ -654,11 +667,17 @@ function point(t) {
 async function render() {
   const rev = ++revision;
   chartState = null;
+  // Invalidate the previous content *before* changing the item title or
+  // waiting on any promise. Otherwise a slow monthly request can leave
+  // the new name paired with prices and links for the previous item.
+  $("view").setAttribute("aria-busy","true");
+  $("view").innerHTML='<p class="empty detail-loading" role="status">データを読み込んでいます…</p>';
+  $("selectors").innerHTML="";
   try {
     // Keep global navigation out of an individual item's detail view.
     syncDetailNavigation();
     if(st.tab==="living"){
-      $("view").setAttribute("aria-busy","true");
+
       livingData = livingData || await load("living");
       if(rev!==revision)return;
       // Do not let livingView's generic fallback silently open a different series.
@@ -680,11 +699,10 @@ async function render() {
     if (rev !== revision) return;
     selectors();
     if (st.tab === "rank") {
-      $("view").removeAttribute("aria-busy");
       rankView();
+      $("view").removeAttribute("aria-busy");
       return;
     }
-    $("view").setAttribute("aria-busy", "true");
     const group = ["13100"];
     const [all, monthly, refData] = await Promise.all([
       Promise.all(group.map((a) => data(a))),
@@ -702,7 +720,7 @@ async function render() {
     }
     const main =
       st.tab === "compare"
-        ? comparisonView(all[0]) + latestBox(monthly, st.area)
+        ? comparisonView(all[0]) + latestBox(monthly, st.area, all[0])
         : trendView();
     $("view").innerHTML = main;
     $("view").removeAttribute("aria-busy");

@@ -1,9 +1,10 @@
 import {readFileSync,readdirSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {formatRatio} from "../../reading/retail-prices/charts.js?v=1.1.0";
-import {priceMenuSections,longPriceContext,nominalComparison,longRanking} from "../../reading/retail-prices/price-menu.js?v=1.1.0";
-import {longTermCards,contrastRows,featuredHistoryView} from "../../reading/retail-prices/overview.js?v=1.1.0";
+import {formatRatio,yoyLabel,retailName,specText,sourceSpec,specLegend,dateLabel,displayProse} from "../../reading/retail-prices/charts.js?v=1.1.1";
+import {priceMenuSections,longPriceContext,nominalComparison,longRanking} from "../../reading/retail-prices/price-menu.js?v=1.1.1";
+import {longTermCards,contrastRows,featuredHistoryView,sharedComparison} from "../../reading/retail-prices/overview.js?v=1.1.1";
+import {livingView,livingNote,livingPointNote,livingUnit,livingNumber} from "../../reading/retail-prices/living.js?v=1.1.1";
 const root=new URL("../../reading/retail-prices/",import.meta.url);
 const read=f=>JSON.parse(readFileSync(new URL("data/"+f+".json",root)));
 const cat=read("catalog"),living=read("living");
@@ -28,17 +29,22 @@ test("public data contains only the approved menu, featured cards and sources",(
  assert.deepEqual(entries.filter(e=>e.kind==="living").map(e=>e.id).sort(),[...ids].sort());
  for(const e of entries){assert(+e.pair.old.t.slice(0,4)<=2000,e.id);assert(+e.pair.now.t.slice(0,4)>=2024,e.id)}
  const cards=longTermCards(living),rows=contrastRows(living,retail);
+ for(const e of entries.filter(e=>e.kind==="retail"))assert.equal(e.title,retailName(cat,e.id));
  assert.equal(cards.length,6);assert.equal(rows.length,6);
  assert.equal(rows.filter(c=>c.ratio>=1.5).length,3);
  assert.equal(rows.filter(c=>c.ratio<1.5).length,3);
- assert.match(featuredHistoryView(rows,cards),/0\.94倍/);
+ const featured=featuredHistoryView(rows,cards);
+ assert.match(featured,/0\.94倍/);
+ assert.match(featured,/2027年1月時点/);
+ assert.match(featured,/<th scope="col">昔<\/th><th scope="col">最近<\/th>/);
+ assert(!/最軽量区分|国立2004年度|普通品,1kg|以後/.test(featured));
  assert.equal(formatRatio(9.35/10),"0.94");
  for(const code of codes){const ctx=longPriceContext(retail.get(code));assert(ctx&&ctx.year2000);assert(nominalComparison(ctx,ctx.old,ctx.now));assert(nominalComparison(ctx,ctx.year2000,ctx.now));}
  const ranking=longRanking(retail);assert.equal(ranking.filter(r=>r[0]==="1970-2025").length,14);assert.equal(ranking.filter(r=>r[0]==="2000-2025").length,16);
 });
 test("official URL, version, only relevant tabs, links and sitemap",()=>{
  assert.match(html,/rel="canonical" href="https:\/\/kussoon\.com\/reading\/retail-prices\//);
- assert.match(html,/Version 1\.1\.0/);assert.match(html,/datetime="2027-01-02"/);
+ assert.match(html,/Version 1\.1\.1/);assert.match(html,/datetime="2027-01-02"/);
  assert.match(html,/name="robots" content="index,follow"/);
  assert.deepEqual([...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),["compare","trend","fx"]);
  assert.match(html,/data-menu-tab="rank"/);assert.match(html,/common\/footer-links\.js/);
@@ -67,10 +73,10 @@ test("item detail navigation keeps retail tabs on the chosen product and opens f
  try{
    globalThis.document={getElementById:el,addEventListener:(name,fn)=>{events[name]=fn}};
    globalThis.window={addEventListener(){}};
-   globalThis.fetch=async path=>({ok:true,json:async()=>read(path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.0$/,""))});
-   await import("../../reading/retail-prices/app.js?v=1.1.0");
+   globalThis.fetch=async path=>({ok:true,json:async()=>read(path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.1$/,""))});
+   await import("../../reading/retail-prices/app.js?v=1.1.1");
    await until(()=>el("priceMenu").innerHTML.includes('data-pick="2102"')&&ready()&&el("view").innerHTML.includes("6.29倍"));
-   assert.equal(el("detailTitle").textContent,"ラーメンの詳細");
+   assert.equal(el("detailTitle").textContent,"ラーメン（中華そば）の詳細");
    // A real catalogue row for each of the 16 small retail price series.
    const retail=[...el("priceMenu").innerHTML.matchAll(/data-pick="([^"]+)" data-from-year="([^"]+)" data-to-year="([^"]+)"/g)];
    assert.equal(retail.length,16);
@@ -79,7 +85,11 @@ test("item detail navigation keeps retail tabs on the chosen product and opens f
      await until(()=>ready()&&el("selectors").innerHTML.includes('value="'+pick+'" selected')&&el("view").innerHTML.includes("比較元"));
      const heading=el("detailTitle").textContent;
      assert.equal(el("tabs").hidden,false);
-     assert.equal(heading,cat.items.find(i=>i.codes.includes(pick)).name+"の詳細");
+     assert.equal(heading,retailName(cat,pick)+"の詳細");
+     const detail=el("view").innerHTML;
+     assert(!detail.split('<div class="latest">')[0].includes("前年同月比"),pick);
+     if(["2121","1402","1412","1414","1611","1632"].includes(pick))assert(detail.includes("前年比")&&detail.split('<div class="latest">')[1].includes("前年同月比"),pick);
+     if(["2121","1402","1412","1414","1611","1632","1701"].includes(pick))assert(detail.includes("同じ統計表に掲載"),pick);
      click({tab:"trend"});
      await until(()=>ready()&&el("view").innerHTML.includes("全期間"));
      assert.equal(el("detailTitle").textContent,heading);
@@ -100,6 +110,7 @@ test("item detail navigation keeps retail tabs on the chosen product and opens f
      await until(()=>ready()&&el("view").innerHTML.includes('<div class="living-heading"><h2>'+expected.title+'</h2>'));
      assert.equal(el("tabs").hidden,true);
      assert.equal(el("selectors").innerHTML,"");
+     assert(!/円<\/strong>\s*\/\s*円|％<\/strong>\s*\/\s*％/.test(el("view").innerHTML),livingCard);
      click({tab:"compare"});
      assert(el("view").innerHTML.includes('<div class="living-heading"><h2>'+expected.title+'</h2>'));
    }
@@ -114,9 +125,120 @@ test("item detail navigation keeps retail tabs on the chosen product and opens f
    assert(el("view").innerHTML.includes('data-pick="2102"'));
    click({pick:"2102"});
    await until(()=>ready()&&el("view").innerHTML.includes('id="left"')&&el("view").innerHTML.includes("6.29倍"));
-   assert.equal(el("detailTitle").textContent,"ラーメンの詳細");
+   assert.equal(el("detailTitle").textContent,"ラーメン（中華そば）の詳細");
    assert.equal(el("tabs").hidden,false);
  } finally {
    Object.assign(globalThis,originals);
  }
+});
+
+const at=(code,t)=>retail.get(code).find(p=>p.t===t);
+test("year-on-year labels respect frequency and original observations",()=>{
+ const codes=["2121","1402","1412","1414","1611","1632"];
+ for(const c of codes){
+  const a=at(c,"2024"),b=at(c,"2025");
+  assert.equal(b.yoy,Math.round((b.raw/a.raw-1)*10000)/100,c);
+  assert.equal(yoyLabel(b.t),"前年比",c);
+ }
+ assert.equal(yoyLabel("2026-12"),"前年同月比");
+ const a=at("2121","2024"),b=at("2121","2025");
+ assert.match(sharedComparison(a,b),/前年比 1\.07倍/);
+ assert(!sharedComparison(a,b).includes("前年同月比"));
+ for(const c of ["1401","1402","1412","1414"]){
+  const p=at(c,"2025");assert.equal(sourceSpec(p),specText(p.name),c);
+  assert.equal(p.name,p.spec,c);
+ }
+ assert.match(sourceSpec(at("1761","2025")),/50～55g、/);
+ assert.match(specLegend(at("1321","2025")),/商標名のみを指定/);
+ assert.equal(specLegend(at("1401","2025")),"");
+ const living=read("living"),get=id=>living.series.find(s=>s.id===id);
+ const sat=get("nhk-satellite_color_or_satellite_monthly_jpy");
+ assert(!livingNote(sat).includes("1984"));
+ assert(livingNote(sat).includes("1989"));
+ assert.equal(livingPointNote(sat,sat.points.at(-1)),"適用時点：2026年12月");
+ assert.match(livingPointNote(get("yupack-fixed-parcel"),get("yupack-fixed-parcel").points.at(-1)),/重量上限：25kg/);
+ assert(!livingPointNote(get("yupack-fixed-parcel"),get("yupack-fixed-parcel").points.at(-1)).includes("当時"));
+});
+
+test("slow and out-of-order item changes clear stale amounts, display loading, and only render latest response",async()=>{
+ const els=new Map(),events={};
+ const el=id=>{
+   if(!els.has(id))els.set(id,{innerHTML:"",textContent:"",hidden:false,children:[],clientWidth:390,attrs:new Map(),
+     setAttribute(k,v){this.attrs.set(k,String(v))},removeAttribute(k){this.attrs.delete(k)},addEventListener(){},scrollIntoView(){}});
+   return els.get(id);
+ };
+ el("tabs").children=["compare","trend","fx"].map(t=>Object.assign(el("tab-"+t),{dataset:{tab:t}}));
+ const originals={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};
+ const delayed=new Map();
+ const defer=new Set(["2133-13100-monthly","2162-13100-monthly"]);
+ const click=(pick)=>{const button={dataset:{pick,fromYear:"1970",toYear:"2025"},closest(s){return s==="button"||s==="#cards,#priceMenu"?this:null}};events.click({target:button});};
+ const until=async predicate=>{
+  for(let i=0;i<200;i++){if(predicate())return;await new Promise(resolve=>setImmediate(resolve))}
+  assert.fail("Detail did not render");
+ };
+ const ready=()=>!el("view").attrs.has("aria-busy");
+ try{
+  globalThis.document={getElementById:el,addEventListener:(name,fn)=>{events[name]=fn}};
+  globalThis.window={addEventListener(){}};
+  globalThis.fetch=path=>{
+   const key=path.replace(/^data\//,"").replace(/\.json\?v=1\.1\.1$/,"");
+   const result={ok:true,json:async()=>read(key)};
+   if(defer.has(key))return new Promise(resolve=>delayed.set(key,()=>resolve(result)));
+   return Promise.resolve(result);
+  };
+  await import("../../reading/retail-prices/app.js?v=1.1.1&slow-proofreading");
+  await until(()=>ready()&&el("view").innerHTML.includes("6.29倍"));
+  click("2133");
+  assert.equal(el("detailTitle").textContent,"カレーライスの詳細");
+  assert(el("view").attrs.has("aria-busy"));
+  assert.match(el("view").innerHTML,/データを読み込んでいます/);
+  assert(!el("view").innerHTML.includes("604円"));
+  assert(!el("selectors").innerHTML.includes("ラーメン"));
+  await until(()=>delayed.has("2133-13100-monthly"));
+  click("2162");
+  assert.equal(el("detailTitle").textContent,"コーヒー・喫茶店の詳細");
+  assert(el("view").attrs.has("aria-busy"));
+  assert.match(el("view").innerHTML,/データを読み込んでいます/);
+  await until(()=>delayed.has("2162-13100-monthly"));
+  delayed.get("2162-13100-monthly")();
+  await until(()=>ready()&&el("view").innerHTML.includes("613円"));
+  const latest=el("view").innerHTML;
+  delayed.get("2133-13100-monthly")();
+  for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r));
+  assert.equal(el("view").innerHTML,latest);
+  assert.equal(el("detailTitle").textContent,"コーヒー・喫茶店の詳細");
+  // The six annual comparisons use their true frequency and preserve the
+  // separate monthly box. All seven dual-frequency workbook links are valid.
+  for(const c of ["2121","1402","1412","1414","1611","1632","1701"]){
+    click(c);await until(()=>ready()&&el("view").innerHTML.includes("この年の年平均と月別の価格は、同じ統計表に掲載"));
+    const [yearPart,monthPart]=el("view").innerHTML.split('<div class="latest">');
+    assert(!yearPart.includes("前年同月比"),c);
+    if(c!=="1701"){assert(yearPart.includes("前年比"),c);assert(monthPart.includes("前年同月比"),c);}
+    assert(yearPart.includes("出典 ↗"),c);
+    assert(monthPart.includes("出典 ↗"),c);
+  }
+ }finally{Object.assign(globalThis,originals);}
+});
+
+test("all approved proofreading notes and verified replacement source links",()=>{
+ const get=id=>living.series.find(s=>s.id===id);
+ assert(!livingNote(get("uni-national-university-tuition")).includes("私立"));
+ assert(!livingNote(get("uni-private-university-tuition")).includes("国立"));
+ assert(!livingNote(get("post-ordinary_postcard_jpy")).includes("最軽量区分"));
+ assert(!livingNote(get("cpi-national_all_items")).includes("東京"));
+ assert(!livingNote(get("disney-下限")).includes("2026"));
+ assert.equal(livingUnit(get("uni-national-university-tuition")),"1年あたり");
+ assert.equal(livingNumber(5.002),"5.002");
+ assert.match(livingPointNote(get("parcel-yamato-fixed"),get("parcel-yamato-fixed").points[0]),/100cm以内/);
+ assert(living.sources.includes("https://wwwtb.mlit.go.jp/kanto/content/000358060.pdf#page=5"));
+ assert(living.sources.includes("https://wwwtb.mlit.go.jp/kanto/content/000369955.pdf#page=1"));
+ assert(!living.sources.some(u=>/taxi-tokyo\.or\.jp/.test(u)));
+ assert(!/maikin\/ma-index\.htm/.test(readFileSync(new URL("fx.js",root),"utf8")));
+ assert.match(readFileSync(new URL("fx.js",root),"utf8"),/maikin\/mk-index\.htm/);
+ assert.match(readFileSync(new URL("living.js",root),"utf8"),/https:\/\/info\.asahi\.com\/order-guide\//);
+ assert(html.includes("月別の最終収録月は品目ごとに異なります"));
+ assert(html.includes("商標名のみを指定"));
+ assert(!html.includes("米とガソリン"));
+ assert(html.indexOf('id="about"')<html.indexOf("ガソリンの値動きの背景"));
+ assert(html.includes("v=1.1.1"));
 });
